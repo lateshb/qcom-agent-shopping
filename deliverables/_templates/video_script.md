@@ -53,6 +53,8 @@ Each random page is shown under every condition, so when results differ, it's th
 
 [SCREEN: storefront/index.html, served locally. Pick Experiment B, model Gemma 4 26B, prompt "neutral", reasoning "high"]
 
+[EASIER OPTION: click "🎬 Demo tour" on the page instead of the manual clicks below. It plays 8 real recorded trials (A1 off/on, A2 off/on, B strict, plain, open, a "Bestseller" pick) with a large caption on each, and moves on by itself every 10 s (change it with the seconds box). Space pauses, ←/→ step, H hides the controls for a clean recording.]
+
 Let me show you one real decision. This page replays exactly what the agent saw and what it bought. Nothing here is re-generated; it's read straight from our results files.
 
 Here's the order page: milk, bread, eggs, and the snacks shelf. You can see the tags: "Only N left", "Bestseller", a struck-through MRP. [Point to whichever tags are on the page you picked.]

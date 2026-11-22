@@ -59,6 +59,7 @@ data/                   cleaned catalog, shelves, trial specs
 results/                raw agent answers (JSONL), spend ledger, result tables (CSV), analysis text
 figures/                charts used in the video
 storefront/index.html   replay of recorded trials as a shop shelf (open via a local web server)
+                        "🎬 Demo tour" button plays 8 captioned examples for the video (Space pause, H hide controls)
 deliverables/           this README, report, findings summary, video script, Q&A prep (.md, .docx, .pdf)
 results/key_numbers.md  every number quoted in the deliverables, generated from the result files
 ```

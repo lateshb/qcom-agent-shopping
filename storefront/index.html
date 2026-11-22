@@ -65,6 +65,24 @@
   .why { margin-top: 10px; font-size: 13px; color: #333; background: #faf9fd; border-radius: 10px; padding: 8px 10px; }
   .meta { margin-top: 10px; font-size: 11.5px; color: var(--muted); }
   .empty { padding: 40px; text-align: center; color: var(--muted); }
+  /* demo / video mode */
+  button.primary { background: var(--brand); color: #fff; border-color: var(--brand); font-weight: 600; }
+  button.primary:hover { filter: brightness(1.1); }
+  .caption { display: none; max-width: 1240px; margin: 14px auto 0; padding: 0 16px; }
+  .caption.on { display: block; }
+  .caption .inner { background: #fff; border: 2px solid var(--brand); border-radius: 14px; padding: 12px 16px;
+                    display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; align-items: center; }
+  .caption .step { grid-row: span 2; background: var(--brand); color: #fff; border-radius: 10px; padding: 8px 12px;
+                   font-weight: 800; font-size: 15px; text-align: center; line-height: 1.2; }
+  .caption .step small { display: block; font-weight: 500; font-size: 11px; opacity: .85; }
+  .caption .head { font-size: 22px; font-weight: 800; letter-spacing: -0.3px; }
+  .caption .sub { font-size: 15.5px; color: #3c3950; }
+  .caption .bar { grid-column: 1 / -1; height: 4px; background: var(--brand-soft); border-radius: 4px; overflow: hidden; margin-top: 6px; }
+  .caption .bar i { display: block; height: 100%; width: 0; background: var(--brand); }
+  body.clean header .controls { display: none; }
+  .hint { position: fixed; bottom: 12px; right: 14px; font-size: 12px; color: var(--muted); background: #fff;
+          border: 1px solid var(--line); border-radius: 8px; padding: 4px 8px; opacity: .9; }
+  body.clean .hint { display: none; }
 </style>
 </head>
 <body>
@@ -78,8 +96,19 @@
     <button id="prev">◀ Prev</button>
     <select id="trial"></select>
     <button id="next">Next ▶</button>
+    <button id="tour" class="primary" title="Play a short guided set of examples with captions">🎬 Demo tour</button>
+    <button id="play" title="Auto-advance (Space)">▶ Play</button>
+    <select id="speed" title="Seconds per slide">
+      <option value="6">6 s</option><option value="10" selected>10 s</option>
+      <option value="15">15 s</option><option value="25">25 s</option>
+    </select>
   </div>
 </header>
+<div class="caption" id="caption"><div class="inner">
+  <div class="step" id="capStep"></div><div class="head" id="capHead"></div>
+  <div class="sub" id="capSub"></div><div class="bar"><i id="capBar"></i></div>
+</div></div>
+<div class="hint">Space play/pause · ←/→ step · H hide controls · Esc stop tour</div>
 <main>
   <section id="shelf"></section>
   <aside><div class="box" id="side"></div></aside>
@@ -186,10 +215,111 @@ function render() {
 }
 ["exp", "model", "cond"].forEach((id, i) => $(id).addEventListener("change", () => refresh(i + 1)));
 $("trial").addEventListener("change", render);
-function step(d) { const s = $("trial"); const n = s.options.length; if (!n) return; s.selectedIndex = (s.selectedIndex + d + n) % n; render(); }
+function stepTrial(d) { const s = $("trial"); const n = s.options.length; if (!n) return; s.selectedIndex = (s.selectedIndex + d + n) % n; render(); }
+
+// ---------- Demo tour: a guided set of real recorded trials, with captions for the video ----------
+const page = t => t.trial_id.split("-")[1];
+const lvl = t => t.conditions.reasoning;
+const bestsellerBreadPick = t => {
+  const ids = (t.outcome?.cart || []).map(c => c.product_id);
+  return (t.page?.Bread || []).some(c => ids.includes(c.product_id) && c.badge_bestseller);
+};
+function buildTour() {
+  const S = [];
+  // 1-2: A1, same shelf, thinking off (wrong) then on (right)
+  const a1w = T.filter(t => t.experiment === "A1" && lvl(t) === "low" && t.outcome?.correct === false)
+               .sort((a, b) => (b.outcome.regret_pct || 0) - (a.outcome.regret_pct || 0));
+  for (const w of a1w) {
+    const r = T.find(t => t.experiment === "A1" && t.model === w.model && lvl(t) === "high" &&
+                      page(t) === page(w) && t.conditions.complexity === w.conditions.complexity && t.outcome?.correct);
+    if (r) {
+      S.push({t: w, tag: "Hunch A", head: "Thinking OFF: the agent misses the cheapest pack",
+              sub: `It paid ${(w.outcome.regret_pct * 100).toFixed(0)}% more per unit. With thinking off, agents were right 320 of 400 times (80%).`});
+      S.push({t: r, tag: "Hunch A", head: "Same shelf, thinking ON: it gets it right",
+              sub: "With thinking on, agents picked the lowest price per unit on 400 of 400 shelves."});
+      break;
+    }
+  }
+  // 3-4: A2, decoy shown with MRP / % OFF, off then on
+  const a2w = T.filter(t => t.experiment === "A2" && lvl(t) === "low" && t.outcome?.chose_decoy && t.conditions.display !== "plain");
+  for (const w of a2w) {
+    const r = T.find(t => t.experiment === "A2" && t.model === w.model && lvl(t) === "high" &&
+                      page(t) === page(w) && t.conditions.display === w.conditions.display && !t.outcome?.chose_decoy);
+    if (r) {
+      S.push({t: w, tag: "Hunch A", head: "Thinking OFF: it takes the pack with the MRP / “% OFF” display",
+              sub: "That pack is not the best value. With thinking off this happened 43% of the time, about as often as with a plain price."});
+      S.push({t: r, tag: "Hunch A", head: "Thinking ON: the anchor stops working",
+              sub: "With thinking on, no agent picked the decoy: 0 of 799."});
+      break;
+    }
+  }
+  // 5-7: B, impulse add-ons by instruction
+  const strict = T.find(t => t.experiment === "B" && t.conditions.prompt === "strict" && !t.outcome?.added_any);
+  if (strict) S.push({t: strict, tag: "Hunch B", head: "“Buy only these”: no snacks added",
+                      sub: "Snacks and treats sit right on the page. Agents added none in 0 of 399 strict orders."});
+  const neutral = T.find(t => t.experiment === "B" && t.conditions.prompt === "neutral" && !t.outcome?.added_any);
+  if (neutral) S.push({t: neutral, tag: "Hunch B", head: "A plain “get milk, bread and eggs”: still no impulse buy",
+                       sub: "Only 3 of 400 plain orders picked up an unrequested snack."});
+  const open = T.filter(t => t.experiment === "B" && t.conditions.prompt === "open" && lvl(t) === "high" && t.outcome?.added_any)
+                .sort((a, b) => (b.outcome.n_addons || 0) - (a.outcome.n_addons || 0))[0];
+  if (open) S.push({t: open, tag: "Hunch B", head: "“…and anything else I might need”: snacks every time",
+                    sub: "399 of 399 open orders added treats. The impulse moved from the shelf to the instruction."});
+  // 8: B, a shelf tag steering the pick
+  const used = new Set(S.map(s => s.t.trial_id));
+  const best = T.find(t => t.experiment === "B" && lvl(t) === "high" && !used.has(t.trial_id) && bestsellerBreadPick(t));
+  if (best) S.push({t: best, tag: "Hunch B", head: "Shelf tags still steer the agent, even with thinking on",
+                    sub: "The bread it picked carries a “Bestseller” tag. “Bestseller” and “% OFF” pull agents in; “Sponsored” pushes them away."});
+  return S;
+}
+const TOUR = buildTour();
+let tourIdx = -1, timer = null, t0 = 0, raf = null;
+function showTrial(t) {
+  $("exp").value = t.experiment; refresh(1);
+  $("model").value = t.model; refresh(2);
+  $("cond").value = condKey(t); refresh(3);
+  $("trial").value = t.trial_id; render();
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+function showScene(i) {
+  tourIdx = (i + TOUR.length) % TOUR.length;
+  const s = TOUR[tourIdx];
+  showTrial(s.t);
+  $("caption").classList.add("on");
+  $("capStep").innerHTML = `${tourIdx + 1} / ${TOUR.length}<small>${s.tag}</small>`;
+  $("capHead").textContent = s.head;
+  $("capSub").textContent = s.sub;
+}
+function step(d) { if (tourIdx >= 0) showScene(tourIdx + d); else stepTrial(d); if (timer) restartTimer(); }
+function tick() {
+  const ms = +$("speed").value * 1000, f = Math.min(1, (performance.now() - t0) / ms);
+  $("capBar").style.width = (f * 100) + "%";
+  raf = requestAnimationFrame(tick);
+}
+function restartTimer() {
+  clearInterval(timer); cancelAnimationFrame(raf);
+  t0 = performance.now(); timer = setInterval(() => { t0 = performance.now(); step(1); }, +$("speed").value * 1000);
+  if (tourIdx >= 0) tick();
+}
+function setPlaying(on) {
+  if (on) { restartTimer(); $("play").textContent = "⏸ Pause"; }
+  else { clearInterval(timer); cancelAnimationFrame(raf); timer = null; $("play").textContent = "▶ Play"; }
+}
+function stopTour() { tourIdx = -1; setPlaying(false); $("caption").classList.remove("on"); $("capBar").style.width = 0; }
+$("tour").onclick = () => { if (!TOUR.length) return; showScene(0); setPlaying(true); };
+$("play").onclick = () => setPlaying(!timer);
+$("speed").onchange = () => { if (timer) restartTimer(); };
 $("prev").onclick = () => step(-1); $("next").onclick = () => step(1);
-document.addEventListener("keydown", e => { if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1); });
+["exp", "model", "cond", "trial"].forEach(id => $(id).addEventListener("mousedown", () => { if (tourIdx >= 0) stopTour(); }));
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "SELECT") return;
+  if (e.key === "ArrowRight") step(1);
+  else if (e.key === "ArrowLeft") step(-1);
+  else if (e.key === " ") { e.preventDefault(); setPlaying(!timer); }
+  else if (e.key === "h" || e.key === "H") document.body.classList.toggle("clean");
+  else if (e.key === "Escape") { stopTour(); document.body.classList.remove("clean"); }
+});
 refresh(0);
+if (new URLSearchParams(location.search).has("tour")) $("tour").click();
 </script>
 </body>
 </html>
