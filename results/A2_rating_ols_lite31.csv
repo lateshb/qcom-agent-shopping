@@ -1,0 +1,9 @@
+,coef,se,p
+Intercept,-0.96,0.44,0.0291
+C(display)[T.mrp],0.84,0.2632,0.0014
+C(display)[T.pct_off],0.76,0.2788,0.0064
+C(display)[T.both],0.78,0.2678,0.0036
+high,-0.12,0.433,0.7817
+C(display)[T.mrp]:high,-0.74,0.2639,0.005
+C(display)[T.pct_off]:high,-0.72,0.284,0.0112
+C(display)[T.both]:high,-0.78,0.2739,0.0044

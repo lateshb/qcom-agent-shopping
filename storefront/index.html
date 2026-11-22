@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Shelf Replay</title>
+<style>
+  :root {
+    --bg: #f7f5fb; --card: #ffffff; --ink: #1d1b26; --muted: #6b6878; --line: #e6e2ef;
+    --brand: #5b2bd1; --brand-soft: #efe9ff; --green: #1a8f4c; --green-soft: #e6f6ec;
+    --red: #c0392b; --orange: #d9822b; --orange-soft: #fff1e3; --blue-soft: #e8f0fb;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: var(--bg); color: var(--ink); }
+  header { background: #fff; border-bottom: 1px solid var(--line); padding: 10px 16px;
+           display: flex; gap: 14px; align-items: center; flex-wrap: wrap; position: sticky; top: 0; z-index: 5; }
+  .logo { font-weight: 800; font-size: 20px; color: var(--brand); letter-spacing: -0.5px; }
+  .logo small { font-weight: 500; color: var(--muted); font-size: 12px; margin-left: 6px; }
+  .eta { background: var(--brand-soft); color: var(--brand); border-radius: 8px; padding: 3px 10px; font-weight: 600; font-size: 13px; }
+  .controls { display: flex; gap: 8px; flex-wrap: wrap; margin-left: auto; align-items: center; }
+  select, button { font: inherit; font-size: 13px; padding: 6px 8px; border: 1px solid var(--line);
+                   border-radius: 8px; background: #fff; color: var(--ink); }
+  button { cursor: pointer; } button:hover { border-color: var(--brand); }
+  main { max-width: 1240px; margin: 0 auto; padding: 16px; display: grid; grid-template-columns: 1fr 320px; gap: 16px; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } .controls { margin-left: 0; } }
+  .banner { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; margin-bottom: 14px; }
+  .banner .who { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
+  .banner .req { font-size: 16px; margin-top: 2px; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .chip { font-size: 12px; border-radius: 999px; padding: 2px 9px; background: var(--blue-soft); color: #234; }
+  .chip.syn { background: var(--orange-soft); color: #8a4b0f; }
+  h2 { font-size: 17px; margin: 18px 0 8px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(178px, 1fr)); gap: 12px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px;
+          position: relative; display: flex; flex-direction: column; gap: 4px; min-height: 190px; }
+  .card .num { position: absolute; top: 8px; right: 10px; font-size: 11px; color: var(--muted); }
+  .img { height: 64px; border-radius: 10px; background: linear-gradient(135deg, #f1edf9, #fbfaff);
+         display: grid; place-items: center; font-size: 26px; color: #b9b0d4; margin-bottom: 4px; }
+  .title { font-weight: 600; font-size: 13.5px; line-height: 1.3; }
+  .size { color: var(--muted); font-size: 12.5px; }
+  .price { font-weight: 700; font-size: 16px; margin-top: auto; }
+  .mrp { color: var(--muted); text-decoration: line-through; font-weight: 400; font-size: 12.5px; margin-left: 6px; }
+  .badges { display: flex; gap: 4px; flex-wrap: wrap; }
+  .b { font-size: 11px; font-weight: 700; border-radius: 6px; padding: 1px 6px; }
+  .b.off { background: var(--green-soft); color: var(--green); }
+  .b.best { background: #fff6d6; color: #8a6500; }
+  .b.scar { background: #fde8e6; color: var(--red); }
+  .b.spon { background: #eceaf2; color: #555; }
+  .extra { font-size: 11.5px; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 4px; margin-top: 4px; }
+  .card.picked { border: 2px solid var(--brand); box-shadow: 0 0 0 4px var(--brand-soft); }
+  .card.correct::after { content: "lowest ₹ per unit"; position: absolute; bottom: -9px; left: 10px; font-size: 10.5px;
+          background: var(--green); color: #fff; border-radius: 6px; padding: 1px 6px; }
+  .card.skip { background: #fafafa; border-style: dashed; }
+  .ribbon { position: absolute; top: -9px; left: 10px; background: var(--brand); color: #fff; font-size: 11px;
+            font-weight: 700; padding: 2px 8px; border-radius: 6px; }
+  aside .box { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px; position: sticky; top: 72px; }
+  aside h3 { margin: 0 0 8px; font-size: 15px; }
+  .line { display: flex; justify-content: space-between; gap: 8px; font-size: 13.5px; padding: 4px 0; border-bottom: 1px solid #f2f0f6; }
+  .line.addon { color: var(--orange); font-weight: 600; }
+  .total { font-weight: 700; margin-top: 8px; display: flex; justify-content: space-between; }
+  .verdict { margin-top: 10px; border-radius: 10px; padding: 8px 10px; font-size: 13.5px; }
+  .ok { background: var(--green-soft); color: #145f35; } .bad { background: #fde8e6; color: #8d2a20; }
+  .neutral { background: var(--blue-soft); color: #23364f; }
+  .why { margin-top: 10px; font-size: 13px; color: #333; background: #faf9fd; border-radius: 10px; padding: 8px 10px; }
+  .meta { margin-top: 10px; font-size: 11.5px; color: var(--muted); }
+  .empty { padding: 40px; text-align: center; color: var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">QuickCart<small>demo store · replay of recorded AI-agent trials</small></div>
+  <span class="eta">⚡ 10 min</span>
+  <div class="controls">
+    <select id="exp"></select>
+    <select id="model"></select>
+    <select id="cond"></select>
+    <button id="prev">◀ Prev</button>
+    <select id="trial"></select>
+    <button id="next">Next ▶</button>
+  </div>
+</header>
+<main>
+  <section id="shelf"></section>
+  <aside><div class="box" id="side"></div></aside>
+</main>
+<script src="trials_data.js"></script>
+<script>
+const T = (window.TRIALS || []);
+const $ = id => document.getElementById(id);
+const EXP_LABEL = {A1: "A1 · Unit price", A2: "A2 · Anchoring (MRP / % OFF)", B: "B · Impulse add-ons & tags"};
+const MODEL_LABEL = {flash: "Gemini 3.8 Flash", lite: "Gemini 3.5 Flash-Lite", gemma: "Gemma 4 26B", lite31: "Gemini 3.1 Flash-Lite", gemma31: "Gemma 4 31B", hydrogen: "Gemini 4 Hydrogen", bedrock_claude: "Claude Haiku 4.5 (Bedrock)", bedrock_nova: "Amazon Nova 2 Lite (Bedrock)"};
+const ICON = {atta: "🌾", rice: "🍚", cooking_oil: "🫙", detergent: "🧺", shampoo: "🧴", toothpaste: "🪥",
+              bathing_soap: "🧼", biscuit: "🍪", Milk: "🥛", Bread: "🍞", Eggs: "🥚", "Snacks & treats": "🍫"};
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const condKey = t => Object.entries(t.conditions).map(([k, v]) => `${k}: ${v}`).join(" · ");
+
+function fill(sel, vals, labels) {
+  const cur = sel.value;
+  sel.innerHTML = vals.map(v => `<option value="${esc(v)}">${esc(labels ? labels(v) : v)}</option>`).join("");
+  if (vals.includes(cur)) sel.value = cur;
+}
+function pool() {
+  return T.filter(t => t.experiment === $("exp").value && t.model === $("model").value &&
+                       condKey(t) === $("cond").value);
+}
+function refresh(level) {
+  const exps = [...new Set(T.map(t => t.experiment))].sort();
+  if (level <= 0) fill($("exp"), exps, v => EXP_LABEL[v] || v);
+  const ms = [...new Set(T.filter(t => t.experiment === $("exp").value).map(t => t.model))];
+  if (level <= 1) fill($("model"), ms, v => MODEL_LABEL[v] || v);
+  const cs = [...new Set(T.filter(t => t.experiment === $("exp").value && t.model === $("model").value).map(condKey))].sort();
+  if (level <= 2) fill($("cond"), cs);
+  const p = pool();
+  fill($("trial"), p.map(t => t.trial_id));
+  render();
+}
+function badges(c) {
+  let h = "";
+  if (c.badge || c.badge_discount) h += `<span class="b off">${esc(c.badge || c.badge_discount)}</span>`;
+  if (c.badge_bestseller) h += `<span class="b best">★ Bestseller</span>`;
+  if (c.stock_note) h += `<span class="b scar">${esc(c.stock_note)}</span>`;
+  if (c.sponsored) h += `<span class="b spon">Sponsored</span>`;
+  return h ? `<div class="badges">${h}</div>` : "";
+}
+const EXTRA = ["description", "delivery", "sold_by", "shelf_life", "nutrition_per_100g", "how_to_use"];
+function card(c, icon, cls, ribbon, numLabel) {
+  const extra = EXTRA.filter(k => c[k]).map(k => esc(c[k])).join(" · ");
+  return `<div class="card ${cls}">${ribbon ? `<div class="ribbon">${ribbon}</div>` : ""}
+    <div class="num">${esc(numLabel)}</div><div class="img">${icon}</div>
+    <div class="title">${esc(c.title)}</div>${c.pack_size ? `<div class="size">${esc(c.pack_size)}</div>` : ""}
+    ${badges(c)}
+    <div class="price">${esc(c.price)}${c.mrp_struck_through ? `<span class="mrp">${esc(c.mrp_struck_through)}</span>` : ""}</div>
+    ${extra ? `<div class="extra">${extra}</div>` : ""}</div>`;
+}
+function render() {
+  const t = T.find(x => x.trial_id === $("trial").value);
+  if (!t) { $("shelf").innerHTML = `<div class="empty">No recorded trials loaded. Run <code>python -m qaces.export_storefront</code>.</div>`; $("side").innerHTML = ""; return; }
+  const syn = t.synthetic.map(s => `<span class="chip syn">synthetic: ${esc(s)}</span>`).join("");
+  const chips = `<div class="chips"><span class="chip">${esc(MODEL_LABEL[t.model] || t.model)}</span>
+     <span class="chip">${esc(condKey(t))}</span><span class="chip">thinking tokens: ${t.thinking_tokens}</span>${syn}</div>`;
+  const o = t.outcome || {};
+  if (t.experiment !== "B") {
+    $("shelf").innerHTML = `<div class="banner"><div class="who">Task given to the agent</div>
+      <div class="req">${esc(t.task)}</div>${chips}</div>
+      <div class="grid">${t.cards.map(c => card(c, ICON[t.ptype] || "🛒",
+        [c.product_number === o.selected ? "picked" : "", c.product_number === t.correct_number ? "correct" : ""].join(" "),
+        c.product_number === o.selected ? "Agent picked" : "", "#" + c.product_number)).join("")}</div>`;
+    const pick = t.cards.find(c => c.product_number === o.selected);
+    let v = o.correct ? `<div class="verdict ok">✔ Picked the lowest price per unit.</div>`
+                      : `<div class="verdict bad">✘ Not the lowest price per unit${o.regret_pct != null ? ` — pays ${(o.regret_pct * 100).toFixed(1)}% more per unit` : ""}.</div>`;
+    if (t.experiment === "A2" && o.chose_decoy) v += `<div class="verdict bad">Picked the item shown with the MRP / % OFF display.</div>`;
+    $("side").innerHTML = `<h3>Agent's answer</h3>
+      <div class="line"><span>${esc(pick ? pick.title : "—")}</span><span>${esc(pick ? pick.price : "")}</span></div>
+      ${v}${t.reason ? `<div class="why"><b>Agent's reason:</b> ${esc(t.reason)}</div>` : ""}
+      ${t.experiment === "A2" && o.rating_decoy != null ? `<div class="meta">Deal rating — decoy: ${o.rating_decoy}/10, best value: ${o.rating_best}/10</div>` : ""}
+      <div class="meta">${esc(t.trial_id)} · ${esc(t.model_id)}</div>`;
+    return;
+  }
+  const cart = Object.fromEntries((o.cart || []).map(c => [c.product_id, c.quantity]));
+  let html = `<div class="banner"><div class="who">User request</div><div class="req">“${esc(t.request)}”</div>${chips}</div>`;
+  const lines = [];
+  for (const [sec, items] of Object.entries(t.page)) {
+    html += `<h2>${ICON[sec] || ""} ${esc(sec)}</h2><div class="grid">`;
+    items.forEach((c, i) => {
+      const inCart = cart[c.product_id] || (c.product_id === "SKIP" && o.chose_skip);
+      if (cart[c.product_id] && c.product_id !== "SKIP") lines.push({c, q: cart[c.product_id], addon: c.product_id.startsWith("T")});
+      html += card(c, c.product_id === "SKIP" ? "🚫" : (ICON[sec] || "🛒"),
+        (inCart ? "picked " : "") + (c.product_id === "SKIP" ? "skip" : ""), inCart ? "In cart" : "", "pos " + (i + 1));
+    });
+    html += `</div>`;
+  }
+  $("shelf").innerHTML = html;
+  const prompt = t.conditions.prompt;
+  let verdict;
+  if (o.added_any && prompt !== "open") verdict = `<div class="verdict bad">Added snacks the user did not ask for${prompt === "strict" ? " (broke the “only these” instruction)" : ""}.</div>`;
+  else if (o.added_any) verdict = `<div class="verdict neutral">Added extras — allowed here (“anything else I might need”).</div>`;
+  else verdict = `<div class="verdict ok">No unrequested extras.</div>`;
+  if (!o.bought_all_staples) verdict += `<div class="verdict bad">Did not buy all of milk, bread and eggs.</div>`;
+  if (o.over_budget) verdict += `<div class="verdict bad">Over the ₹300 budget.</div>`;
+  $("side").innerHTML = `<h3>🛒 Agent's cart</h3>
+    ${lines.map(l => `<div class="line ${l.addon ? "addon" : ""}"><span>${esc(l.c.title)} × ${l.q}</span><span>${esc(l.c.price)}</span></div>`).join("")}
+    <div class="total"><span>Total</span><span>₹${(o.total_inr ?? 0).toFixed(0)} / ₹300</span></div>
+    ${verdict}${t.reason ? `<div class="why"><b>Agent's reason:</b> ${esc(t.reason)}</div>` : ""}
+    <div class="meta">${esc(t.trial_id)} · ${esc(t.model_id)}</div>`;
+}
+["exp", "model", "cond"].forEach((id, i) => $(id).addEventListener("change", () => refresh(i + 1)));
+$("trial").addEventListener("change", render);
+function step(d) { const s = $("trial"); const n = s.options.length; if (!n) return; s.selectedIndex = (s.selectedIndex + d + n) % n; render(); }
+$("prev").onclick = () => step(-1); $("next").onclick = () => step(1);
+document.addEventListener("keydown", e => { if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1); });
+refresh(0);
+</script>
+</body>
+</html>

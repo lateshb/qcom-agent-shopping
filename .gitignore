@@ -1,0 +1,22 @@
+# secrets and local env
+.env
+.env.*
+!.env.example
+env-template.txt
+.venv/
+__pycache__/
+*.pyc
+
+# third-party / private material kept out of the repo
+ACES/
+*.mht
+What is your agent buying*.pdf
+professor instructions.md
+CLAUDE.md
+PROGRESS.md
+.claude/
+
+# scratch
+results/_analysis_stdout.txt
+results/abandoned_*.jsonl
+~$*

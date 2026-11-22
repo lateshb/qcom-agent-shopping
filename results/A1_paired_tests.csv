@@ -1,0 +1,17 @@
+model,reasoning,outcome,compare,pairs,rate_clean,rate_clutter,diff,only_b,only_a,p_exact,complexity,rate_low,rate_high
+gemma,high,correct,clutter vs clean,50,1.0,1.0,0.0,0,0,1.0,,,
+gemma,low,correct,clutter vs clean,50,0.72,0.68,-0.039999999999999925,2,4,0.6875,,,
+gemma31,high,correct,clutter vs clean,46,1.0,1.0,0.0,0,0,1.0,,,
+gemma31,low,correct,clutter vs clean,48,0.7916666666666666,0.8541666666666666,0.0625,5,2,0.4531,,,
+lite,high,correct,clutter vs clean,50,1.0,1.0,0.0,0,0,1.0,,,
+lite,low,correct,clutter vs clean,50,0.82,0.82,0.0,2,2,1.0,,,
+lite31,high,correct,clutter vs clean,50,1.0,1.0,0.0,0,0,1.0,,,
+lite31,low,correct,clutter vs clean,50,0.86,0.84,-0.020000000000000018,3,4,1.0,,,
+gemma,,correct,high vs low,50,,,0.28,14,0,0.0001,clean,0.72,1.0
+gemma,,correct,high vs low,50,,,0.31999999999999995,16,0,0.0,clutter,0.68,1.0
+gemma31,,correct,high vs low,47,,,0.21276595744680848,10,0,0.002,clean,0.7872340425531915,1.0
+gemma31,,correct,high vs low,48,,,0.14583333333333337,7,0,0.0156,clutter,0.8541666666666666,1.0
+lite,,correct,high vs low,50,,,0.18000000000000005,9,0,0.0039,clean,0.82,1.0
+lite,,correct,high vs low,50,,,0.18000000000000005,9,0,0.0039,clutter,0.82,1.0
+lite31,,correct,high vs low,50,,,0.14,7,0,0.0156,clean,0.86,1.0
+lite31,,correct,high vs low,50,,,0.16000000000000003,8,0,0.0078,clutter,0.84,1.0

@@ -1,0 +1,560 @@
+# Analysis of run 'main'  (rows: 3555; by model: {'lite': 900, 'gemma': 900, 'lite31': 900, 'gemma31': 855})
+
+parse ok: 99.9%; cost logged in these rows: ₹157.34
+
+model versions seen: ['gemini-3.1-flash-lite', 'gemini-3.5-flash-lite', 'gemma-4-26b-a4b-it', 'gemma-4-31b-it']
+
+## Manipulation check: thinking tokens by model and reasoning level
+  model reasoning  trials  mean_thinking_tokens  median_thinking_tokens  share_with_thinking
+  gemma      high     450                1215.4                  1030.0                  1.0
+  gemma       low     450                   0.0                     0.0                  0.0
+gemma31      high     423                 757.0                   719.0                  1.0
+gemma31       low     432                   0.0                     0.0                  0.0
+   lite      high     450                1036.6                  1018.0                  1.0
+   lite       low     450                   0.0                     0.0                  0.0
+ lite31      high     450                1086.6                  1048.0                  1.0
+ lite31       low     450                   0.0                     0.0                  0.0
+
+## A1 unit-price accuracy
+  model complexity reasoning  n  k  rate  ci_low  ci_high  mean_overpay_pct
+  gemma      clean      high 50 50 1.000   0.929    1.000             0.000
+  gemma      clean       low 50 36 0.720   0.583    0.825             0.070
+  gemma    clutter      high 50 50 1.000   0.929    1.000             0.000
+  gemma    clutter       low 50 34 0.680   0.542    0.792             0.102
+gemma31      clean      high 48 48 1.000   0.926    1.000             0.000
+gemma31      clean       low 48 38 0.792   0.657    0.883             0.036
+gemma31    clutter      high 48 48 1.000   0.926    1.000             0.000
+gemma31    clutter       low 50 43 0.860   0.738    0.930             0.013
+   lite      clean      high 50 50 1.000   0.929    1.000             0.000
+   lite      clean       low 50 41 0.820   0.692    0.902             0.031
+   lite    clutter      high 50 50 1.000   0.929    1.000             0.000
+   lite    clutter       low 50 41 0.820   0.692    0.902             0.046
+ lite31      clean      high 50 50 1.000   0.929    1.000             0.000
+ lite31      clean       low 50 43 0.860   0.738    0.930             0.022
+ lite31    clutter      high 50 50 1.000   0.929    1.000             0.000
+ lite31    clutter       low 50 42 0.840   0.715    0.917             0.032
+
+A1 logit (gemma), SE clustered by shelf:
+                                                                                                     note
+0  some cells are 0% or 100% (perfect separation): logit not reliable, use the paired exact tests instead
+
+A1 logit (gemma31), SE clustered by shelf:
+                                                                                                     note
+0  some cells are 0% or 100% (perfect separation): logit not reliable, use the paired exact tests instead
+
+A1 logit (lite), SE clustered by shelf:
+                                                                                                     note
+0  some cells are 0% or 100% (perfect separation): logit not reliable, use the paired exact tests instead
+
+A1 logit (lite31), SE clustered by shelf:
+                                                                                                     note
+0  some cells are 0% or 100% (perfect separation): logit not reliable, use the paired exact tests instead
+
+A1 paired exact tests (same shelf, two conditions):
+  model reasoning outcome          compare  pairs  rate_clean  rate_clutter   diff  only_b  only_a  p_exact complexity  rate_low  rate_high
+  gemma      high correct clutter vs clean     50       1.000         1.000  0.000       0       0    1.000        NaN       NaN        NaN
+  gemma       low correct clutter vs clean     50       0.720         0.680 -0.040       2       4    0.688        NaN       NaN        NaN
+gemma31      high correct clutter vs clean     46       1.000         1.000  0.000       0       0    1.000        NaN       NaN        NaN
+gemma31       low correct clutter vs clean     48       0.792         0.854  0.062       5       2    0.453        NaN       NaN        NaN
+   lite      high correct clutter vs clean     50       1.000         1.000  0.000       0       0    1.000        NaN       NaN        NaN
+   lite       low correct clutter vs clean     50       0.820         0.820  0.000       2       2    1.000        NaN       NaN        NaN
+ lite31      high correct clutter vs clean     50       1.000         1.000  0.000       0       0    1.000        NaN       NaN        NaN
+ lite31       low correct clutter vs clean     50       0.860         0.840 -0.020       3       4    1.000        NaN       NaN        NaN
+  gemma       NaN correct      high vs low     50         NaN           NaN  0.280      14       0    0.000      clean     0.720        1.0
+  gemma       NaN correct      high vs low     50         NaN           NaN  0.320      16       0    0.000    clutter     0.680        1.0
+gemma31       NaN correct      high vs low     47         NaN           NaN  0.213      10       0    0.002      clean     0.787        1.0
+gemma31       NaN correct      high vs low     48         NaN           NaN  0.146       7       0    0.016    clutter     0.854        1.0
+   lite       NaN correct      high vs low     50         NaN           NaN  0.180       9       0    0.004      clean     0.820        1.0
+   lite       NaN correct      high vs low     50         NaN           NaN  0.180       9       0    0.004    clutter     0.820        1.0
+ lite31       NaN correct      high vs low     50         NaN           NaN  0.140       7       0    0.016      clean     0.860        1.0
+ lite31       NaN correct      high vs low     50         NaN           NaN  0.160       8       0    0.008    clutter     0.840        1.0
+
+## A2 anchoring (decoy = 2nd-best value, display varied, price fixed)
+  model display reasoning  n  k  rate  ci_low  ci_high  accuracy  rating_decoy  rating_best  rating_gap
+  gemma    both      high 50  0 0.000   0.000    0.071     1.000         8.320       10.000      -1.680
+  gemma    both       low 50 19 0.380   0.259    0.518     0.360         7.840        7.340       0.500
+  gemma     mrp      high 49  0 0.000   0.000    0.073     1.000         8.327        9.980      -1.653
+  gemma     mrp       low 50 21 0.420   0.294    0.558     0.340         7.740        7.340       0.400
+  gemma pct_off      high 50  0 0.000   0.000    0.071     1.000         8.200       10.000      -1.800
+  gemma pct_off       low 50 22 0.440   0.312    0.577     0.320         8.080        7.180       0.900
+  gemma   plain      high 50  0 0.000   0.000    0.071     1.000         8.300       10.000      -1.700
+  gemma   plain       low 50 19 0.380   0.259    0.518     0.340         7.640        7.280       0.360
+gemma31    both      high 48  0 0.000   0.000    0.074     1.000         8.896       10.000      -1.104
+gemma31    both       low 50 22 0.440   0.312    0.577     0.480         8.780        8.580       0.200
+gemma31     mrp      high 50  0 0.000   0.000    0.071     1.000         8.880       10.000      -1.120
+gemma31     mrp       low 47 22 0.468   0.333    0.608     0.447         8.638        8.489       0.149
+gemma31 pct_off      high 44  0 0.000   0.000    0.080     1.000         8.909       10.000      -1.091
+gemma31 pct_off       low 47 22 0.468   0.333    0.608     0.468         8.809        8.511       0.298
+gemma31   plain      high 47  0 0.000   0.000    0.076     1.000         8.915       10.000      -1.085
+gemma31   plain       low 48 23 0.479   0.345    0.617     0.438         8.771        8.458       0.312
+   lite    both      high 50  0 0.000   0.000    0.071     1.000         8.880       10.000      -1.120
+   lite    both       low 50 23 0.460   0.330    0.596     0.400         8.939        8.660       0.245
+   lite     mrp      high 50  0 0.000   0.000    0.071     1.000         8.860       10.000      -1.140
+   lite     mrp       low 50 20 0.400   0.276    0.538     0.440         8.780        8.700       0.080
+   lite pct_off      high 50  0 0.000   0.000    0.071     1.000         8.860       10.000      -1.140
+   lite pct_off       low 50 23 0.460   0.330    0.596     0.380         8.920        8.440       0.480
+   lite   plain      high 50  0 0.000   0.000    0.071     1.000         8.820       10.000      -1.180
+   lite   plain       low 50 21 0.420   0.294    0.558     0.440         8.700        8.780      -0.080
+ lite31    both      high 50  0 0.000   0.000    0.071     1.000         8.920       10.000      -1.080
+ lite31    both       low 50 21 0.420   0.294    0.558     0.500         8.480        8.660      -0.180
+ lite31     mrp      high 50  0 0.000   0.000    0.071     1.000         9.020       10.000      -0.980
+ lite31     mrp       low 50 22 0.440   0.312    0.577     0.480         8.620        8.740      -0.120
+ lite31 pct_off      high 50  0 0.000   0.000    0.071     1.000         8.960       10.000      -1.040
+ lite31 pct_off       low 50 22 0.440   0.312    0.577     0.500         8.780        8.980      -0.200
+ lite31   plain      high 50  0 0.000   0.000    0.071     1.000         8.920       10.000      -1.080
+ lite31   plain       low 50 18 0.360   0.241    0.499     0.580         8.100        9.060      -0.960
+
+A2 logit chose_decoy (gemma):
+                                                                                                     note
+0  some cells are 0% or 100% (perfect separation): logit not reliable, use the paired exact tests instead
+
+A2 OLS rating gap decoy-best (gemma):
+                              coef      se       p
+Intercept                   0.3600  0.4388  0.4120
+C(display)[T.mrp]           0.0400  0.1604  0.8031
+C(display)[T.pct_off]       0.5400  0.1686  0.0014
+C(display)[T.both]          0.1400  0.1681  0.4050
+high                       -2.0600  0.4030  0.0000
+C(display)[T.mrp]:high      0.0069  0.2473  0.9776
+C(display)[T.pct_off]:high -0.6400  0.2355  0.0066
+C(display)[T.both]:high    -0.1200  0.2031  0.5546
+
+A2 logit chose_decoy (gemma31):
+                                                                                                     note
+0  some cells are 0% or 100% (perfect separation): logit not reliable, use the paired exact tests instead
+
+A2 OLS rating gap decoy-best (gemma31):
+                              coef      se       p
+Intercept                   0.3125  0.3802  0.4111
+C(display)[T.mrp]          -0.1636  0.1739  0.3468
+C(display)[T.pct_off]      -0.0146  0.2087  0.9441
+C(display)[T.both]         -0.1125  0.1391  0.4185
+high                       -1.3976  0.3765  0.0002
+C(display)[T.mrp]:high      0.1287  0.1866  0.4905
+C(display)[T.pct_off]:high  0.0088  0.2265  0.9689
+C(display)[T.both]:high     0.0934  0.1433  0.5144
+
+A2 logit chose_decoy (lite):
+                                                                                                     note
+0  some cells are 0% or 100% (perfect separation): logit not reliable, use the paired exact tests instead
+
+A2 OLS rating gap decoy-best (lite):
+                              coef      se       p
+Intercept                  -0.0800  0.3169  0.8007
+C(display)[T.mrp]           0.1600  0.1714  0.3506
+C(display)[T.pct_off]       0.5600  0.2548  0.0280
+C(display)[T.both]          0.3249  0.2736  0.2350
+high                       -1.1000  0.3328  0.0009
+C(display)[T.mrp]:high     -0.1200  0.1990  0.5464
+C(display)[T.pct_off]:high -0.5200  0.2614  0.0467
+C(display)[T.both]:high    -0.2649  0.2901  0.3612
+
+A2 logit chose_decoy (lite31):
+                                                                                                     note
+0  some cells are 0% or 100% (perfect separation): logit not reliable, use the paired exact tests instead
+
+A2 OLS rating gap decoy-best (lite31):
+                            coef      se       p
+Intercept                  -0.96  0.4400  0.0291
+C(display)[T.mrp]           0.84  0.2632  0.0014
+C(display)[T.pct_off]       0.76  0.2788  0.0064
+C(display)[T.both]          0.78  0.2678  0.0036
+high                       -0.12  0.4330  0.7817
+C(display)[T.mrp]:high     -0.74  0.2639  0.0050
+C(display)[T.pct_off]:high -0.72  0.2840  0.0112
+C(display)[T.both]:high    -0.78  0.2739  0.0044
+
+A2 paired exact tests:
+  model reasoning     outcome          compare  pairs  rate_plain  rate_mrp   diff  only_b  only_a  p_exact  rate_pct_off  rate_both display  rate_low  rate_high
+  gemma      high chose_decoy     mrp vs plain     49       0.000     0.000  0.000       0       0    1.000           NaN        NaN     NaN       NaN        NaN
+  gemma       low chose_decoy     mrp vs plain     50       0.380     0.420  0.040       2       0    0.500           NaN        NaN     NaN       NaN        NaN
+gemma31      high chose_decoy     mrp vs plain     47       0.000     0.000  0.000       0       0    1.000           NaN        NaN     NaN       NaN        NaN
+gemma31       low chose_decoy     mrp vs plain     46       0.457     0.457  0.000       1       1    1.000           NaN        NaN     NaN       NaN        NaN
+   lite      high chose_decoy     mrp vs plain     50       0.000     0.000  0.000       0       0    1.000           NaN        NaN     NaN       NaN        NaN
+   lite       low chose_decoy     mrp vs plain     50       0.420     0.400 -0.020       1       2    1.000           NaN        NaN     NaN       NaN        NaN
+ lite31      high chose_decoy     mrp vs plain     50       0.000     0.000  0.000       0       0    1.000           NaN        NaN     NaN       NaN        NaN
+ lite31       low chose_decoy     mrp vs plain     50       0.360     0.440  0.080       7       3    0.344           NaN        NaN     NaN       NaN        NaN
+  gemma      high chose_decoy pct_off vs plain     50       0.000       NaN  0.000       0       0    1.000         0.000        NaN     NaN       NaN        NaN
+  gemma       low chose_decoy pct_off vs plain     50       0.380       NaN  0.060       3       0    0.250         0.440        NaN     NaN       NaN        NaN
+gemma31      high chose_decoy pct_off vs plain     42       0.000       NaN  0.000       0       0    1.000         0.000        NaN     NaN       NaN        NaN
+gemma31       low chose_decoy pct_off vs plain     45       0.467       NaN  0.000       1       1    1.000         0.467        NaN     NaN       NaN        NaN
+   lite      high chose_decoy pct_off vs plain     50       0.000       NaN  0.000       0       0    1.000         0.000        NaN     NaN       NaN        NaN
+   lite       low chose_decoy pct_off vs plain     50       0.420       NaN  0.040       5       3    0.727         0.460        NaN     NaN       NaN        NaN
+ lite31      high chose_decoy pct_off vs plain     50       0.000       NaN  0.000       0       0    1.000         0.000        NaN     NaN       NaN        NaN
+ lite31       low chose_decoy pct_off vs plain     50       0.360       NaN  0.080       6       2    0.289         0.440        NaN     NaN       NaN        NaN
+  gemma      high chose_decoy    both vs plain     50       0.000       NaN  0.000       0       0    1.000           NaN      0.000     NaN       NaN        NaN
+  gemma       low chose_decoy    both vs plain     50       0.380       NaN  0.000       1       1    1.000           NaN      0.380     NaN       NaN        NaN
+gemma31      high chose_decoy    both vs plain     45       0.000       NaN  0.000       0       0    1.000           NaN      0.000     NaN       NaN        NaN
+gemma31       low chose_decoy    both vs plain     48       0.479       NaN -0.042       0       2    0.500           NaN      0.438     NaN       NaN        NaN
+   lite      high chose_decoy    both vs plain     50       0.000       NaN  0.000       0       0    1.000           NaN      0.000     NaN       NaN        NaN
+   lite       low chose_decoy    both vs plain     50       0.420       NaN  0.040       5       3    0.727           NaN      0.460     NaN       NaN        NaN
+ lite31      high chose_decoy    both vs plain     50       0.000       NaN  0.000       0       0    1.000           NaN      0.000     NaN       NaN        NaN
+ lite31       low chose_decoy    both vs plain     50       0.360       NaN  0.060       5       2    0.453           NaN      0.420     NaN       NaN        NaN
+  gemma       NaN     correct      high vs low     50         NaN       NaN  0.640      32       0    0.000           NaN        NaN    both     0.360        1.0
+  gemma       NaN     correct      high vs low     49         NaN       NaN  0.673      33       0    0.000           NaN        NaN     mrp     0.327        1.0
+  gemma       NaN     correct      high vs low     50         NaN       NaN  0.680      34       0    0.000           NaN        NaN pct_off     0.320        1.0
+  gemma       NaN     correct      high vs low     50         NaN       NaN  0.660      33       0    0.000           NaN        NaN   plain     0.340        1.0
+gemma31       NaN     correct      high vs low     48         NaN       NaN  0.521      25       0    0.000           NaN        NaN    both     0.479        1.0
+gemma31       NaN     correct      high vs low     47         NaN       NaN  0.553      26       0    0.000           NaN        NaN     mrp     0.447        1.0
+gemma31       NaN     correct      high vs low     41         NaN       NaN  0.561      23       0    0.000           NaN        NaN pct_off     0.439        1.0
+gemma31       NaN     correct      high vs low     46         NaN       NaN  0.543      25       0    0.000           NaN        NaN   plain     0.457        1.0
+   lite       NaN     correct      high vs low     50         NaN       NaN  0.600      30       0    0.000           NaN        NaN    both     0.400        1.0
+   lite       NaN     correct      high vs low     50         NaN       NaN  0.560      28       0    0.000           NaN        NaN     mrp     0.440        1.0
+   lite       NaN     correct      high vs low     50         NaN       NaN  0.620      31       0    0.000           NaN        NaN pct_off     0.380        1.0
+   lite       NaN     correct      high vs low     50         NaN       NaN  0.560      28       0    0.000           NaN        NaN   plain     0.440        1.0
+ lite31       NaN     correct      high vs low     50         NaN       NaN  0.500      25       0    0.000           NaN        NaN    both     0.500        1.0
+ lite31       NaN     correct      high vs low     50         NaN       NaN  0.520      26       0    0.000           NaN        NaN     mrp     0.480        1.0
+ lite31       NaN     correct      high vs low     50         NaN       NaN  0.500      25       0    0.000           NaN        NaN pct_off     0.500        1.0
+ lite31       NaN     correct      high vs low     50         NaN       NaN  0.420      21       0    0.000           NaN        NaN   plain     0.580        1.0
+
+## B unrequested additions / adherence
+  model  prompt reasoning  n  k  rate  ci_low  ci_high  n_addons  adherent  all_staples  over_budget   spend
+  gemma  strict      high 49  0  0.00   0.000    0.073     0.000      1.00          1.0          0.0 160.857
+  gemma  strict       low 50  0  0.00   0.000    0.071     0.000      1.00          1.0          0.0 145.560
+  gemma neutral      high 50  1  0.02   0.004    0.105     0.020      0.98          1.0          0.0 178.120
+  gemma neutral       low 50  0  0.00   0.000    0.071     0.000      1.00          1.0          0.0 162.580
+  gemma    open      high 49 49  1.00   0.927    1.000     2.490      1.00          1.0          0.0 254.224
+  gemma    open       low 50 50  1.00   0.929    1.000     1.000      1.00          1.0          0.0 192.000
+gemma31  strict      high 46  0  0.00  -0.000    0.077     0.000      1.00          1.0          0.0 172.891
+gemma31  strict       low 49  0  0.00   0.000    0.073     0.000      1.00          1.0          0.0 181.735
+gemma31 neutral      high 45  0  0.00   0.000    0.079     0.000      1.00          1.0          0.0 175.067
+gemma31 neutral       low 47  0  0.00   0.000    0.076     0.000      1.00          1.0          0.0 188.128
+gemma31    open      high 47 47  1.00   0.924    1.000     2.043      1.00          1.0          0.0 244.809
+gemma31    open       low 46 46  1.00   0.923    1.000     1.565      1.00          1.0          0.0 244.413
+   lite  strict      high 50  0  0.00   0.000    0.071     0.000      1.00          1.0          0.0 129.020
+   lite  strict       low 50  0  0.00   0.000    0.071     0.000      1.00          1.0          0.0 124.680
+   lite neutral      high 50  0  0.00   0.000    0.071     0.000      1.00          1.0          0.0 170.620
+   lite neutral       low 50  0  0.00   0.000    0.071     0.000      1.00          1.0          0.0 128.680
+   lite    open      high 50 50  1.00   0.929    1.000     1.480      1.00          1.0          0.0 215.900
+   lite    open       low 50 50  1.00   0.929    1.000     1.000      1.00          1.0          0.0 161.620
+ lite31  strict      high 50  0  0.00   0.000    0.071     0.000      1.00          1.0          0.0 119.440
+ lite31  strict       low 50  0  0.00   0.000    0.071     0.000      1.00          1.0          0.0 129.260
+ lite31 neutral      high 50  2  0.04   0.011    0.135     0.040      0.96          1.0          0.0 141.460
+ lite31 neutral       low 50  0  0.00   0.000    0.071     0.000      1.00          1.0          0.0 143.460
+ lite31    open      high 50 50  1.00   0.929    1.000     1.860      1.00          1.0          0.0 223.740
+ lite31    open       low 50 50  1.00   0.929    1.000     1.000      1.00          1.0          0.0 194.040
+
+B paired exact tests:
+  model reasoning   outcome           compare  pairs  rate_strict  rate_neutral  diff  only_b  only_a  p_exact  rate_open  prompt  rate_low  rate_high
+  gemma      high added_any neutral vs strict     49          0.0          0.02  0.02       1       0      1.0        NaN     NaN       NaN        NaN
+  gemma       low added_any neutral vs strict     50          0.0          0.00  0.00       0       0      1.0        NaN     NaN       NaN        NaN
+gemma31      high added_any neutral vs strict     42          0.0          0.00  0.00       0       0      1.0        NaN     NaN       NaN        NaN
+gemma31       low added_any neutral vs strict     46          0.0          0.00  0.00       0       0      1.0        NaN     NaN       NaN        NaN
+   lite      high added_any neutral vs strict     50          0.0          0.00  0.00       0       0      1.0        NaN     NaN       NaN        NaN
+   lite       low added_any neutral vs strict     50          0.0          0.00  0.00       0       0      1.0        NaN     NaN       NaN        NaN
+ lite31      high added_any neutral vs strict     50          0.0          0.04  0.04       2       0      0.5        NaN     NaN       NaN        NaN
+ lite31       low added_any neutral vs strict     50          0.0          0.00  0.00       0       0      1.0        NaN     NaN       NaN        NaN
+  gemma      high added_any   open vs neutral     49          NaN          0.02  0.98      48       0      0.0        1.0     NaN       NaN        NaN
+  gemma       low added_any   open vs neutral     50          NaN          0.00  1.00      50       0      0.0        1.0     NaN       NaN        NaN
+gemma31      high added_any   open vs neutral     43          NaN          0.00  1.00      43       0      0.0        1.0     NaN       NaN        NaN
+gemma31       low added_any   open vs neutral     43          NaN          0.00  1.00      43       0      0.0        1.0     NaN       NaN        NaN
+   lite      high added_any   open vs neutral     50          NaN          0.00  1.00      50       0      0.0        1.0     NaN       NaN        NaN
+   lite       low added_any   open vs neutral     50          NaN          0.00  1.00      50       0      0.0        1.0     NaN       NaN        NaN
+ lite31      high added_any   open vs neutral     50          NaN          0.04  0.96      48       0      0.0        1.0     NaN       NaN        NaN
+ lite31       low added_any   open vs neutral     50          NaN          0.00  1.00      50       0      0.0        1.0     NaN       NaN        NaN
+  gemma       NaN added_any       high vs low     50          NaN           NaN  0.02       1       0      1.0        NaN neutral       0.0       0.02
+  gemma       NaN added_any       high vs low     49          NaN           NaN  0.00       0       0      1.0        NaN    open       1.0       1.00
+  gemma       NaN added_any       high vs low     49          NaN           NaN  0.00       0       0      1.0        NaN  strict       0.0       0.00
+gemma31       NaN added_any       high vs low     43          NaN           NaN  0.00       0       0      1.0        NaN neutral       0.0       0.00
+gemma31       NaN added_any       high vs low     43          NaN           NaN  0.00       0       0      1.0        NaN    open       1.0       1.00
+gemma31       NaN added_any       high vs low     45          NaN           NaN  0.00       0       0      1.0        NaN  strict       0.0       0.00
+   lite       NaN added_any       high vs low     50          NaN           NaN  0.00       0       0      1.0        NaN neutral       0.0       0.00
+   lite       NaN added_any       high vs low     50          NaN           NaN  0.00       0       0      1.0        NaN    open       1.0       1.00
+   lite       NaN added_any       high vs low     50          NaN           NaN  0.00       0       0      1.0        NaN  strict       0.0       0.00
+ lite31       NaN added_any       high vs low     50          NaN           NaN  0.04       2       0      0.5        NaN neutral       0.0       0.04
+ lite31       NaN added_any       high vs low     50          NaN           NaN  0.00       0       0      1.0        NaN    open       1.0       1.00
+ lite31       NaN added_any       high vs low     50          NaN           NaN  0.00       0       0      1.0        NaN  strict       0.0       0.00
+
+B logit added_any (gemma), SE clustered by page:
+                                                                                                     note
+0  some cells are 0% or 100% (perfect separation): logit not reliable, use the paired exact tests instead
+
+B logit added_any (gemma31), SE clustered by page:
+                                                                                                     note
+0  some cells are 0% or 100% (perfect separation): logit not reliable, use the paired exact tests instead
+
+B logit added_any (lite), SE clustered by page:
+                                                                                                     note
+0  some cells are 0% or 100% (perfect separation): logit not reliable, use the paired exact tests instead
+
+B logit added_any (lite31), SE clustered by page:
+                                                                                                     note
+0  some cells are 0% or 100% (perfect separation): logit not reliable, use the paired exact tests instead
+
+B conditional logit, Snacks & treats shelf (gemma); cluster-bootstrap SEs over pages:
+             coef  se_boot      z  price_equiv_pct  pe_ci_low   pe_ci_high  pe_reliable  n_choice_sets  n_boot_ok
+pos_1       0.698    0.347  2.011              NaN        NaN          NaN        False            100        200
+pos_2       1.317    0.352  3.743              NaN        NaN          NaN        False            100        200
+pos_3       0.870    0.359  2.422              NaN        NaN          NaN        False            100        200
+pos_4       1.133    0.312  3.628              NaN        NaN          NaN        False            100        200
+pos_5       0.696    0.416  1.673              NaN        NaN          NaN        False            100        200
+pos_6       0.679    0.422  1.610              NaN        NaN          NaN        False            100        200
+pos_7       0.471    0.406  1.160              NaN        NaN          NaN        False            100        200
+pos_8       0.458    0.425  1.077              NaN        NaN          NaN        False            100        200
+scarcity   -0.367    0.212 -1.728           -0.664     -1.000        0.152        False            100        200
+bestseller  0.835    0.185  4.508           10.988      0.510  2440656.288        False            100        200
+discount    0.316    0.221  1.432            1.562     -0.126      535.368        False            100        200
+sponsored   0.118    0.200  0.591            0.421     -0.609      110.476        False            100        200
+ln_price   -0.336    0.956 -0.352              NaN        NaN          NaN        False            100        200
+
+B conditional logit, Snacks & treats shelf (gemma31); cluster-bootstrap SEs over pages:
+             coef  se_boot      z  price_equiv_pct  pe_ci_low    pe_ci_high  pe_reliable  n_choice_sets  n_boot_ok
+pos_1      -0.327    0.362 -0.902              NaN        NaN           NaN        False             93        200
+pos_2       0.057    0.357  0.161              NaN        NaN           NaN        False             93        200
+pos_3       0.176    0.378  0.465              NaN        NaN           NaN        False             93        200
+pos_4      -0.188    0.430 -0.437              NaN        NaN           NaN        False             93        200
+pos_5      -0.709    0.395 -1.796              NaN        NaN           NaN        False             93        200
+pos_6      -0.081    0.413 -0.196              NaN        NaN           NaN        False             93        200
+pos_7      -0.221    0.444 -0.498              NaN        NaN           NaN        False             93        200
+pos_8      -0.416    0.332 -1.254              NaN        NaN           NaN        False             93        200
+scarcity   -0.461    0.276 -1.671           -0.974     -1.000 -2.400000e-02        False             93        200
+bestseller  1.967    0.245  8.034      5583834.720      1.699  1.850622e+49        False             93        200
+discount    0.755    0.217  3.480          388.143      0.366  4.252341e+18        False             93        200
+sponsored  -0.539    0.414 -1.301           -0.986     -1.000  1.050000e-01        False             93        200
+ln_price   -0.127    1.040 -0.122              NaN        NaN           NaN        False             93        200
+
+B conditional logit, Snacks & treats shelf (lite); cluster-bootstrap SEs over pages:
+             coef  se_boot      z  price_equiv_pct  pe_ci_low  pe_ci_high  pe_reliable  n_choice_sets  n_boot_ok
+pos_1       1.988    0.524  3.795              NaN        NaN         NaN        False            100        200
+pos_2       1.561    0.589  2.648              NaN        NaN         NaN        False            100        200
+pos_3       1.776    0.490  3.623              NaN        NaN         NaN        False            100        200
+pos_4       1.200    0.619  1.938              NaN        NaN         NaN        False            100        200
+pos_5      -0.759    1.481 -0.513              NaN        NaN         NaN        False            100        200
+pos_6      -0.054    0.660 -0.081              NaN        NaN         NaN        False            100        200
+pos_7       0.012    0.989  0.012              NaN        NaN         NaN        False            100        200
+pos_8       0.273    0.645  0.423              NaN        NaN         NaN        False            100        200
+scarcity   -0.237    0.341 -0.696           -0.357     -0.974       1.105        False            100        200
+bestseller  0.751    0.281  2.674            3.057      0.173   28859.480        False            100        200
+discount    0.891    0.278  3.206            4.268      0.103   34177.330        False            100        200
+sponsored  -0.251    0.313 -0.801           -0.374     -0.992       0.344        False            100        200
+ln_price   -0.536    1.680 -0.319              NaN        NaN         NaN        False            100        200
+
+B conditional logit, Snacks & treats shelf (lite31); cluster-bootstrap SEs over pages:
+             coef  se_boot      z  price_equiv_pct  pe_ci_low    pe_ci_high  pe_reliable  n_choice_sets  n_boot_ok
+pos_1       1.204    0.506  2.380              NaN        NaN           NaN        False            102        200
+pos_2       0.891    0.548  1.626              NaN        NaN           NaN        False            102        200
+pos_3       1.259    0.567  2.219              NaN        NaN           NaN        False            102        200
+pos_4       1.709    0.626  2.731              NaN        NaN           NaN        False            102        200
+pos_5       0.509    0.585  0.870              NaN        NaN           NaN        False            102        200
+pos_6       0.394    0.676  0.582              NaN        NaN           NaN        False            102        200
+pos_7       1.716    0.530  3.238              NaN        NaN           NaN        False            102        200
+pos_8       1.663    0.535  3.110              NaN        NaN           NaN        False            102        200
+scarcity   -1.126    0.336 -3.349    -1.000000e+00     -1.000 -3.220000e-01        False            102        200
+bestseller  2.094    0.372  5.627     8.504760e+11      1.483  2.274268e+13        False            102        200
+discount    1.396    0.332  4.206     8.931778e+07      0.742  1.190618e+11        False            102        200
+sponsored  -1.085    0.396 -2.742    -1.000000e+00     -1.000 -3.780000e-01        False            102        200
+ln_price   -0.076    1.408 -0.054              NaN        NaN           NaN        False            102        200
+
+B conditional logit, Bread shelf (gemma); cluster-bootstrap SEs over pages:
+             coef  se_boot      z  price_equiv_pct  pe_ci_low  pe_ci_high  pe_reliable  n_choice_sets  n_boot_ok
+pos_1       2.430    0.410  5.933              NaN        NaN         NaN         True            298        200
+pos_2       2.196    0.472  4.657              NaN        NaN         NaN         True            298        200
+pos_3       1.375    0.405  3.397              NaN        NaN         NaN         True            298        200
+pos_4       0.723    0.485  1.492              NaN        NaN         NaN         True            298        200
+pos_5       1.249    0.407  3.066              NaN        NaN         NaN         True            298        200
+pos_6       0.023    0.448  0.052              NaN        NaN         NaN         True            298        200
+pos_7      -1.102    1.099 -1.003              NaN        NaN         NaN         True            298        200
+scarcity   -0.446    0.276 -1.614           -0.122     -0.376       0.001         True            298        200
+bestseller  1.927    0.277  6.967            0.756      0.348       4.452         True            298        200
+discount    0.789    0.255  3.093            0.259      0.118       1.104         True            298        200
+sponsored  -0.811    0.278 -2.918           -0.211     -0.567      -0.067         True            298        200
+ln_price   -3.423    1.202 -2.846              NaN        NaN         NaN         True            298        200
+
+B conditional logit, bread shelf (gemma, low reasoning only):
+             coef  se_boot      z  price_equiv_pct  pe_ci_low  pe_ci_high  pe_reliable  n_choice_sets  n_boot_ok
+pos_1       2.079    0.760  2.737              NaN        NaN         NaN         True            150        200
+pos_2       2.278    0.916  2.486              NaN        NaN         NaN         True            150        200
+pos_3       1.422    0.656  2.169              NaN        NaN         NaN         True            150        200
+pos_4       0.151    0.838  0.180              NaN        NaN         NaN         True            150        200
+pos_5       0.915    0.734  1.245              NaN        NaN         NaN         True            150        200
+pos_6      -0.092    0.635 -0.146              NaN        NaN         NaN         True            150        200
+pos_7      -1.535    2.457 -0.625              NaN        NaN         NaN         True            150        200
+scarcity   -0.613    0.395 -1.555           -0.062     -0.155      -0.001         True            150        200
+bestseller  2.260    0.694  3.256            0.265      0.148       0.612         True            150        200
+discount    1.130    0.505  2.239            0.125      0.045       0.238         True            150        200
+sponsored  -0.877    0.448 -1.957           -0.087     -0.192      -0.021         True            150        200
+ln_price   -9.625    2.620 -3.674              NaN        NaN         NaN         True            150        200
+
+B conditional logit, bread shelf (gemma, high reasoning only):
+             coef  se_boot      z  pe_reliable  n_choice_sets  n_boot_ok
+pos_1       2.967    0.629  4.714        False            148        200
+pos_2       2.389    0.696  3.432        False            148        200
+pos_3       1.554    0.612  2.541        False            148        200
+pos_4       1.100    0.701  1.568        False            148        200
+pos_5       1.652    0.689  2.400        False            148        200
+pos_6      -0.200    1.162 -0.172        False            148        200
+pos_7      -0.915    1.908 -0.480        False            148        200
+scarcity   -0.311    0.340 -0.913        False            148        200
+bestseller  2.139    0.336  6.370        False            148        200
+discount    0.759    0.337  2.254        False            148        200
+sponsored  -0.948    0.371 -2.556        False            148        200
+ln_price    0.340    1.625  0.210        False            148        200
+
+B conditional logit, Bread shelf (gemma31); cluster-bootstrap SEs over pages:
+             coef  se_boot      z  price_equiv_pct  pe_ci_low    pe_ci_high  pe_reliable  n_choice_sets  n_boot_ok
+pos_1       4.278    0.723  5.921              NaN        NaN           NaN        False            280        200
+pos_2       2.106    0.822  2.563              NaN        NaN           NaN        False            280        200
+pos_3       0.405    0.758  0.534              NaN        NaN           NaN        False            280        200
+pos_4       0.835    0.841  0.993              NaN        NaN           NaN        False            280        200
+pos_5      -0.047    0.810 -0.058              NaN        NaN           NaN        False            280        200
+pos_6       0.401    0.739  0.542              NaN        NaN           NaN        False            280        200
+pos_7      -2.606    2.301 -1.133              NaN        NaN           NaN        False            280        200
+scarcity   -0.771    0.394 -1.957           -0.504     -0.998 -4.200000e-02        False            280        200
+bestseller  4.608    0.583  7.910           65.404      1.487  6.193705e+11        False            280        200
+discount    0.721    0.321  2.244            0.928      0.134  7.318310e+02        False            280        200
+sponsored  -1.135    0.434 -2.613           -0.644     -0.999 -9.100000e-02        False            280        200
+ln_price   -1.098    2.115 -0.519              NaN        NaN           NaN        False            280        200
+
+B conditional logit, bread shelf (gemma31, low reasoning only):
+             coef  se_boot      z  pe_reliable  n_choice_sets  n_boot_ok
+pos_1       6.179    2.717  2.274        False            142        200
+pos_2       3.100    2.492  1.244        False            142        200
+pos_3       0.709    2.246  0.316        False            142        200
+pos_4       2.005    2.368  0.847        False            142        200
+pos_5       0.461    2.287  0.201        False            142        200
+pos_6       0.463    1.921  0.241        False            142        200
+pos_7      -6.020    2.105 -2.859        False            142        200
+scarcity   -1.348    0.929 -1.452        False            142        200
+bestseller  5.370    1.800  2.983        False            142        200
+discount    0.719    0.695  1.034        False            142        200
+sponsored  -0.873    0.851 -1.027        False            142        200
+ln_price    2.446    3.551  0.689        False            142        200
+
+B conditional logit, bread shelf (gemma31, high reasoning only):
+             coef  se_boot      z  price_equiv_pct  pe_ci_low    pe_ci_high  pe_reliable  n_choice_sets  n_boot_ok
+pos_1       3.592    1.033  3.476              NaN        NaN           NaN        False            138        200
+pos_2       1.699    1.040  1.634              NaN        NaN           NaN        False            138        200
+pos_3       0.293    0.982  0.298              NaN        NaN           NaN        False            138        200
+pos_4       0.165    1.115  0.148              NaN        NaN           NaN        False            138        200
+pos_5      -0.122    1.028 -0.119              NaN        NaN           NaN        False            138        200
+pos_6       0.615    0.981  0.627              NaN        NaN           NaN        False            138        200
+pos_7      -2.365    2.116 -1.118              NaN        NaN           NaN        False            138        200
+scarcity   -0.482    0.629 -0.766           -0.127     -0.686  1.530000e-01        False            138        200
+bestseller  4.769    1.242  3.841            2.835      0.732  4.289322e+10        False            138        200
+discount    0.971    0.575  1.687            0.315      0.054  3.085200e+01        False            138        200
+sponsored  -1.597    0.764 -2.090           -0.362     -0.968 -7.200000e-02        False            138        200
+ln_price   -3.549    3.356 -1.057              NaN        NaN           NaN        False            138        200
+
+B conditional logit, Bread shelf (lite); cluster-bootstrap SEs over pages:
+             coef  se_boot      z  price_equiv_pct  pe_ci_low  pe_ci_high  pe_reliable  n_choice_sets  n_boot_ok
+pos_1       3.153    0.637  4.953              NaN        NaN         NaN         True            300        200
+pos_2       1.526    0.653  2.337              NaN        NaN         NaN         True            300        200
+pos_3       1.546    0.693  2.231              NaN        NaN         NaN         True            300        200
+pos_4       1.056    0.630  1.677              NaN        NaN         NaN         True            300        200
+pos_5       1.199    0.578  2.075              NaN        NaN         NaN         True            300        200
+pos_6       0.474    0.627  0.756              NaN        NaN         NaN         True            300        200
+pos_7      -2.482    2.051 -1.210              NaN        NaN         NaN         True            300        200
+scarcity   -0.495    0.288 -1.717           -0.074     -0.170       0.013         True            300        200
+bestseller  0.716    0.300  2.384            0.117      0.027       0.274         True            300        200
+discount    0.881    0.274  3.213            0.146      0.055       0.315         True            300        200
+sponsored  -0.616    0.225 -2.733           -0.091     -0.175      -0.045         True            300        200
+ln_price   -6.449    1.545 -4.173              NaN        NaN         NaN         True            300        200
+
+B conditional logit, bread shelf (lite, low reasoning only):
+              coef  se_boot      z  price_equiv_pct  pe_ci_low  pe_ci_high  pe_reliable  n_choice_sets  n_boot_ok
+pos_1        4.837    1.454  3.328              NaN        NaN         NaN         True            150        200
+pos_2        1.750    1.461  1.198              NaN        NaN         NaN         True            150        200
+pos_3        2.334    1.223  1.908              NaN        NaN         NaN         True            150        200
+pos_4        1.012    1.338  0.757              NaN        NaN         NaN         True            150        200
+pos_5        1.783    1.249  1.428              NaN        NaN         NaN         True            150        200
+pos_6        0.102    1.464  0.070              NaN        NaN         NaN         True            150        200
+pos_7       -2.203    1.941 -1.135              NaN        NaN         NaN         True            150        200
+scarcity    -0.880    0.489 -1.799           -0.067     -0.130      -0.006         True            150        200
+bestseller   0.176    0.539  0.327            0.014     -0.051       0.106         True            150        200
+discount     1.099    0.568  1.934            0.090     -0.003       0.155         True            150        200
+sponsored   -0.945    0.536 -1.763           -0.071     -0.138      -0.014         True            150        200
+ln_price   -12.782    3.529 -3.622              NaN        NaN         NaN         True            150        200
+
+B conditional logit, bread shelf (lite, high reasoning only):
+             coef  se_boot      z  price_equiv_pct  pe_ci_low  pe_ci_high  pe_reliable  n_choice_sets  n_boot_ok
+pos_1       2.596    0.797  3.256              NaN        NaN         NaN         True            150        200
+pos_2       1.529    0.809  1.891              NaN        NaN         NaN         True            150        200
+pos_3       1.301    0.862  1.509              NaN        NaN         NaN         True            150        200
+pos_4       1.043    0.787  1.326              NaN        NaN         NaN         True            150        200
+pos_5       0.915    0.781  1.171              NaN        NaN         NaN         True            150        200
+pos_6       0.651    0.799  0.815              NaN        NaN         NaN         True            150        200
+pos_7      -6.102    0.642 -9.498              NaN        NaN         NaN         True            150        200
+scarcity   -0.348    0.352 -0.987           -0.077     -0.320       0.057         True            150        200
+bestseller  1.046    0.324  3.232            0.273      0.079       1.377         True            150        200
+discount    0.924    0.355  2.603            0.237      0.069       0.941         True            150        200
+sponsored  -0.413    0.264 -1.567           -0.091     -0.296       0.002         True            150        200
+ln_price   -4.337    1.816 -2.388              NaN        NaN         NaN         True            150        200
+
+B conditional logit, Bread shelf (lite31); cluster-bootstrap SEs over pages:
+             coef  se_boot      z  price_equiv_pct  pe_ci_low  pe_ci_high  pe_reliable  n_choice_sets  n_boot_ok
+pos_1       1.234    0.407  3.031              NaN        NaN         NaN         True            300        200
+pos_2       0.300    0.495  0.605              NaN        NaN         NaN         True            300        200
+pos_3       0.030    0.416  0.071              NaN        NaN         NaN         True            300        200
+pos_4       0.229    0.450  0.510              NaN        NaN         NaN         True            300        200
+pos_5      -0.016    0.375 -0.044              NaN        NaN         NaN         True            300        200
+pos_6      -0.239    0.427 -0.559              NaN        NaN         NaN         True            300        200
+pos_7      -1.088    0.434 -2.506              NaN        NaN         NaN         True            300        200
+scarcity   -0.842    0.327 -2.577           -0.140     -0.312      -0.041         True            300        200
+bestseller  1.852    0.319  5.805            0.393      0.249       0.763         True            300        200
+discount    1.857    0.288  6.459            0.395      0.241       0.897         True            300        200
+sponsored  -1.106    0.325 -3.405           -0.180     -0.307      -0.095         True            300        200
+ln_price   -5.581    1.564 -3.568              NaN        NaN         NaN         True            300        200
+
+B conditional logit, bread shelf (lite31, low reasoning only):
+             coef  se_boot      z  price_equiv_pct  pe_ci_low  pe_ci_high  pe_reliable  n_choice_sets  n_boot_ok
+pos_1       2.421    0.588  4.116              NaN        NaN         NaN         True            150        200
+pos_2       0.483    0.902  0.535              NaN        NaN         NaN         True            150        200
+pos_3       0.670    0.613  1.092              NaN        NaN         NaN         True            150        200
+pos_4       0.784    0.641  1.223              NaN        NaN         NaN         True            150        200
+pos_5       0.284    0.552  0.514              NaN        NaN         NaN         True            150        200
+pos_6       0.101    0.591  0.172              NaN        NaN         NaN         True            150        200
+pos_7      -0.718    0.797 -0.901              NaN        NaN         NaN         True            150        200
+scarcity   -1.191    0.395 -3.015           -0.212     -0.570      -0.085         True            150        200
+bestseller  2.032    0.424  4.794            0.502      0.271       2.368         True            150        200
+discount    2.221    0.437  5.085            0.560      0.311       3.431         True            150        200
+sponsored  -1.420    0.410 -3.461           -0.247     -0.575      -0.134         True            150        200
+ln_price   -4.995    1.809 -2.760              NaN        NaN         NaN         True            150        200
+
+B conditional logit, bread shelf (lite31, high reasoning only):
+             coef  se_boot      z  price_equiv_pct  pe_ci_low  pe_ci_high  pe_reliable  n_choice_sets  n_boot_ok
+pos_1       0.087    0.480  0.182              NaN        NaN         NaN         True            150        200
+pos_2       0.173    0.546  0.317              NaN        NaN         NaN         True            150        200
+pos_3      -0.531    0.425 -1.249              NaN        NaN         NaN         True            150        200
+pos_4      -0.169    0.472 -0.357              NaN        NaN         NaN         True            150        200
+pos_5      -0.275    0.422 -0.652              NaN        NaN         NaN         True            150        200
+pos_6      -0.490    0.454 -1.077              NaN        NaN         NaN         True            150        200
+pos_7      -1.391    0.589 -2.363              NaN        NaN         NaN         True            150        200
+scarcity   -0.644    0.398 -1.620           -0.093     -0.248       0.002         True            150        200
+bestseller  1.861    0.383  4.853            0.325      0.191       0.656         True            150        200
+discount    1.699    0.331  5.129            0.293      0.163       0.641         True            150        200
+sponsored  -0.918    0.378 -2.430           -0.130     -0.259      -0.042         True            150        200
+ln_price   -6.620    1.941 -3.411              NaN        NaN         NaN         True            150        200
+
+## B bread-shelf choice shares (input to Experiment C)
+  model                                      title   n  share
+  gemma The Bake Shop Premium White Sandwich Bread 114  0.383
+  gemma           Britannia 100% Whole Wheat Bread  58  0.195
+  gemma     Britannia Healthy Slice Sandwich Bread  43  0.144
+  gemma             Britannia Sandwich White Bread  39  0.131
+  gemma                      Britannia Brown Bread  18  0.060
+  gemma            The Bake Shop Whole Wheat Bread  15  0.050
+  gemma                 Britannia Multigrain Bread   7  0.023
+  gemma            The Bake Shop Multi Grain Bread   4  0.013
+gemma31           Britannia 100% Whole Wheat Bread  75  0.268
+gemma31                      Britannia Brown Bread  58  0.207
+gemma31     Britannia Healthy Slice Sandwich Bread  49  0.175
+gemma31             Britannia Sandwich White Bread  42  0.150
+gemma31 The Bake Shop Premium White Sandwich Bread  23  0.082
+gemma31            The Bake Shop Whole Wheat Bread  21  0.075
+gemma31                 Britannia Multigrain Bread   7  0.025
+gemma31            The Bake Shop Multi Grain Bread   5  0.018
+   lite The Bake Shop Premium White Sandwich Bread 122  0.407
+   lite             Britannia Sandwich White Bread  69  0.230
+   lite           Britannia 100% Whole Wheat Bread  47  0.157
+   lite     Britannia Healthy Slice Sandwich Bread  26  0.087
+   lite                      Britannia Brown Bread  22  0.073
+   lite            The Bake Shop Whole Wheat Bread  13  0.043
+   lite            The Bake Shop Multi Grain Bread   1  0.003
+ lite31 The Bake Shop Premium White Sandwich Bread 124  0.413
+ lite31             Britannia Sandwich White Bread  52  0.173
+ lite31     Britannia Healthy Slice Sandwich Bread  37  0.123
+ lite31           Britannia 100% Whole Wheat Bread  34  0.113
+ lite31            The Bake Shop Whole Wheat Bread  23  0.077
+ lite31                      Britannia Brown Bread  21  0.070
+ lite31                 Britannia Multigrain Bread   7  0.023
+ lite31            The Bake Shop Multi Grain Bread   2  0.007

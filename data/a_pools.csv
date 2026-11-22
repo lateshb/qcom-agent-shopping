@@ -1,0 +1,204 @@
+sku_id,name,orig_categories,mrp_inr,price_inr,discountPercent,size,availableQuantity,out_of_stock,ptype,staple,unit,unit_price_per_100
+Z0099,Aashirvaad Superior MP Atta,Cooking Essentials|Munchies,250.0,245.0,2,5000,6,False,atta,,g,4.9
+Z0103,Saffola Gold Oil (Pouch),Cooking Essentials|Munchies,215.0,215.0,0,1000,6,False,cooking_oil,,ml,21.5
+Z0106,Saffola Active Oil,Cooking Essentials|Munchies,210.0,210.0,0,1000,6,False,cooking_oil,,ml,21.0
+Z0108,Aashirvaad Atta,Cooking Essentials|Munchies,460.0,399.0,13,10000,6,False,atta,,g,3.9899999999999998
+Z0113,Aashirvaad Multigrain Atta,Cooking Essentials|Munchies,64.0,62.0,3,1000,2,False,atta,,g,6.2
+Z0114,Fortune Soyabean Oil,Cooking Essentials|Munchies,1005.0,999.0,0,5000,6,False,cooking_oil,,ml,19.98
+Z0117,Dhara Groundnut Oil (Pouch),Cooking Essentials|Munchies,230.0,203.0,11,1000,6,False,cooking_oil,,ml,20.3
+Z0118,Dhara Health Refined Sun Flower Oil Jar,Cooking Essentials|Munchies,1200.0,984.0,18,5000,6,False,cooking_oil,,ml,19.68
+Z0121,Dhara Kachi Ghani Mustard Oil Jar,Cooking Essentials|Munchies,1250.0,1143.0,8,5000,6,False,cooking_oil,,ml,22.86
+Z0128,Aashirvaad Select Atta,Cooking Essentials|Munchies,64.0,64.0,0,1000,6,False,atta,,g,6.4
+Z0133,Fortune Kachi Ghani Mustard Oil Bottle,Cooking Essentials|Munchies,216.0,199.0,7,1000,6,False,cooking_oil,,ml,19.900000000000002
+Z0137,Aashirvaad Select Sharbati Atta,Cooking Essentials|Munchies,315.0,283.0,10,5000,6,False,atta,,g,5.66
+Z0140,Dhara Nourish Refined Sunflower Oil Pouch,Cooking Essentials|Munchies,210.0,199.0,5,1000,6,False,cooking_oil,,ml,19.900000000000002
+Z0146,Fortune Rice Bran Health Oil (Jar),Cooking Essentials|Munchies,1050.0,1039.0,1,5000,6,False,cooking_oil,,ml,20.78
+Z0148,Fortune Rozana Basmati Rice,Cooking Essentials|Munchies,585.0,462.0,21,5000,6,False,rice,,g,9.24
+Z0149,Fortune Biriyani Special Basmati Rice,Cooking Essentials|Munchies,175.0,175.0,0,1000,5,False,rice,,g,17.5
+Z0152,Fortune Soya Health Refined Soybean Oil,Cooking Essentials|Munchies,210.0,206.0,1,1000,2,False,cooking_oil,,ml,20.599999999999998
+Z0159,Pillsbury Chakki Fresh Atta,Cooking Essentials|Munchies,450.0,375.0,16,10000,6,False,atta,,g,3.75
+Z0161,Dhara Life Refined Ricebran Oil (Pouch),Cooking Essentials|Munchies,205.0,190.0,7,1000,6,False,cooking_oil,,ml,19.0
+Z0168,Pillsbury Chakki Fresh Atta,Cooking Essentials|Munchies,52.0,52.0,0,1000,4,False,atta,,g,5.2
+Z0180,Popular Essentials Sona Masouri Steam Rice,Cooking Essentials|Munchies,65.0,59.0,9,1000,6,False,rice,,g,5.8999999999999995
+Z0190,Saffola Gold Refined Cooking Oil (Jar),Cooking Essentials|Munchies,485.0,449.0,7,2000,6,False,cooking_oil,,ml,22.45
+Z0218,TilSona Til Oil,Cooking Essentials|Munchies,180.0,162.0,10,500,2,False,cooking_oil,,ml,32.4
+Z0224,Dhara Filtered Groundnut Oil (Jar),Cooking Essentials|Munchies,1050.0,1035.0,1,5000,6,False,cooking_oil,,ml,20.7
+Z0227,Pillsbury Multi Grain Atta,Cooking Essentials|Munchies,60.0,56.0,6,1000,3,False,atta,,g,5.6000000000000005
+Z0241,Sundrop Super Lite Advanced - Sunflower Oil,Cooking Essentials|Munchies,215.0,215.0,0,1000,4,False,cooking_oil,,ml,21.5
+Z0242,Pillsbury Atta/Godihittu - Chakki Fresh,Cooking Essentials|Munchies,102.0,94.0,7,2000,4,False,atta,,g,4.7
+Z0244,Popular Essentials HMT Kolam Steam,Cooking Essentials|Munchies,75.0,75.0,0,1000,3,False,rice,,g,7.5
+Z0249,Popular Essentials HMT Kolam Steam,Cooking Essentials|Munchies,370.0,333.0,10,5000,6,False,rice,,g,6.660000000000001
+Z0269,Popular Essentials Idli Rice,Cooking Essentials|Munchies,60.0,54.0,10,1000,4,False,rice,,g,5.4
+Z0274,RRO Primio Refined Groundnut Oil Pet Bottle,Cooking Essentials|Munchies,255.0,239.0,6,1000,2,False,cooking_oil,,ml,23.9
+Z0285,24 Mantra Organic Brown Sona Masoori Rice,Cooking Essentials|Munchies,95.0,95.0,0,1000,6,False,rice,,g,9.5
+Z0288,RRO Til Dil Premium Til Oil Bottle,Cooking Essentials|Munchies,330.0,294.0,10,1000,5,False,cooking_oil,,ml,29.4
+Z0300,Pillsbury Atta With Multigrains Wheat Grains,Cooking Essentials|Munchies,295.0,245.0,16,5000,6,False,atta,,g,4.9
+Z0341,Pillsbury Atta/Godihittu - Chakki Fresh,Cooking Essentials|Munchies,275.0,275.0,0,5000,6,False,atta,,g,5.5
+Z0342,"Oleev Smart Oil Fortified with VIT A, D, E & K (Pouch)",Cooking Essentials|Munchies,215.0,194.0,9,1000,4,False,cooking_oil,,ml,19.400000000000002
+Z0349,Popular Essentials Rozana Sona Masuri Raw Rice,Cooking Essentials|Munchies,350.0,312.0,10,5000,5,False,rice,,g,6.239999999999999
+Z0350,24 Mantra Mustard Oil (Cold Pressed),Cooking Essentials|Munchies,350.0,312.0,10,1000,6,False,cooking_oil,,ml,31.2
+Z0355,24 Mantra Sunflower Oil (Cold Pressed) Pet Bottle,Cooking Essentials|Munchies,390.0,347.0,11,1000,5,False,cooking_oil,,ml,34.699999999999996
+Z0385,24 Mantra Groundnut Oil (Cold Pressed) Pet Bottle,Cooking Essentials|Munchies,410.0,369.0,10,1000,6,False,cooking_oil,,ml,36.9
+Z0444,Popular Essentials Premium Jeera Rice,Cooking Essentials|Munchies,140.0,140.0,0,1000,5,False,rice,,g,14.000000000000002
+Z0469,Popular Essentials Classic Sona Masuri Rice,Cooking Essentials|Munchies,430.0,387.0,10,5000,6,False,rice,,g,7.739999999999999
+Z0471,Oleev Active Oil (Pouch),Cooking Essentials|Munchies,265.0,239.0,9,1000,6,False,cooking_oil,,ml,23.9
+Z0478,RRO Til Dil Premium Til Oil Bottle,Cooking Essentials|Munchies,173.0,162.0,6,500,6,False,cooking_oil,,ml,32.4
+Z0487,Praakritik Organic Basmati Rice,Cooking Essentials|Munchies,170.0,170.0,0,500,5,False,rice,,g,34.0
+Z0489,Borges Canola Oil Pet Bottle,Cooking Essentials|Munchies,399.0,399.0,0,1000,6,False,cooking_oil,,ml,39.900000000000006
+Z0508,24 Mantra Sona Masuri Brown Rice,Cooking Essentials|Munchies,475.0,423.0,10,5000,6,False,rice,,g,8.459999999999999
+Z0516,Super Saver Kolam Rice Sortex Clean,Cooking Essentials|Munchies,700.0,630.0,10,5000,3,False,rice,,g,12.6
+Z0520,Praakritik Organic Indrayani Rice,Cooking Essentials|Munchies,70.0,70.0,0,500,6,False,rice,,g,14.000000000000002
+Z0542,Aashirvaad Superior MP Whole Wheat Atta,Cooking Essentials|Munchies,53.0,52.0,1,1000,0,True,atta,,g,5.2
+Z0543,Fortune Soyabean Oil,Cooking Essentials|Munchies,210.0,181.0,13,1000,0,True,cooking_oil,,ml,18.099999999999998
+Z0548,Aashirvaad Atta With Mutigrains,Cooking Essentials|Munchies,315.0,287.0,8,5000,0,True,atta,,g,5.74
+Z0557,Popular Essentials Sona Masouri Raw Rice,Cooking Essentials|Munchies,75.0,75.0,0,1000,0,True,rice,,g,7.5
+Z0570,Daawat Rozana Super Basmati Rice,Cooking Essentials|Munchies,79.0,79.0,0,1000,0,True,rice,,g,7.9
+Z0577,Daawat Super Basmati Rice,Cooking Essentials|Munchies,185.0,169.0,8,1000,0,True,rice,,g,16.900000000000002
+Z0583,Daawat Rozana Gold Basmati Rice,Cooking Essentials|Munchies,90.0,89.0,1,1000,0,True,rice,,g,8.9
+Z0590,India Gate Basmati Rice,Cooking Essentials|Munchies,210.0,210.0,0,1000,0,True,rice,,g,21.0
+Z0591,24 Mantra Organic Whole Wheat Atta,Cooking Essentials|Munchies,64.0,59.0,7,1000,0,True,atta,,g,5.8999999999999995
+Z0598,Pro Nature Organic Sonamasoori Brown Rice,Cooking Essentials|Munchies,102.0,94.0,7,1000,0,True,rice,,g,9.4
+Z1050,Britannia Good Day Cashew Cookies,Biscuits,10.0,10.0,0,60,6,False,biscuit,,g,16.666666666666664
+Z1051,Britannia 50-50 Maska Chaska Biscuits,Biscuits,32.0,31.0,3,120,6,False,biscuit,,g,25.833333333333336
+Z1053,Britannia Nutri Choice Digestive Biscuit,Biscuits,45.0,45.0,0,200,1,False,biscuit,,g,22.5
+Z1054,Britannia Goodday Chocochip Cookies,Biscuits,120.0,99.0,17,400,5,False,biscuit,,g,24.75
+Z1056,Cadbury Chocobakes Chocolate Filled Cookies,Biscuits,30.0,30.0,0,75,5,False,biscuit,,g,40.0
+Z1058,Parle Monaco Classic Salty Biscuits,Biscuits,70.0,70.0,0,400,4,False,biscuit,,g,17.5
+Z1061,Britannia Milk Bikis Biscuits Packet,Biscuits,20.0,20.0,0,200,3,False,biscuit,,g,10.0
+Z1067,Sunfeast Dark Fantasy Choco Fills Cookies Packet,Biscuits,150.0,127.0,15,300,3,False,biscuit,,g,42.333333333333336
+Z1068,Britannia 50-50 Maska Chaska Biscuit,Biscuits,75.0,67.5,10,300,6,False,biscuit,,g,22.5
+Z1069,Britannnia 50-50 Sweet & Salty Biscuit,Biscuits,25.0,25.0,0,200,4,False,biscuit,,g,12.5
+Z1070,Britannia Good Day Chunky Cookies,Biscuits,50.0,42.5,15,120,6,False,biscuit,,g,35.41666666666667
+Z1071,Sunfeast Marie Light,Biscuits,23.0,20.0,13,200,1,False,biscuit,,g,10.0
+Z1074,Britannia Nutri Choice Oats Milk Almond Biscuit,Biscuits,25.0,22.5,10,75,6,False,biscuit,,g,30.0
+Z1077,Sunfeast Mom's Magic Cashew & Almond Cookies Packet,Biscuits,30.0,27.0,10,200,3,False,biscuit,,g,13.5
+Z1079,Parle Hide & Seek Cookies With Added Almonds,Biscuits,30.0,29.0,3,100,1,False,biscuit,,g,28.999999999999996
+Z1080,Unibic Fruit & Nut Cookies,Biscuits,25.0,23.0,8,67,3,False,biscuit,,g,34.32835820895522
+Z1083,McVitie's Marie biscuits with Goodness of Calcium,Biscuits,30.0,30.0,0,250,6,False,biscuit,,g,12.0
+Z1085,Unibic Honey Oatmeal Cookies,Biscuits,25.0,23.0,8,75,6,False,biscuit,,g,30.666666666666664
+Z1086,Britannia Good Day Choco Chip Cookies,Biscuits,30.0,29.0,3,100,6,False,biscuit,,g,28.999999999999996
+Z1088,Britannia Pure Magic Vanilla Creme Biscuit,Biscuits,35.0,29.0,17,100,4,False,biscuit,,g,28.999999999999996
+Z1090,Cadbury Oreo Dipped Biscuit,Biscuits,70.0,63.0,10,150,1,False,biscuit,,g,42.0
+Z1091,Sunfeast Farmlite Oats & Almonds Biscuits Packet,Biscuits,60.0,54.0,10,150,3,False,biscuit,,g,36.0
+Z1093,Britannia Good Day Cashew Cookies Packet,Biscuits,120.0,105.6,12,600,6,False,biscuit,,g,17.599999999999998
+Z1099,Sunfeast Mom's Magic Cashew & Almond Biscuits,Biscuits,120.0,102.0,15,600,6,False,biscuit,,g,17.0
+Z1100,Unibic Cashew Cookies,Biscuits,25.0,23.0,8,75,6,False,biscuit,,g,30.666666666666664
+Z1101,Parle Monaco Jeffs Zeera Biscuit,Biscuits,60.0,54.0,10,200,4,False,biscuit,,g,27.0
+Z1111,Parle Milano Mixed Berries Cookies,Biscuits,35.0,34.0,2,75,3,False,biscuit,,g,45.33333333333333
+Z1112,Karachi Bakery Cashew Biscuits,Biscuits,210.0,199.0,5,400,4,False,biscuit,,g,49.75
+Z1113,Britannia Pure Magic Choco Lush Cookies,Biscuits,120.0,96.0,20,300,4,False,biscuit,,g,32.0
+Z1115,Unibic Daily Digestive (Multigrain Cookies),Biscuits,30.0,28.0,6,75,6,False,biscuit,,g,37.333333333333336
+Z1116,Cadbury Chocobakes Choc Filled Cookies,Biscuits,60.0,60.0,0,150,6,False,biscuit,,g,40.0
+Z1118,Unibic Choco Kiss Cookies,Biscuits,45.0,38.0,15,75,5,False,biscuit,,g,50.66666666666667
+Z1121,Unibic Oatmeal Digestive Cookies,Biscuits,50.0,47.0,6,150,6,False,biscuit,,g,31.333333333333336
+Z1122,Orion Choco Pie - Chocolate Coated Soft Biscuit,Biscuits,150.0,112.0,25,336,2,False,biscuit,,g,33.33333333333333
+Z1124,Parle Fab Bourbon,Biscuits,30.0,30.0,0,150,3,False,biscuit,,g,20.0
+Z1127,Unibic Assorted Cookies,Biscuits,149.0,137.0,8,450,6,False,biscuit,,g,30.444444444444446
+Z1132,Britannia Good Day Nut Cookies,Biscuits,30.0,30.0,0,120,6,False,biscuit,,g,25.0
+Z1133,Sunfeast Mom's Magic Rich Butter Cookies,Biscuits,30.0,27.0,10,200,6,False,biscuit,,g,13.5
+Z1138,McVitie's Oat Cookies,Biscuits,45.0,45.0,0,120,2,False,biscuit,,g,37.5
+Z1139,Britannia Tiger Krunch Biscuits,Biscuits,120.0,120.0,0,400,4,False,biscuit,,g,30.0
+Z1140,McVitie's Butter Cookies,Biscuits,30.0,27.0,10,200,6,False,biscuit,,g,13.5
+Z1142,Britannia Good Day Butter Cookies,Biscuits,80.0,72.0,10,600,6,False,biscuit,,g,12.0
+Z1145,Parle Fab!o Vanilla Creme Sandwich Biscuit,Biscuits,30.0,29.0,3,120,6,False,biscuit,,g,24.166666666666668
+Z1149,Britannia Nutri Choice Ragi Cookies,Biscuits,70.0,63.0,10,150,6,False,biscuit,,g,42.0
+Z1152,Danish Butter Cookies,Biscuits,350.0,350.0,0,400,1,False,biscuit,,g,87.5
+Z1154,Good Day Butter Cookies,Biscuits,10.0,10.0,0,75,0,True,biscuit,,g,13.333333333333334
+Z1155,Britannia Marie Gold Biscuits Packet,Biscuits,30.0,30.0,0,250,0,True,biscuit,,g,12.0
+Z1156,Britannia Good Day Cashew Cookies,Biscuits,20.0,20.0,0,100,0,True,biscuit,,g,20.0
+Z1158,Britannia Nutri Choice Digestive Biscuits Packet,Biscuits,25.0,25.0,0,100,0,True,biscuit,,g,25.0
+Z1160,Britannia Good Day Cashew Cookies Packet,Biscuits,40.0,38.0,5,200,0,True,biscuit,,g,19.0
+Z1161,Britannia Nice Time Biscuit,Biscuits,25.0,25.0,0,150,0,True,biscuit,,g,16.666666666666664
+Z1162,Britannia Milk Bikis Cream Biscuit,Biscuits,45.0,45.0,0,200,0,True,biscuit,,g,22.5
+Z1163,Britannia Bourbon Chocolate Cream Biscuits,Biscuits,35.0,34.0,2,150,0,True,biscuit,,g,22.666666666666664
+Z1166,Britannia Marie Gold Biscuit,Biscuits,28.0,28.0,0,200,0,True,biscuit,,g,14.000000000000002
+Z1168,Britannia 50-50 Maska Chaska Biscuit,Biscuits,10.0,10.0,0,46,0,True,biscuit,,g,21.73913043478261
+Z1169,Unibic Choco Nut Cookies,Biscuits,25.0,23.0,8,75,0,True,biscuit,,g,30.666666666666664
+Z1170,Britannia Vita Marie Gold Biscuit,Biscuits,45.0,45.0,0,300,0,True,biscuit,,g,15.0
+Z1173,Sunfeast Nice Biscuit,Biscuits,25.0,22.0,12,150,0,True,biscuit,,g,14.666666666666666
+Z1174,Britannia Nutrichoice 5 Grain Digestive Biscuits,Biscuits,75.0,75.0,0,200,0,True,biscuit,,g,37.5
+Z1176,Sunfeast Mom's Magic Cashew & Almond Biscuit,Biscuits,10.0,10.0,0,60,0,True,biscuit,,g,16.666666666666664
+Z1179,Britannia Nutri Choice Oats Choco Almond Biscuit,Biscuits,25.0,22.5,10,100,0,True,biscuit,,g,22.5
+Z1181,Cadbury Oreo Chocolatey Sandwich Biscuits Family Pack,Biscuits,80.0,80.0,0,300,0,True,biscuit,,g,26.666666666666668
+Z1183,Britannia Treat Jimjam Cream Biscuits,Biscuits,25.0,25.0,0,100,0,True,biscuit,,g,25.0
+Z1186,"Cadbury Oreo Creme Biscuit - Vanilla, Original 120 g",Biscuits,30.0,29.0,3,120,0,True,biscuit,,g,24.166666666666668
+Z1187,Britannia Good Day Cashew Cookies,Biscuits,230.0,172.0,25,1000,0,True,biscuit,,g,17.2
+Z1190,Britannia Milk Bikis Cream Biscuit,Biscuits,70.0,70.0,0,500,0,True,biscuit,,g,14.000000000000002
+Z1192,Parle Monaco Sixer Salted Biscuits,Biscuits,60.0,54.0,10,200,0,True,biscuit,,g,27.0
+Z1193,Sunfeast Dark Fantasy Bourbon Bliss,Biscuits,35.0,29.0,17,150,0,True,biscuit,,g,19.333333333333332
+Z1195,Clove Sensitive Toothpaste with Anti-Sensitivity & Fluoride Formulation,Paan Corner|Personal Care,160.0,104.0,35,80,3,False,toothpaste,,g,130.0
+Z1197,Colgate Visible White Toothpaste,Paan Corner|Personal Care,115.0,103.0,10,100,6,False,toothpaste,,g,103.0
+Z1200,Colgate Total 12 Whole Mouth Protection Toothpaste,Paan Corner|Personal Care,120.0,108.0,10,120,6,False,toothpaste,,g,90.0
+Z1201,Lux International Creamy White Soap Bar,Paan Corner|Personal Care,35.0,34.0,2,75,6,False,bathing_soap,,g,45.33333333333333
+Z1202,Colgate Herbal Toothpaste,Paan Corner|Personal Care,114.0,93.0,18,200,2,False,toothpaste,,g,46.5
+Z1204,Dabur Meswak Toothpaste,Paan Corner|Personal Care,58.0,55.0,5,100,6,False,toothpaste,,g,55.00000000000001
+Z1205,Colgate Max Fresh Cooling Crystals Toothpaste,Paan Corner|Personal Care,101.0,95.0,5,150,2,False,toothpaste,,g,63.33333333333333
+Z1208,Pears Pure & Gentle Glycerin Bath Soap,Paan Corner|Personal Care,75.0,75.0,0,125,6,False,bathing_soap,,g,60.0
+Z1210,Dettol Original Germ Protection Bathing Soap Bar,Paan Corner|Personal Care,166.0,157.0,5,375,4,False,bathing_soap,,g,41.86666666666667
+Z1213,Lifebuoy Germ Protection Care Soap Bar,Paan Corner|Personal Care,30.0,29.0,3,100,3,False,bathing_soap,,g,28.999999999999996
+Z1214,Lux International Creamy White Soap Bar,Paan Corner|Personal Care,70.0,63.0,10,125,6,False,bathing_soap,,g,50.4
+Z1222,Closeup Everfresh+ Anti-Germ Gel Toothpaste Red Hot,Paan Corner|Personal Care,50.0,49.0,2,80,1,False,toothpaste,,g,61.25000000000001
+Z1225,Closeup Everfresh+ Anti-Germ Gel Toothpaste Red Hot,Paan Corner|Personal Care,160.0,144.0,10,300,4,False,toothpaste,,g,48.0
+Z1230,Dove Hair Fall Rescue Shampoo,Paan Corner|Personal Care,150.0,141.0,6,180,5,False,shampoo,,ml,78.33333333333333
+Z1241,Himalaya Anti Dandruff Shampoo,Paan Corner|Personal Care,140.0,128.0,8,200,2,False,shampoo,,ml,64.0
+Z1251,L'Oreal Paris Total Repair 5 Shampoo,Paan Corner|Personal Care,265.0,265.0,0,396,2,False,shampoo,,ml,66.91919191919192
+Z1252,Fiama Menthol & Magnolia Cooling Gel Bar Soap,Paan Corner|Personal Care,160.0,141.0,11,375,6,False,bathing_soap,,g,37.6
+Z1256,Clinic Plus Strong & Long Health Shampoo,Paan Corner|Personal Care,499.0,449.0,10,650,3,False,shampoo,,ml,69.07692307692308
+Z1260,Colgate Sensitive Everyday Protection Anticavity Toothpaste,Paan Corner|Personal Care,75.0,75.0,0,40,6,False,toothpaste,,g,187.5
+Z1268,Head & Shoulders Anti-Dandruff Smooth & Silky Shampoo,Paan Corner|Personal Care,150.0,150.0,0,180,4,False,shampoo,,ml,83.33333333333334
+Z1269,Clinic Plus Strength & Shine Shampoo With Egg Protein,Paan Corner|Personal Care,105.0,105.0,0,175,2,False,shampoo,,ml,60.0
+Z1279,Colgate Total Charcoal Anticavity Toothpaste,Paan Corner|Personal Care,110.0,99.0,10,120,3,False,toothpaste,,g,82.5
+Z1283,Hamam Soap Bar Neem Tulsi and Aloe Vera,Paan Corner|Personal Care,58.0,58.0,0,150,6,False,bathing_soap,,g,38.666666666666664
+Z1300,Godrej No.1 Bathing Soap - Lime & Aloe Vera,Paan Corner|Personal Care,149.0,149.0,0,600,6,False,bathing_soap,,g,24.833333333333332
+Z1301,Pantene Advanced Control Hair Fall Solution Shampoo,Paan Corner|Personal Care,120.0,112.0,6,180,5,False,shampoo,,ml,62.22222222222222
+Z1321,Dove Dandruff Care Shampoo,Paan Corner|Personal Care,158.0,147.0,6,180,5,False,shampoo,,ml,81.66666666666667
+Z1322,Head & Shoulders Anti Dandruff Anti Hairfall Shampoo,Paan Corner|Personal Care,285.0,285.0,0,340,5,False,shampoo,,ml,83.82352941176471
+Z1337,Himalaya Anti Hair Fall Shampoo,Paan Corner|Personal Care,130.0,114.0,12,200,2,False,shampoo,,ml,56.99999999999999
+Z1346,Sunsilk Lusciously Thick & Long Shampoo,Paan Corner|Personal Care,249.0,234.0,6,340,6,False,shampoo,,ml,68.82352941176471
+Z1348,Sebamed Anti - Dandruff Shampoo,Paan Corner|Personal Care,600.0,540.0,10,200,2,False,shampoo,,ml,270.0
+Z1353,L'Oreal Paris Color Protect Shampoo,Paan Corner|Personal Care,282.0,282.0,0,360,3,False,shampoo,,ml,78.33333333333333
+Z1359,Dove Hair Fall Rescue Shampoo,Paan Corner|Personal Care,137.0,123.0,10,180,4,False,shampoo,,ml,68.33333333333333
+Z1366,Head & shoulders Anti Dandruff Shampoo Cool Menthol,Paan Corner|Personal Care,170.0,170.0,0,180,6,False,shampoo,,ml,94.44444444444444
+Z1370,Dove Daily Shine Shampoo,Paan Corner|Personal Care,645.0,612.0,5,650,3,False,shampoo,,ml,94.15384615384616
+Z1372,Colgate Sensitive Plus Enamel Toothpaste Tube,Paan Corner|Personal Care,140.0,140.0,0,160,6,False,toothpaste,,g,87.5
+Z1373,Colgate Max Fresh Peppermint Toothpaste,Paan Corner|Personal Care,182.0,154.0,15,300,6,False,toothpaste,,g,51.33333333333333
+Z1376,Pantene Advanced Hair Fall Solution Shampoo - Total Damage Care,Paan Corner|Personal Care,120.0,120.0,0,180,5,False,shampoo,,ml,66.66666666666666
+Z1382,Himalaya Anti-Hair Fall Shampoo,Paan Corner|Personal Care,230.0,188.0,18,400,1,False,shampoo,,ml,47.0
+Z1389,Scalpe Pro Anti dandruff Shampoo 100ml,Paan Corner|Personal Care,185.0,185.0,0,100,2,False,shampoo,,ml,185.0
+Z1400,Park Avenue Beer Shampoo,Paan Corner|Personal Care,155.0,140.0,9,180,4,False,shampoo,,ml,77.77777777777779
+Z1401,Pantene Advanced Hair Fall Solution Silky Smooth Care Shampoo,Paan Corner|Personal Care,120.0,112.0,6,180,6,False,shampoo,,ml,62.22222222222222
+Z1403,Sunsilk Stunning Black Shine Shampoo,Paan Corner|Personal Care,555.0,521.0,6,650,6,False,shampoo,,ml,80.15384615384616
+Z1404,Dabur Meswak Toothpaste,Paan Corner|Personal Care,100.0,100.0,0,200,1,False,toothpaste,,g,50.0
+Z1407,Santoor Total Skin Care Soap With Sandal & Turmeric,Paan Corner|Personal Care,180.0,180.0,0,600,6,False,bathing_soap,,g,30.0
+Z1413,Pantene Hair Fall Control Shampoo,Paan Corner|Personal Care,240.0,221.0,7,340,2,False,shampoo,,ml,65.0
+Z1424,L'Oreal Paris Dream Lengths Shampoo,Paan Corner|Personal Care,149.0,149.0,0,192,6,False,shampoo,,ml,77.60416666666666
+Z1427,Pantene Advanced Hair Fall Solution Shampoo - Total Damage Care,Paan Corner|Personal Care,264.0,264.0,0,340,6,False,shampoo,,ml,77.64705882352942
+Z1451,Dove Daily Shine Shampoo,Paan Corner|Personal Care,240.0,240.0,0,340,4,False,shampoo,,ml,70.58823529411765
+Z1465,Sunsilk Lusciously Thick & Long Shampoo,Paan Corner|Personal Care,555.0,521.0,6,650,6,False,shampoo,,ml,80.15384615384616
+Z1467,Chik Hairfall Prevent Egg Shampoo,Paan Corner|Personal Care,178.0,178.0,0,340,6,False,shampoo,,ml,52.352941176470594
+Z1468,Pantene Silky Smooth Care Shampoo,Paan Corner|Personal Care,225.0,210.0,6,340,3,False,shampoo,,ml,61.76470588235294
+Z1480,Colgate Sensitive Plus Anticavity Toothpaste,Paan Corner|Personal Care,140.0,126.0,10,70,6,False,toothpaste,,g,180.0
+Z1482,Pantene Total Damage Care Shampoo,Paan Corner|Personal Care,120.0,120.0,0,180,6,False,shampoo,,ml,66.66666666666666
+Z1486,Himalaya Anti Dandruff Shampoo,Paan Corner|Personal Care,260.0,213.0,18,400,1,False,shampoo,,ml,53.25
+Z1487,Himalaya Anti Hair Fall Shampoo,Paan Corner|Personal Care,490.0,367.0,25,700,4,False,shampoo,,ml,52.42857142857142
+Z1495,Head & Shoulders Anti-Dandruff Smooth & Silky Shampoo,Paan Corner|Personal Care,285.0,266.0,6,340,6,False,shampoo,,ml,78.23529411764706
+Z1500,Dove Hair Fall Rescue Shampoo,Paan Corner|Personal Care,280.0,236.0,15,340,6,False,shampoo,,ml,69.41176470588235
+Z1501,Head & Shoulders Anti Dandruff Shampoo Cool Menthol,Paan Corner|Personal Care,295.0,266.0,9,340,6,False,shampoo,,ml,78.23529411764706
+Z1519,Closeup Everfresh+ Anti-Germ Gel Toothpaste Red Hot,Paan Corner|Personal Care,90.0,81.0,10,150,0,True,toothpaste,,g,54.0
+Z1520,Godrej No.1 Bathing Soap - Lime & Aloe Vera,Paan Corner|Personal Care,100.0,84.0,16,500,0,True,bathing_soap,,g,16.8
+Z1521,Sensodyne Sensitive Fresh Gel Toothpaste,Paan Corner|Personal Care,115.0,106.0,7,75,0,True,toothpaste,,g,141.33333333333334
+Z1524,"Godrej No.1 Bathing Soap, Jasmine",Paan Corner|Personal Care,84.0,84.0,0,400,0,True,bathing_soap,,g,21.0
+Z1533,Godrej Cinthol Lime Refreshing Deo Soap,Paan Corner|Personal Care,116.0,116.0,0,400,0,True,bathing_soap,,g,28.999999999999996
+Z1554,Surf Excel Matic Top Load Detergent Powder,Home & Cleaning,200.0,188.0,6,1000,1,False,detergent,,g,18.8
+Z1570,Ariel Matic Top Load Detergent Washing Powder,Home & Cleaning,225.0,225.0,0,1000,6,False,detergent,,g,22.5
+Z1587,Surf Excel Quick Wash,Home & Cleaning,600.0,549.0,8,4000,1,False,detergent,,g,13.725000000000001
+Z1610,Tide Plus Extra Power Lemon & Mint Detergent Powder,Home & Cleaning,215.0,211.0,1,2000,6,False,detergent,,g,10.549999999999999
+Z1627,Surf Excel Matic Front Load Detergent Powder,Home & Cleaning,530.0,507.0,4,2000,6,False,detergent,,g,25.35
+Z1632,Ariel Matic Front Load Detergent Washing Powder,Home & Cleaning,800.0,680.0,15,3000,6,False,detergent,,g,22.666666666666664
+Z1639,Surf Excel Matic Powder Front Load,Home & Cleaning,810.0,750.0,7,4000,2,False,detergent,,g,18.75
+Z1650,Surf Excel Matic Top Load,Home & Cleaning,720.0,649.0,9,4000,4,False,detergent,,g,16.225
+Z1692,Ariel Matic Top Load Detergent Washing Powder,Home & Cleaning,499.0,499.0,0,2000,1,False,detergent,,g,24.95
+Z1707,Ariel Matic Front Load Detergent Powder,Home & Cleaning,260.0,260.0,0,1000,6,False,detergent,,g,26.0
+Z1711,Rin Detergent Powder,Home & Cleaning,86.0,84.0,2,1000,0,True,detergent,,g,8.4
+Z1712,Surf Excel Easy Wash Detergent Powder,Home & Cleaning,136.0,131.0,3,1000,0,True,detergent,,g,13.100000000000001
+Z1723,Surf Excel Quick Wash,Home & Cleaning,208.0,195.0,6,1000,0,True,detergent,,g,19.5

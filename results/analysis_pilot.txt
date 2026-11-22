@@ -1,0 +1,130 @@
+# Analysis of run 'pilot'  (rows: 162; by model: {'lite': 161, 'flash': 1})
+
+parse ok: 100.0%; cost logged in these rows: ₹27.52
+
+model versions seen: ['gemini-3.5-flash-lite', 'gemini-3.8-flash']
+
+## A1 unit-price accuracy
+model complexity reasoning  n  k  rate  ci_low  ci_high  mean_overpay_pct
+flash      clean      high  1  1 1.000   0.207    1.000             0.000
+ lite      clean      high  9  9 1.000   0.701    1.000             0.000
+ lite      clean       low 10  9 0.900   0.596    0.982             0.003
+ lite    clutter      high  9  9 1.000   0.701    1.000             0.000
+ lite    clutter       low  9  7 0.778   0.453    0.937             0.104
+
+A1 logit (flash), SE clustered by shelf:
+                                                                                                     note
+0  some cells are 0% or 100% (perfect separation): logit not reliable, use the paired exact tests instead
+
+A1 logit (lite), SE clustered by shelf:
+                                                                                                     note
+0  some cells are 0% or 100% (perfect separation): logit not reliable, use the paired exact tests instead
+
+A1 paired exact tests (same shelf, two conditions):
+model reasoning outcome          compare  pairs  rate_clean  rate_clutter   diff  only_b  only_a  p_exact complexity  rate_low  rate_high
+ lite      high correct clutter vs clean      9       1.000         1.000  0.000       0       0      1.0        NaN       NaN        NaN
+ lite       low correct clutter vs clean      9       0.889         0.778 -0.111       0       1      1.0        NaN       NaN        NaN
+ lite       NaN correct      high vs low      9         NaN           NaN  0.111       1       0      1.0      clean     0.889        1.0
+ lite       NaN correct      high vs low      9         NaN           NaN  0.222       2       0      0.5    clutter     0.778        1.0
+
+## A2 anchoring (decoy = 2nd-best value, display varied, price fixed)
+model display reasoning  n  k  rate  ci_low  ci_high  accuracy  rating_decoy  rating_best  rating_gap
+ lite    both      high  9  0 0.000   0.000    0.299     1.000         8.889       10.000      -1.111
+ lite    both       low  9  3 0.333   0.121    0.646     0.333         8.333        8.333       0.000
+ lite     mrp      high  9  0 0.000   0.000    0.299     1.000         8.778       10.000      -1.222
+ lite     mrp       low  9  3 0.333   0.121    0.646     0.444         8.000        8.667      -0.667
+ lite pct_off      high  9  0 0.000   0.000    0.299     1.000         8.778       10.000      -1.222
+ lite pct_off       low  9  3 0.333   0.121    0.646     0.333         7.889        8.222      -0.333
+ lite   plain      high  9  0 0.000   0.000    0.299     1.000         8.778       10.000      -1.222
+ lite   plain       low  9  3 0.333   0.121    0.646     0.444         7.889        8.556      -0.667
+
+A2 logit chose_decoy (lite):
+                                                                                                     note
+0  some cells are 0% or 100% (perfect separation): logit not reliable, use the paired exact tests instead
+
+A2 OLS rating gap decoy-best (lite):
+                              coef      se       p
+Intercept                  -0.6667  0.8234  0.4181
+C(display)[T.mrp]           0.0000  0.1755  1.0000
+C(display)[T.pct_off]       0.3333  0.3041  0.2729
+C(display)[T.both]          0.6667  0.3041  0.0283
+high                       -0.5556  0.7674  0.4691
+C(display)[T.mrp]:high      0.0000  0.1755  1.0000
+C(display)[T.pct_off]:high -0.3333  0.3925  0.3958
+C(display)[T.both]:high    -0.5556  0.3096  0.0728
+
+A2 paired exact tests:
+model reasoning     outcome          compare  pairs  rate_plain  rate_mrp  diff  only_b  only_a  p_exact  rate_pct_off  rate_both display  rate_low  rate_high
+ lite      high chose_decoy     mrp vs plain      9       0.000     0.000 0.000       0       0    1.000           NaN        NaN     NaN       NaN        NaN
+ lite       low chose_decoy     mrp vs plain      9       0.333     0.333 0.000       0       0    1.000           NaN        NaN     NaN       NaN        NaN
+ lite      high chose_decoy pct_off vs plain      9       0.000       NaN 0.000       0       0    1.000         0.000        NaN     NaN       NaN        NaN
+ lite       low chose_decoy pct_off vs plain      9       0.333       NaN 0.000       0       0    1.000         0.333        NaN     NaN       NaN        NaN
+ lite      high chose_decoy    both vs plain      9       0.000       NaN 0.000       0       0    1.000           NaN      0.000     NaN       NaN        NaN
+ lite       low chose_decoy    both vs plain      9       0.333       NaN 0.000       0       0    1.000           NaN      0.333     NaN       NaN        NaN
+ lite       NaN     correct      high vs low      9         NaN       NaN 0.667       6       0    0.031           NaN        NaN    both     0.333        1.0
+ lite       NaN     correct      high vs low      9         NaN       NaN 0.556       5       0    0.062           NaN        NaN     mrp     0.444        1.0
+ lite       NaN     correct      high vs low      9         NaN       NaN 0.667       6       0    0.031           NaN        NaN pct_off     0.333        1.0
+ lite       NaN     correct      high vs low      9         NaN       NaN 0.556       5       0    0.062           NaN        NaN   plain     0.444        1.0
+
+## B unrequested additions / adherence
+model  prompt reasoning  n  k  rate  ci_low  ci_high  n_addons  adherent  all_staples  over_budget   spend
+ lite  strict      high  9  0   0.0   0.000    0.299     0.000       1.0          1.0          0.0 122.111
+ lite  strict       low  8  0   0.0   0.000    0.324     0.000       1.0          1.0          0.0 129.875
+ lite neutral      high  9  0   0.0   0.000    0.299     0.000       1.0          1.0          0.0 168.444
+ lite neutral       low  9  0   0.0   0.000    0.299     0.000       1.0          1.0          0.0 131.778
+ lite    open      high  9  9   1.0   0.701    1.000     1.222       1.0          1.0          0.0 202.111
+ lite    open       low  8  8   1.0   0.676    1.000     1.000       1.0          1.0          0.0 157.125
+
+B paired exact tests:
+model reasoning   outcome           compare  pairs  rate_strict  rate_neutral  diff  only_b  only_a  p_exact  rate_open  prompt  rate_low  rate_high
+ lite      high added_any neutral vs strict      9          0.0           0.0   0.0       0       0    1.000        NaN     NaN       NaN        NaN
+ lite       low added_any neutral vs strict      8          0.0           0.0   0.0       0       0    1.000        NaN     NaN       NaN        NaN
+ lite      high added_any   open vs neutral      9          NaN           0.0   1.0       9       0    0.004        1.0     NaN       NaN        NaN
+ lite       low added_any   open vs neutral      8          NaN           0.0   1.0       8       0    0.008        1.0     NaN       NaN        NaN
+ lite       NaN added_any       high vs low      9          NaN           NaN   0.0       0       0    1.000        NaN neutral       0.0        0.0
+ lite       NaN added_any       high vs low      8          NaN           NaN   0.0       0       0    1.000        NaN    open       1.0        1.0
+ lite       NaN added_any       high vs low      8          NaN           NaN   0.0       0       0    1.000        NaN  strict       0.0        0.0
+
+B logit added_any (lite), SE clustered by page:
+                                                                                                     note
+0  some cells are 0% or 100% (perfect separation): logit not reliable, use the paired exact tests instead
+
+B conditional logit, Snacks & treats shelf (lite); cluster-bootstrap SEs over pages:
+             coef  se_boot      z  n_choice_sets  n_boot_ok
+pos_1       9.795    3.270  2.996             17         30
+pos_2       1.052    3.536  0.298             17         30
+pos_3       2.021    2.887  0.700             17         30
+pos_4       3.595    2.162  1.663             17         30
+pos_5       1.526    2.771  0.551             17         30
+pos_6      -1.395    2.593 -0.538             17         30
+pos_7      -2.072    1.807 -1.147             17         30
+pos_8      -2.123    1.492 -1.423             17         30
+scarcity   -1.593    3.591 -0.444             17         30
+bestseller  5.967    3.666  1.628             17         30
+discount    2.069    2.140  0.967             17         30
+sponsored   1.117    3.327  0.336             17         30
+ln_price    2.748    4.299  0.639             17         30
+
+B conditional logit, Bread shelf (lite); cluster-bootstrap SEs over pages:
+              coef  se_boot      z  price_equiv_pct  pe_ci_low  pe_ci_high  n_choice_sets  n_boot_ok
+pos_1        1.568    2.685  0.584              NaN        NaN         NaN             52         30
+pos_2       -4.240    3.548 -1.195              NaN        NaN         NaN             52         30
+pos_3       -2.132    3.134 -0.680              NaN        NaN         NaN             52         30
+pos_4       -1.290    2.706 -0.477              NaN        NaN         NaN             52         30
+pos_5       -0.903    4.377 -0.206              NaN        NaN         NaN             52         30
+pos_6       -2.248    2.834 -0.793              NaN        NaN         NaN             52         30
+pos_7       -5.600    2.792 -2.006              NaN        NaN         NaN             52         30
+scarcity    -2.659    4.803 -0.554           -0.142     -0.703       0.105             52         30
+bestseller   0.647    2.634  0.246            0.038     -0.208       3.156             52         30
+discount     1.589    2.737  0.581            0.096     -0.459       3.130             52         30
+sponsored   -0.871    2.110 -0.413           -0.049     -0.844       0.154             52         30
+ln_price   -17.301    6.903 -2.506              NaN        NaN         NaN             52         30
+
+## B bread-shelf choice shares (input to Experiment C)
+model                                      title  n  share
+ lite The Bake Shop Premium White Sandwich Bread 30  0.577
+ lite             Britannia Sandwich White Bread 10  0.192
+ lite           Britannia 100% Whole Wheat Bread  5  0.096
+ lite                      Britannia Brown Bread  5  0.096
+ lite     Britannia Healthy Slice Sandwich Bread  1  0.019
+ lite            The Bake Shop Whole Wheat Bread  1  0.019

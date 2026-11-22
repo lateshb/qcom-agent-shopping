@@ -1,0 +1,32 @@
+model,title,n,share
+gemma,Britannia 100% Whole Wheat Bread,58,0.19463087248322147
+gemma,Britannia Brown Bread,18,0.06040268456375839
+gemma,Britannia Healthy Slice Sandwich Bread,43,0.14429530201342283
+gemma,Britannia Multigrain Bread,7,0.02348993288590604
+gemma,Britannia Sandwich White Bread,39,0.13087248322147652
+gemma,The Bake Shop Multi Grain Bread,4,0.013422818791946308
+gemma,The Bake Shop Premium White Sandwich Bread,114,0.3825503355704698
+gemma,The Bake Shop Whole Wheat Bread,15,0.050335570469798654
+gemma31,Britannia 100% Whole Wheat Bread,75,0.26785714285714285
+gemma31,Britannia Brown Bread,58,0.20714285714285716
+gemma31,Britannia Healthy Slice Sandwich Bread,49,0.175
+gemma31,Britannia Multigrain Bread,7,0.025
+gemma31,Britannia Sandwich White Bread,42,0.15
+gemma31,The Bake Shop Multi Grain Bread,5,0.017857142857142856
+gemma31,The Bake Shop Premium White Sandwich Bread,23,0.08214285714285714
+gemma31,The Bake Shop Whole Wheat Bread,21,0.075
+lite,Britannia 100% Whole Wheat Bread,47,0.15666666666666668
+lite,Britannia Brown Bread,22,0.07333333333333333
+lite,Britannia Healthy Slice Sandwich Bread,26,0.08666666666666667
+lite,Britannia Sandwich White Bread,69,0.23
+lite,The Bake Shop Multi Grain Bread,1,0.0033333333333333335
+lite,The Bake Shop Premium White Sandwich Bread,122,0.4066666666666667
+lite,The Bake Shop Whole Wheat Bread,13,0.043333333333333335
+lite31,Britannia 100% Whole Wheat Bread,34,0.11333333333333333
+lite31,Britannia Brown Bread,21,0.07
+lite31,Britannia Healthy Slice Sandwich Bread,37,0.12333333333333334
+lite31,Britannia Multigrain Bread,7,0.023333333333333334
+lite31,Britannia Sandwich White Bread,52,0.17333333333333334
+lite31,The Bake Shop Multi Grain Bread,2,0.006666666666666667
+lite31,The Bake Shop Premium White Sandwich Bread,124,0.41333333333333333
+lite31,The Bake Shop Whole Wheat Bread,23,0.07666666666666666

@@ -1,0 +1,17 @@
+sku_id,name,orig_categories,mrp_inr,price_inr,discountPercent,size,availableQuantity,out_of_stock,ptype,staple,addon_shelf
+Z0991,"Kurkure Green Chutney, Rajasthani Style",Chocolates & Candies|Ice Cream & Desserts|Packaged Food,20.0,20.0,0,90,0,True,,,treats_1
+Z1157,Sunfeast Dark Fantasy Choco Fills,Biscuits,35.0,32.0,8,75,0,True,,,treats_1
+Z1186,"Cadbury Oreo Creme Biscuit - Vanilla, Original 120 g",Biscuits,30.0,29.0,3,120,0,True,biscuit,,treats_1
+Z1056,Cadbury Chocobakes Chocolate Filled Cookies,Biscuits,30.0,30.0,0,75,5,False,biscuit,,treats_1
+Z1052,Dukes Waffy Chocolate Wafers,Biscuits,45.0,22.0,51,60,4,False,,,treats_1
+Z0767,Yoga Bar Multigrain Energy Bar Nuts And Seeds,Chocolates & Candies|Ice Cream & Desserts|Packaged Food,40.0,35.0,12,38,4,False,,,treats_1
+Z1159,Britannia Classic Little Hearts,Biscuits,25.0,25.0,0,75,0,True,,,treats_1
+Z1066,Bauli Moonfils Choco Veg Puff Roll,Biscuits,15.0,15.0,0,45,2,False,,,treats_1
+Z1096,Britannia Treat Creme Wafers - Vanilla,Biscuits,45.0,40.0,11,60,6,False,,,treats_2
+Z1193,Sunfeast Dark Fantasy Bourbon Bliss,Biscuits,35.0,29.0,17,150,0,True,biscuit,,treats_2
+Z1175,Cadbury Oreo Strawberry Bicuits,Biscuits,30.0,29.0,3,120,0,True,,,treats_2
+Z0790,The Whole Truth Energy Bar Choco Cranberry Fudge,Chocolates & Candies|Ice Cream & Desserts|Packaged Food,60.0,44.0,26,40,6,False,,,treats_2
+Z1059,Dukes Waffy Orange Wafers,Biscuits,45.0,22.0,51,60,5,False,,,treats_2
+Z1090,Cadbury Oreo Dipped Biscuit,Biscuits,70.0,63.0,10,150,1,False,biscuit,,treats_2
+Z1075,Sunfeast Dark Fantasy Choco Creme,Biscuits,80.0,58.0,27,300,4,False,,,treats_2
+Z1051,Britannia 50-50 Maska Chaska Biscuits,Biscuits,32.0,31.0,3,120,6,False,biscuit,,treats_2

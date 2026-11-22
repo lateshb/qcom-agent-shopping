@@ -1,0 +1,4 @@
+A2-024-plain-low	ClientError	429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and 	[('quotaId', 'GenerateRequestsPerDayPerProjectPerModel-FreeTier'), ('retryDelay', '43572s')]
+B-024-neutral-low	ClientError	429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and 	[('quotaId', 'GenerateRequestsPerDayPerProjectPerModel-FreeTier'), ('retryDelay', '43557s')]
+B-024-open-high	ClientError	429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and 	[('quotaId', 'GenerateRequestsPerDayPerProjectPerModel-FreeTier'), ('retryDelay', '43539s')]
+B-024-open-low	ClientError	429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and 	[('quotaId', 'GenerateRequestsPerDayPerProjectPerModel-FreeTier'), ('retryDelay', '43538s')]

@@ -1,0 +1,21 @@
+sku_id,name,orig_categories,mrp_inr,price_inr,discountPercent,size,availableQuantity,out_of_stock,ptype,staple,unit
+Z0096,Arden Eggs White,"Beverages|Cooking Essentials|Dairy, Bread & Batter|Meats, Fish & Eggs|Munchies",97.0,97.0,0,12,4,False,,eggs,pcs
+Z0097,Arden Eggs White,"Beverages|Cooking Essentials|Dairy, Bread & Batter|Meats, Fish & Eggs|Munchies",65.0,55.0,15,6,4,False,,eggs,pcs
+Z0101,Arden Eggs Brown,"Beverages|Cooking Essentials|Dairy, Bread & Batter|Meats, Fish & Eggs|Munchies",85.0,79.0,7,6,4,False,,eggs,pcs
+Z0147,Arden Desi Eggs,"Beverages|Cooking Essentials|Dairy, Bread & Batter|Meats, Fish & Eggs|Munchies",110.0,95.0,13,6,4,False,,eggs,pcs
+Z0602,Mother Dairy Toned Milk Pouch,"Beverages|Dairy, Bread & Batter",25.0,25.0,0,500,4,False,,milk,ml
+Z0604,Mother Dairy Ultra Full Cream Milk,"Beverages|Dairy, Bread & Batter",31.0,31.0,0,500,4,False,,milk,ml
+Z0606,Britannia Sandwich White Bread,"Beverages|Dairy, Bread & Batter",33.0,33.0,0,350,4,False,,bread,g
+Z0608,Britannia 100% Whole Wheat Bread,"Beverages|Dairy, Bread & Batter",45.0,45.0,0,450,4,False,,bread,g
+Z0609,Britannia Healthy Slice Sandwich Bread,"Beverages|Dairy, Bread & Batter",40.0,40.0,0,450,4,False,,bread,g
+Z0621,The Bake Shop Premium White Sandwich Bread,"Beverages|Dairy, Bread & Batter",30.0,30.0,0,400,1,False,,bread,g
+Z0622,Britannia Multigrain Bread,"Beverages|Dairy, Bread & Batter",55.0,55.0,0,400,4,False,,bread,g
+Z0628,Britannia Brown Bread,"Beverages|Dairy, Bread & Batter",42.0,42.0,0,400,4,False,,bread,g
+Z0639,Suguna Sharp Egg,"Beverages|Dairy, Bread & Batter|Meats, Fish & Eggs",72.0,62.0,13,6,3,False,,eggs,pcs
+Z0663,Suguna Fit Egg,"Beverages|Dairy, Bread & Batter|Meats, Fish & Eggs",120.0,68.0,43,6,4,False,,eggs,pcs
+Z0689,Amul Taaza Toned Homogenised Milk,"Beverages|Dairy, Bread & Batter",66.0,64.0,3,1000,0,True,,milk,ml
+Z0691,The Bake Shop Whole Wheat Bread,"Beverages|Dairy, Bread & Batter",40.0,40.0,0,400,0,True,,bread,g
+Z0701,Suguna Nourish Egg,"Beverages|Dairy, Bread & Batter|Meats, Fish & Eggs",62.0,62.0,0,12,0,True,,eggs,pcs
+Z0702,The Bake Shop Multi Grain Bread,"Beverages|Dairy, Bread & Batter",65.0,65.0,0,400,0,True,,bread,g
+Z0710,Suguna Vitamin D Egg,"Beverages|Dairy, Bread & Batter|Meats, Fish & Eggs",75.0,62.0,17,6,0,True,,eggs,pcs
+Z0713,Suguna Nourish Egg,"Beverages|Dairy, Bread & Batter|Meats, Fish & Eggs",72.0,60.0,16,6,0,True,,eggs,pcs
