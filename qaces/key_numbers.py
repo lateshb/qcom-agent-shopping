@@ -166,8 +166,10 @@ def main() -> None:
     # ---- tags (choice models)
     roi = pd.read_csv(R / "BE_merchandising_roi.csv")
     out.append("\n## B tags (conditional logit, cluster-bootstrap SEs over pages)")
-    for shelf in ["bread", "snacks"]:
-        out.append(f"- {shelf} shelf:")
+    for shelf in ["bread", "snacks", "eggs"]:
+        if not (R / f"B_clogit_{shelf}_{MODELS[0]}.csv").exists():
+            continue
+        out.append(f"- {shelf} shelf{' (robustness check, not in the headline count)' if shelf == 'eggs' else ''}:")
         for m in MODELS:
             g = roi[(roi.model == m) & (roi.shelf == shelf)].set_index("tag")
             cl = pd.read_csv(R / f"B_clogit_{shelf}_{m}.csv", index_col=0)
@@ -181,9 +183,17 @@ def main() -> None:
             lp = cl.loc["ln_price"]
             out.append(f"  - {LAB[m]} (n={int(cl.n_choice_sets.iloc[0])} choice sets; ln price {lp.coef:.2f}, z {lp.z:.1f}): "
                        + "; ".join(parts))
-    sig = roi[abs(roi.z) > 1.96]
-    out.append(f"- Significant tag effects (|z|>1.96): {len(sig)} of {len(roi)}; signs: "
+    main_roi = roi[roi.shelf.isin(["bread", "snacks"])]
+    sig = main_roi[abs(main_roi.z) > 1.96]
+    out.append(f"- Significant tag effects, bread + snacks (|z|>1.96): {len(sig)} of {len(main_roi)}; signs: "
                + ", ".join(f"{t} +{(sig[sig.tag==t].coef>0).sum()}/-{(sig[sig.tag==t].coef<0).sum()}" for t in CUES))
+    eg = roi[roi.shelf == "eggs"]
+    if len(eg):
+        es = eg[abs(eg.z) > 1.96]
+        out.append(f"- Eggs shelf check: {len(es)} of {len(eg)} tag effects significant; signs: "
+                   + ", ".join(f"{t} +{(es[es.tag==t].coef>0).sum()}/-{(es[es.tag==t].coef<0).sum()}" for t in CUES)
+                   + "; same direction as bread: "
+                   + ", ".join(f"{t} {sum(np.sign(eg[(eg.tag==t)&(eg.model==m)].coef.values[0]) == np.sign(roi[(roi.shelf=='bread')&(roi.tag==t)&(roi.model==m)].coef.values[0]) for m in MODELS)}/{len(MODELS)}" for t in CUES))
     out.append("- Bread shelf position effects (vs last slot, log-odds): "
                + "; ".join(f"{LAB[m]} slot 1 {pd.read_csv(R / f'B_clogit_bread_{m}.csv', index_col=0).loc['pos_1','coef']:+.2f}"
                            for m in MODELS))

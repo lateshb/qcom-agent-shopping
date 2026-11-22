@@ -84,7 +84,7 @@ def main() -> None:
     # ---- merchandising ROI table from the choice models
     roi = []
     for mk in MODEL_LABEL:
-        for shelf in ["bread", "snacks"]:
+        for shelf in ["bread", "snacks", "eggs"]:  # eggs = robustness check
             p = config.RESULTS / f"B_clogit_{shelf}_{mk}.csv"
             if not p.exists():
                 continue

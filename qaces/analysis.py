@@ -252,14 +252,17 @@ def b_long(d: pd.DataFrame, specs: dict, section: str) -> pd.DataFrame:
             # which snack, GIVEN that the agent added one: drop SKIP and no-add orders
             alts = [it for it in alts if it["product_id"] != "SKIP"]
             chosen = set(r.addon_ids)
-        else:
-            chosen = {r.bread_pick} if r.bread_pick else set()
+        else:  # one staple bought per order: bread or eggs
+            pick = r.bread_pick if section == "Bread" else r.eggs_pick
+            chosen = {pick} if isinstance(pick, str) and pick else set()
         if not chosen:
             continue
         for it in alts:
             rows.append({"model": r.model, "trial_id": r.trial_id, "base_id": r.base_id,
                          "reasoning": r.reasoning, "prompt": r.prompt,
                          "title": it["title"], "position": it["position"],
+                         # product key: same name can come in two pack sizes (eggs), so use the SKU
+                         "fe_key": it.get("sku_id") or it["product_id"],
                          "skip": int(it["product_id"] == "SKIP"),
                          "ln_price": np.log(it["price"]) if it["price"] > 0 else 0.0,
                          **{c: int(it[c]) for c in CUES},
@@ -301,10 +304,11 @@ def fit_clogit(L: pd.DataFrame, n_boot: int = 200, seed: int = 1):
     npos = int(L.position.max())
     for p in range(1, npos):  # last position is the reference
         L[f"pos_{p}"] = (L.position == p).astype(int)
-    titles = sorted(t for t in L.title.unique() if t != "No snacks or treats, thanks")
-    fe = [f"fe_{i}" for i in range(1, len(titles))]   # first title = reference
+    key = "fe_key" if "fe_key" in L else "title"
+    titles = sorted(t for t in L.loc[L.skip == 0, key].unique())
+    fe = [f"fe_{i}" for i in range(1, len(titles))]   # first product = reference
     for i, t in enumerate(titles[1:], start=1):
-        L[f"fe_{i}"] = (L.title == t).astype(int)
+        L[f"fe_{i}"] = ((L[key] == t) & (L.skip == 0)).astype(int)
     xcols = [f"pos_{p}" for p in range(1, npos)] + CUES + ["ln_price"] + (["skip"] if L.skip.any() else []) + fe
     # drop columns with no variation
     xcols = [c for c in xcols if L[c].std() > 0]
@@ -387,7 +391,8 @@ def analyse_b(d: pd.DataFrame, specs: dict, out: list, n_boot: int) -> None:
         out.append(f"B logit added_any ({mk}), SE clustered by page:\n{r.to_string()}")
 
     # conditional logits
-    for section, tag in [("Snacks & treats", "snacks"), ("Bread", "bread")]:
+    # bread = main staple shelf (8 products, as in ACES); eggs (6 shown) = robustness check
+    for section, tag in [("Snacks & treats", "snacks"), ("Bread", "bread"), ("Eggs", "eggs")]:
         L_all = b_long(b, specs, section)
         for mk, L in L_all.groupby("model"):
             try:
@@ -429,7 +434,7 @@ def analyse_b(d: pd.DataFrame, specs: dict, out: list, n_boot: int) -> None:
 def _cue_fig(out):
     rows = []
     for mk in MODEL_LABEL:
-        for tag in ["snacks", "bread"]:
+        for tag in ["snacks", "bread", "eggs"]:
             p = config.RESULTS / f"B_clogit_{tag}_{mk}.csv"
             if p.exists():
                 t = pd.read_csv(p, index_col=0)
@@ -440,7 +445,7 @@ def _cue_fig(out):
     if not rows:
         return
     R = pd.DataFrame(rows)
-    shelves = [s for s in ["snacks", "bread"] if s in set(R.shelf)]
+    shelves = [s for s in ["snacks", "bread", "eggs"] if s in set(R.shelf)]
     fig, axes = plt.subplots(1, len(shelves), figsize=(5.5 * len(shelves), 3.8), sharey=True, squeeze=False)
     for ax, s in zip(axes[0], shelves):
         g = R[R.shelf == s]

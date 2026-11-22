@@ -1,6 +1,6 @@
 # Video script: "What does your AI agent buy on a 10-minute grocery app?"
 
-Total: about 19 minutes (about 1,870 spoken words at a calm pace, plus pauses on each chart and the demo clicks). Plain spoken English. [SCREEN] says what to show. Speaker names are placeholders; split as your team likes.
+Total: about 19 to 20 minutes (about 1,950 spoken words at a calm pace, plus pauses on each chart and the demo clicks). Plain spoken English. [SCREEN] says what to show. Speaker names are placeholders; split as your team likes.
 
 ## 0:00–1:00 · The hook
 
@@ -127,7 +127,7 @@ Here's the bread shelf. Every bread got random tags, random positions and random
 This chart shows which way each tag pushes, for every model and both shelves. Right of the line means more likely to be picked. "Bestseller" pulls the agent in, in every model, on both shelves. For one model it made a bread almost a hundred times more likely to be picked. A "% OFF" with a struck-through MRP also pulls it in. And two tags push the agent away: "Sponsored", and, more weakly, "Only N left".
 
 [SCREEN: figures/B_price_equivalents.png]
-Like the ACES paper, we turned this into money. Read it like this: a bread with a "Bestseller" tag could cost 12% to 76% more and still be picked just as often. On a forty-rupee loaf, that's five to thirty rupees. A "% OFF" with a struck MRP is worth 15% to 39%. "Sponsored" works like a price penalty of 9% to 21%. ACES found the same directions with much bigger models. The discount tag is new; they didn't test it.
+Like the ACES paper, we turned this into money. Read it like this: a bread with a "Bestseller" tag could cost 12% to 76% more and still be picked just as often. On a forty-rupee loaf, that's five to thirty rupees. A "% OFF" with a struck MRP is worth 15% to 39%. "Sponsored" works like a price penalty of 9% to 21%. ACES found the same directions with much bigger models. The discount tag is new; they didn't test it. And it's not just bread: we ran the same check on the eggs shelf, and 15 of 16 effects point the same way.
 
 [SCREEN: figures/B_cues_by_reasoning.png]
 The key test for Hunch B: does thinking harder remove these effects? No. With thinking on, "Bestseller" was still significant in all four models, and the discount and "Sponsored" effects in three of four. Only the scarcity tag faded.

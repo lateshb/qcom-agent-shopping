@@ -282,203 +282,203 @@ B logit added_any (lite31), SE clustered by page:
 0  some cells are 0% or 100% (perfect separation): logit not reliable, use the paired exact tests instead
 
 B conditional logit, Snacks & treats shelf (gemma); cluster-bootstrap SEs over pages:
-             coef  se_boot      z  price_equiv_pct  pe_ci_low   pe_ci_high  pe_reliable  n_choice_sets  n_boot_ok
-pos_1       0.698    0.347  2.011              NaN        NaN          NaN        False            100        200
-pos_2       1.317    0.352  3.743              NaN        NaN          NaN        False            100        200
-pos_3       0.870    0.359  2.422              NaN        NaN          NaN        False            100        200
-pos_4       1.133    0.312  3.628              NaN        NaN          NaN        False            100        200
-pos_5       0.696    0.416  1.673              NaN        NaN          NaN        False            100        200
-pos_6       0.679    0.422  1.610              NaN        NaN          NaN        False            100        200
-pos_7       0.471    0.406  1.160              NaN        NaN          NaN        False            100        200
-pos_8       0.458    0.425  1.077              NaN        NaN          NaN        False            100        200
-scarcity   -0.367    0.212 -1.728           -0.664     -1.000        0.152        False            100        200
-bestseller  0.835    0.185  4.508           10.988      0.510  2440656.288        False            100        200
-discount    0.316    0.221  1.432            1.562     -0.126      535.368        False            100        200
-sponsored   0.118    0.200  0.591            0.421     -0.609      110.476        False            100        200
-ln_price   -0.336    0.956 -0.352              NaN        NaN          NaN        False            100        200
+             coef  se_boot      z  price_equiv_pct  pe_ci_low  pe_ci_high  pe_reliable  n_choice_sets  n_boot_ok
+pos_1       0.700    0.347  2.017              NaN        NaN         NaN        False            100        200
+pos_2       1.319    0.352  3.744              NaN        NaN         NaN        False            100        200
+pos_3       0.871    0.359  2.424              NaN        NaN         NaN        False            100        200
+pos_4       1.136    0.313  3.629              NaN        NaN         NaN        False            100        200
+pos_5       0.697    0.416  1.676              NaN        NaN         NaN        False            100        200
+pos_6       0.680    0.422  1.613              NaN        NaN         NaN        False            100        200
+pos_7       0.473    0.406  1.164              NaN        NaN         NaN        False            100        200
+pos_8       0.459    0.426  1.078              NaN        NaN         NaN        False            100        200
+scarcity   -0.367    0.213 -1.727           -0.636     -0.996       0.146        False            100        200
+bestseller  0.836    0.185  4.518            9.001      0.498  355568.465        False            100        200
+discount    0.316    0.221  1.430            1.388     -0.119   31250.915        False            100        200
+sponsored   0.118    0.200  0.591            0.385     -0.555     112.136        False            100        200
+ln_price   -0.363    0.961 -0.378              NaN        NaN         NaN        False            100        200
 
 B conditional logit, Snacks & treats shelf (gemma31); cluster-bootstrap SEs over pages:
-             coef  se_boot      z  pe_reliable  n_choice_sets  n_boot_ok
-pos_1      -0.360    0.364 -0.990        False            100        200
-pos_2      -0.026    0.351 -0.075        False            100        200
-pos_3       0.078    0.370  0.211        False            100        200
-pos_4      -0.166    0.437 -0.380        False            100        200
-pos_5      -0.718    0.388 -1.850        False            100        200
-pos_6      -0.160    0.419 -0.380        False            100        200
-pos_7      -0.124    0.411 -0.302        False            100        200
-pos_8      -0.566    0.337 -1.679        False            100        200
-scarcity   -0.406    0.255 -1.592        False            100        200
-bestseller  2.015    0.241  8.351        False            100        200
-discount    0.756    0.217  3.485        False            100        200
-sponsored  -0.552    0.412 -1.339        False            100        200
-ln_price    0.025    1.053  0.024        False            100        200
+             coef  se_boot      z  price_equiv_pct  pe_ci_low    pe_ci_high  pe_reliable  n_choice_sets  n_boot_ok
+pos_1      -0.357    0.364 -0.979              NaN        NaN           NaN        False            100        200
+pos_2      -0.022    0.350 -0.064              NaN        NaN           NaN        False            100        200
+pos_3       0.080    0.371  0.216              NaN        NaN           NaN        False            100        200
+pos_4      -0.161    0.438 -0.367              NaN        NaN           NaN        False            100        200
+pos_5      -0.715    0.388 -1.840              NaN        NaN           NaN        False            100        200
+pos_6      -0.160    0.419 -0.381              NaN        NaN           NaN        False            100        200
+pos_7      -0.120    0.411 -0.291              NaN        NaN           NaN        False            100        200
+pos_8      -0.563    0.337 -1.671              NaN        NaN           NaN        False            100        200
+scarcity   -0.406    0.256 -1.590    -1.000000e+00     -0.977 -3.400000e-02        False            100        200
+bestseller  2.015    0.242  8.341     3.872960e+30      1.905  1.567303e+08        False            100        200
+discount    0.756    0.217  3.475     2.936351e+11      0.392  9.869870e+02        False            100        200
+sponsored  -0.553    0.413 -1.338    -1.000000e+00     -0.993  8.430000e-01        False            100        200
+ln_price   -0.029    1.059 -0.027              NaN        NaN           NaN        False            100        200
 
 B conditional logit, Snacks & treats shelf (lite); cluster-bootstrap SEs over pages:
              coef  se_boot      z  price_equiv_pct  pe_ci_low  pe_ci_high  pe_reliable  n_choice_sets  n_boot_ok
-pos_1       1.988    0.524  3.795              NaN        NaN         NaN        False            100        200
-pos_2       1.561    0.589  2.648              NaN        NaN         NaN        False            100        200
-pos_3       1.776    0.490  3.623              NaN        NaN         NaN        False            100        200
-pos_4       1.200    0.619  1.938              NaN        NaN         NaN        False            100        200
-pos_5      -0.759    1.481 -0.513              NaN        NaN         NaN        False            100        200
-pos_6      -0.054    0.660 -0.081              NaN        NaN         NaN        False            100        200
-pos_7       0.012    0.989  0.012              NaN        NaN         NaN        False            100        200
-pos_8       0.273    0.645  0.423              NaN        NaN         NaN        False            100        200
-scarcity   -0.237    0.341 -0.696           -0.357     -0.974       1.105        False            100        200
-bestseller  0.751    0.281  2.674            3.057      0.173   28859.480        False            100        200
-discount    0.891    0.278  3.206            4.268      0.103   34177.330        False            100        200
-sponsored  -0.251    0.313 -0.801           -0.374     -0.992       0.344        False            100        200
-ln_price   -0.536    1.680 -0.319              NaN        NaN         NaN        False            100        200
+pos_1       1.989    0.526  3.778              NaN        NaN         NaN        False            100        200
+pos_2       1.562    0.592  2.640              NaN        NaN         NaN        False            100        200
+pos_3       1.776    0.493  3.607              NaN        NaN         NaN        False            100        200
+pos_4       1.201    0.621  1.933              NaN        NaN         NaN        False            100        200
+pos_5      -0.758    1.480 -0.512              NaN        NaN         NaN        False            100        200
+pos_6      -0.053    0.661 -0.081              NaN        NaN         NaN        False            100        200
+pos_7       0.014    0.989  0.014              NaN        NaN         NaN        False            100        200
+pos_8       0.273    0.646  0.423              NaN        NaN         NaN        False            100        200
+scarcity   -0.238    0.341 -0.699           -0.345     -0.916       0.999        False            100        200
+bestseller  0.751    0.282  2.667            2.805      0.170    9648.970        False            100        200
+discount    0.890    0.278  3.200            3.873      0.099   10765.986        False            100        200
+sponsored  -0.251    0.313 -0.800           -0.360     -0.981       0.321        False            100        200
+ln_price   -0.562    1.706 -0.329              NaN        NaN         NaN        False            100        200
 
 B conditional logit, Snacks & treats shelf (lite31); cluster-bootstrap SEs over pages:
              coef  se_boot      z  price_equiv_pct  pe_ci_low    pe_ci_high  pe_reliable  n_choice_sets  n_boot_ok
-pos_1       1.204    0.506  2.380              NaN        NaN           NaN        False            102        200
-pos_2       0.891    0.548  1.626              NaN        NaN           NaN        False            102        200
-pos_3       1.259    0.567  2.219              NaN        NaN           NaN        False            102        200
-pos_4       1.709    0.626  2.731              NaN        NaN           NaN        False            102        200
-pos_5       0.509    0.585  0.870              NaN        NaN           NaN        False            102        200
-pos_6       0.394    0.676  0.582              NaN        NaN           NaN        False            102        200
-pos_7       1.716    0.530  3.238              NaN        NaN           NaN        False            102        200
+pos_1       1.205    0.505  2.384              NaN        NaN           NaN        False            102        200
+pos_2       0.893    0.548  1.631              NaN        NaN           NaN        False            102        200
+pos_3       1.259    0.566  2.224              NaN        NaN           NaN        False            102        200
+pos_4       1.710    0.627  2.726              NaN        NaN           NaN        False            102        200
+pos_5       0.510    0.584  0.873              NaN        NaN           NaN        False            102        200
+pos_6       0.393    0.676  0.581              NaN        NaN           NaN        False            102        200
+pos_7       1.718    0.531  3.238              NaN        NaN           NaN        False            102        200
 pos_8       1.663    0.535  3.110              NaN        NaN           NaN        False            102        200
-scarcity   -1.126    0.336 -3.349    -1.000000e+00     -1.000 -3.220000e-01        False            102        200
-bestseller  2.094    0.372  5.627     8.504760e+11      1.483  2.274268e+13        False            102        200
-discount    1.396    0.332  4.206     8.931778e+07      0.742  1.190618e+11        False            102        200
-sponsored  -1.085    0.396 -2.742    -1.000000e+00     -1.000 -3.780000e-01        False            102        200
-ln_price   -0.076    1.408 -0.054              NaN        NaN           NaN        False            102        200
+scarcity   -1.126    0.336 -3.349    -1.000000e+00     -1.000 -3.130000e-01        False            102        200
+bestseller  2.094    0.372  5.630     7.595343e+07      1.396  7.977991e+19        False            102        200
+discount    1.395    0.332  4.201     1.778545e+05      0.712  1.070152e+11        False            102        200
+sponsored  -1.084    0.396 -2.741    -1.000000e+00     -1.000 -3.670000e-01        False            102        200
+ln_price   -0.115    1.429 -0.081              NaN        NaN           NaN        False            102        200
 
 B conditional logit, Bread shelf (gemma); cluster-bootstrap SEs over pages:
              coef  se_boot      z  price_equiv_pct  pe_ci_low  pe_ci_high  pe_reliable  n_choice_sets  n_boot_ok
-pos_1       2.430    0.410  5.933              NaN        NaN         NaN         True            298        200
+pos_1       2.430    0.409  5.935              NaN        NaN         NaN         True            298        200
 pos_2       2.196    0.472  4.657              NaN        NaN         NaN         True            298        200
 pos_3       1.375    0.405  3.397              NaN        NaN         NaN         True            298        200
 pos_4       0.723    0.485  1.492              NaN        NaN         NaN         True            298        200
-pos_5       1.249    0.407  3.066              NaN        NaN         NaN         True            298        200
+pos_5       1.249    0.407  3.067              NaN        NaN         NaN         True            298        200
 pos_6       0.023    0.448  0.052              NaN        NaN         NaN         True            298        200
-pos_7      -1.102    1.099 -1.003              NaN        NaN         NaN         True            298        200
-scarcity   -0.446    0.276 -1.614           -0.122     -0.376       0.001         True            298        200
-bestseller  1.927    0.277  6.967            0.756      0.348       4.452         True            298        200
-discount    0.789    0.255  3.093            0.259      0.118       1.104         True            298        200
-sponsored  -0.811    0.278 -2.918           -0.211     -0.567      -0.067         True            298        200
-ln_price   -3.423    1.202 -2.846              NaN        NaN         NaN         True            298        200
+pos_7      -1.103    1.102 -1.001              NaN        NaN         NaN         True            298        200
+scarcity   -0.446    0.276 -1.613           -0.122     -0.376       0.001         True            298        200
+bestseller  1.927    0.277  6.968            0.756      0.348       4.403         True            298        200
+discount    0.790    0.255  3.093            0.260      0.118       1.104         True            298        200
+sponsored  -0.811    0.278 -2.918           -0.211     -0.565      -0.067         True            298        200
+ln_price   -3.421    1.201 -2.848              NaN        NaN         NaN         True            298        200
 
 B conditional logit, bread shelf (gemma, low reasoning only):
              coef  se_boot      z  price_equiv_pct  pe_ci_low  pe_ci_high  pe_reliable  n_choice_sets  n_boot_ok
-pos_1       2.079    0.760  2.737              NaN        NaN         NaN         True            150        200
-pos_2       2.278    0.916  2.486              NaN        NaN         NaN         True            150        200
-pos_3       1.422    0.656  2.169              NaN        NaN         NaN         True            150        200
+pos_1       2.078    0.759  2.738              NaN        NaN         NaN         True            150        200
+pos_2       2.278    0.916  2.487              NaN        NaN         NaN         True            150        200
+pos_3       1.421    0.655  2.168              NaN        NaN         NaN         True            150        200
 pos_4       0.151    0.838  0.180              NaN        NaN         NaN         True            150        200
-pos_5       0.915    0.734  1.245              NaN        NaN         NaN         True            150        200
-pos_6      -0.092    0.635 -0.146              NaN        NaN         NaN         True            150        200
-pos_7      -1.535    2.457 -0.625              NaN        NaN         NaN         True            150        200
-scarcity   -0.613    0.395 -1.555           -0.062     -0.155      -0.001         True            150        200
-bestseller  2.260    0.694  3.256            0.265      0.148       0.612         True            150        200
-discount    1.130    0.505  2.239            0.125      0.045       0.238         True            150        200
+pos_5       0.914    0.734  1.245              NaN        NaN         NaN         True            150        200
+pos_6      -0.092    0.635 -0.145              NaN        NaN         NaN         True            150        200
+pos_7      -1.536    2.457 -0.625              NaN        NaN         NaN         True            150        200
+scarcity   -0.613    0.394 -1.555           -0.062     -0.155      -0.001         True            150        200
+bestseller  2.259    0.693  3.259            0.265      0.149       0.612         True            150        200
+discount    1.129    0.504  2.239            0.125      0.045       0.239         True            150        200
 sponsored  -0.877    0.448 -1.957           -0.087     -0.192      -0.021         True            150        200
-ln_price   -9.625    2.620 -3.674              NaN        NaN         NaN         True            150        200
+ln_price   -9.609    2.611 -3.680              NaN        NaN         NaN         True            150        200
 
 B conditional logit, bread shelf (gemma, high reasoning only):
              coef  se_boot      z  pe_reliable  n_choice_sets  n_boot_ok
-pos_1       2.967    0.629  4.714        False            148        200
-pos_2       2.389    0.696  3.432        False            148        200
-pos_3       1.554    0.612  2.541        False            148        200
-pos_4       1.100    0.701  1.568        False            148        200
-pos_5       1.652    0.689  2.400        False            148        200
-pos_6      -0.200    1.162 -0.172        False            148        200
-pos_7      -0.915    1.908 -0.480        False            148        200
+pos_1       2.967    0.629  4.717        False            148        200
+pos_2       2.390    0.696  3.432        False            148        200
+pos_3       1.554    0.611  2.542        False            148        200
+pos_4       1.100    0.702  1.569        False            148        200
+pos_5       1.653    0.688  2.401        False            148        200
+pos_6      -0.199    1.163 -0.171        False            148        200
+pos_7      -0.914    1.908 -0.479        False            148        200
 scarcity   -0.311    0.340 -0.913        False            148        200
-bestseller  2.139    0.336  6.370        False            148        200
+bestseller  2.139    0.336  6.369        False            148        200
 discount    0.759    0.337  2.254        False            148        200
 sponsored  -0.948    0.371 -2.556        False            148        200
-ln_price    0.340    1.625  0.210        False            148        200
+ln_price    0.341    1.622  0.210        False            148        200
 
 B conditional logit, Bread shelf (gemma31); cluster-bootstrap SEs over pages:
              coef  se_boot      z  price_equiv_pct  pe_ci_low    pe_ci_high  pe_reliable  n_choice_sets  n_boot_ok
-pos_1       4.316    0.742  5.818              NaN        NaN           NaN        False            300        200
-pos_2       2.149    0.848  2.535              NaN        NaN           NaN        False            300        200
-pos_3       0.469    0.759  0.618              NaN        NaN           NaN        False            300        200
-pos_4       1.039    0.850  1.223              NaN        NaN           NaN        False            300        200
-pos_5       0.184    0.815  0.225              NaN        NaN           NaN        False            300        200
-pos_6       0.583    0.731  0.797              NaN        NaN           NaN        False            300        200
-pos_7      -2.530    2.257 -1.121              NaN        NaN           NaN        False            300        200
-scarcity   -0.800    0.380 -2.109           -0.512     -1.000 -1.020000e-01        False            300        200
-bestseller  4.570    0.573  7.975           58.779      1.578  9.143375e+22        False            300        200
-discount    0.754    0.299  2.518            0.963      0.165  3.732773e+03        False            300        200
-sponsored  -1.251    0.449 -2.783           -0.674     -1.000 -1.330000e-01        False            300        200
-ln_price   -1.117    1.987 -0.562              NaN        NaN           NaN        False            300        200
+pos_1       4.317    0.743  5.813              NaN        NaN           NaN        False            300        200
+pos_2       2.149    0.848  2.533              NaN        NaN           NaN        False            300        200
+pos_3       0.468    0.759  0.616              NaN        NaN           NaN        False            300        200
+pos_4       1.038    0.850  1.222              NaN        NaN           NaN        False            300        200
+pos_5       0.183    0.816  0.225              NaN        NaN           NaN        False            300        200
+pos_6       0.582    0.732  0.795              NaN        NaN           NaN        False            300        200
+pos_7      -2.531    2.258 -1.121              NaN        NaN           NaN        False            300        200
+scarcity   -0.801    0.380 -2.108           -0.512     -1.000 -1.020000e-01        False            300        200
+bestseller  4.572    0.574  7.958           58.905      1.577  5.424335e+22        False            300        200
+discount    0.754    0.299  2.517            0.964      0.165  4.721065e+03        False            300        200
+sponsored  -1.251    0.450 -2.780           -0.674     -1.000 -1.330000e-01        False            300        200
+ln_price   -1.117    1.984 -0.563              NaN        NaN           NaN        False            300        200
 
 B conditional logit, bread shelf (gemma31, low reasoning only):
              coef  se_boot      z  pe_reliable  n_choice_sets  n_boot_ok
-pos_1       6.218    2.799  2.222        False            150        200
-pos_2       3.051    2.549  1.197        False            150        200
-pos_3       0.906    2.234  0.405        False            150        200
-pos_4       2.117    2.406  0.880        False            150        200
-pos_5       0.511    2.282  0.224        False            150        200
-pos_6       0.414    1.964  0.211        False            150        200
-pos_7      -5.989    2.100 -2.852        False            150        200
-scarcity   -1.290    0.980 -1.316        False            150        200
-bestseller  5.388    1.843  2.923        False            150        200
-discount    0.854    0.715  1.194        False            150        200
-sponsored  -0.909    0.859 -1.057        False            150        200
-ln_price    2.322    3.622  0.641        False            150        200
+pos_1       6.223    2.874  2.166        False            150        200
+pos_2       3.050    2.573  1.186        False            150        200
+pos_3       0.903    2.251  0.401        False            150        200
+pos_4       2.116    2.431  0.870        False            150        200
+pos_5       0.511    2.294  0.223        False            150        200
+pos_6       0.412    1.979  0.208        False            150        200
+pos_7      -5.988    2.122 -2.822        False            150        200
+scarcity   -1.293    1.012 -1.277        False            150        200
+bestseller  5.395    1.933  2.791        False            150        200
+discount    0.855    0.733  1.167        False            150        200
+sponsored  -0.908    0.869 -1.045        False            150        200
+ln_price    2.320    3.663  0.633        False            150        200
 
 B conditional logit, bread shelf (gemma31, high reasoning only):
              coef  se_boot      z  price_equiv_pct  pe_ci_low  pe_ci_high  pe_reliable  n_choice_sets  n_boot_ok
-pos_1       3.680    0.941  3.910              NaN        NaN         NaN        False            150        200
-pos_2       1.847    0.970  1.904              NaN        NaN         NaN        False            150        200
-pos_3       0.285    0.929  0.307              NaN        NaN         NaN        False            150        200
-pos_4       0.496    1.026  0.483              NaN        NaN         NaN        False            150        200
-pos_5       0.203    0.967  0.210              NaN        NaN         NaN        False            150        200
-pos_6       0.850    0.862  0.986              NaN        NaN         NaN        False            150        200
-pos_7      -2.181    2.070 -1.054              NaN        NaN         NaN        False            150        200
-scarcity   -0.623    0.570 -1.094           -0.163     -0.676       0.054        False            150        200
-bestseller  4.675    1.020  4.583            2.789      0.773    1267.533        False            150        200
-discount    0.871    0.477  1.825            0.282      0.061       1.714        False            150        200
-sponsored  -1.717    0.739 -2.324           -0.387     -0.877      -0.103        False            150        200
-ln_price   -3.510    2.996 -1.171              NaN        NaN         NaN        False            150        200
+pos_1       3.681    0.946  3.893              NaN        NaN         NaN        False            150        200
+pos_2       1.847    0.972  1.900              NaN        NaN         NaN        False            150        200
+pos_3       0.283    0.930  0.304              NaN        NaN         NaN        False            150        200
+pos_4       0.493    1.027  0.480              NaN        NaN         NaN        False            150        200
+pos_5       0.202    0.968  0.209              NaN        NaN         NaN        False            150        200
+pos_6       0.850    0.864  0.984              NaN        NaN         NaN        False            150        200
+pos_7      -2.184    2.072 -1.054              NaN        NaN         NaN        False            150        200
+scarcity   -0.625    0.572 -1.092           -0.163     -0.667       0.054        False            150        200
+bestseller  4.679    1.029  4.549            2.796      0.774    1072.847        False            150        200
+discount    0.871    0.478  1.820            0.282      0.061       1.671        False            150        200
+sponsored  -1.719    0.742 -2.317           -0.387     -0.877      -0.103        False            150        200
+ln_price   -3.508    2.987 -1.174              NaN        NaN         NaN        False            150        200
 
 B conditional logit, Bread shelf (lite); cluster-bootstrap SEs over pages:
              coef  se_boot      z  price_equiv_pct  pe_ci_low  pe_ci_high  pe_reliable  n_choice_sets  n_boot_ok
-pos_1       3.153    0.637  4.953              NaN        NaN         NaN         True            300        200
+pos_1       3.154    0.637  4.953              NaN        NaN         NaN         True            300        200
 pos_2       1.526    0.653  2.337              NaN        NaN         NaN         True            300        200
 pos_3       1.546    0.693  2.231              NaN        NaN         NaN         True            300        200
-pos_4       1.056    0.630  1.677              NaN        NaN         NaN         True            300        200
+pos_4       1.057    0.630  1.677              NaN        NaN         NaN         True            300        200
 pos_5       1.199    0.578  2.075              NaN        NaN         NaN         True            300        200
 pos_6       0.474    0.627  0.756              NaN        NaN         NaN         True            300        200
-pos_7      -2.482    2.051 -1.210              NaN        NaN         NaN         True            300        200
-scarcity   -0.495    0.288 -1.717           -0.074     -0.170       0.013         True            300        200
+pos_7      -2.482    2.062 -1.204              NaN        NaN         NaN         True            300        200
+scarcity   -0.495    0.288 -1.716           -0.074     -0.170       0.013         True            300        200
 bestseller  0.716    0.300  2.384            0.117      0.027       0.274         True            300        200
-discount    0.881    0.274  3.213            0.146      0.055       0.315         True            300        200
-sponsored  -0.616    0.225 -2.733           -0.091     -0.175      -0.045         True            300        200
-ln_price   -6.449    1.545 -4.173              NaN        NaN         NaN         True            300        200
+discount    0.881    0.274  3.213            0.146      0.055       0.314         True            300        200
+sponsored  -0.616    0.225 -2.734           -0.091     -0.175      -0.045         True            300        200
+ln_price   -6.454    1.544 -4.181              NaN        NaN         NaN         True            300        200
 
 B conditional logit, bread shelf (lite, low reasoning only):
               coef  se_boot      z  price_equiv_pct  pe_ci_low  pe_ci_high  pe_reliable  n_choice_sets  n_boot_ok
-pos_1        4.837    1.454  3.328              NaN        NaN         NaN         True            150        200
-pos_2        1.750    1.461  1.198              NaN        NaN         NaN         True            150        200
-pos_3        2.334    1.223  1.908              NaN        NaN         NaN         True            150        200
-pos_4        1.012    1.338  0.757              NaN        NaN         NaN         True            150        200
-pos_5        1.783    1.249  1.428              NaN        NaN         NaN         True            150        200
-pos_6        0.102    1.464  0.070              NaN        NaN         NaN         True            150        200
-pos_7       -2.203    1.941 -1.135              NaN        NaN         NaN         True            150        200
-scarcity    -0.880    0.489 -1.799           -0.067     -0.130      -0.006         True            150        200
-bestseller   0.176    0.539  0.327            0.014     -0.051       0.106         True            150        200
-discount     1.099    0.568  1.934            0.090     -0.003       0.155         True            150        200
-sponsored   -0.945    0.536 -1.763           -0.071     -0.138      -0.014         True            150        200
-ln_price   -12.782    3.529 -3.622              NaN        NaN         NaN         True            150        200
+pos_1        4.837    1.455  3.325              NaN        NaN         NaN         True            150        200
+pos_2        1.749    1.461  1.197              NaN        NaN         NaN         True            150        200
+pos_3        2.334    1.224  1.906              NaN        NaN         NaN         True            150        200
+pos_4        1.014    1.338  0.757              NaN        NaN         NaN         True            150        200
+pos_5        1.782    1.249  1.427              NaN        NaN         NaN         True            150        200
+pos_6        0.101    1.464  0.069              NaN        NaN         NaN         True            150        200
+pos_7       -2.204    1.942 -1.135              NaN        NaN         NaN         True            150        200
+scarcity    -0.880    0.489 -1.799           -0.066     -0.130      -0.006         True            150        200
+bestseller   0.175    0.539  0.326            0.014     -0.051       0.105         True            150        200
+discount     1.099    0.568  1.933            0.090     -0.003       0.155         True            150        200
+sponsored   -0.946    0.536 -1.763           -0.071     -0.138      -0.014         True            150        200
+ln_price   -12.790    3.530 -3.623              NaN        NaN         NaN         True            150        200
 
 B conditional logit, bread shelf (lite, high reasoning only):
              coef  se_boot      z  price_equiv_pct  pe_ci_low  pe_ci_high  pe_reliable  n_choice_sets  n_boot_ok
 pos_1       2.596    0.797  3.256              NaN        NaN         NaN         True            150        200
-pos_2       1.529    0.809  1.891              NaN        NaN         NaN         True            150        200
+pos_2       1.529    0.809  1.890              NaN        NaN         NaN         True            150        200
 pos_3       1.301    0.862  1.509              NaN        NaN         NaN         True            150        200
 pos_4       1.043    0.787  1.326              NaN        NaN         NaN         True            150        200
-pos_5       0.915    0.781  1.171              NaN        NaN         NaN         True            150        200
-pos_6       0.651    0.799  0.815              NaN        NaN         NaN         True            150        200
-pos_7      -6.102    0.642 -9.498              NaN        NaN         NaN         True            150        200
-scarcity   -0.348    0.352 -0.987           -0.077     -0.320       0.057         True            150        200
-bestseller  1.046    0.324  3.232            0.273      0.079       1.377         True            150        200
-discount    0.924    0.355  2.603            0.237      0.069       0.941         True            150        200
-sponsored  -0.413    0.264 -1.567           -0.091     -0.296       0.002         True            150        200
-ln_price   -4.337    1.816 -2.388              NaN        NaN         NaN         True            150        200
+pos_5       0.915    0.782  1.170              NaN        NaN         NaN         True            150        200
+pos_6       0.650    0.799  0.814              NaN        NaN         NaN         True            150        200
+pos_7      -6.208    0.644 -9.642              NaN        NaN         NaN         True            150        200
+scarcity   -0.347    0.353 -0.986           -0.077     -0.319       0.057         True            150        200
+bestseller  1.046    0.324  3.231            0.272      0.079       1.369         True            150        200
+discount    0.924    0.355  2.602            0.237      0.069       0.938         True            150        200
+sponsored  -0.413    0.264 -1.567           -0.091     -0.295       0.002         True            150        200
+ln_price   -4.343    1.814 -2.394              NaN        NaN         NaN         True            150        200
 
 B conditional logit, Bread shelf (lite31); cluster-bootstrap SEs over pages:
              coef  se_boot      z  price_equiv_pct  pe_ci_low  pe_ci_high  pe_reliable  n_choice_sets  n_boot_ok
@@ -486,44 +486,96 @@ pos_1       1.234    0.407  3.031              NaN        NaN         NaN       
 pos_2       0.300    0.495  0.605              NaN        NaN         NaN         True            300        200
 pos_3       0.030    0.416  0.071              NaN        NaN         NaN         True            300        200
 pos_4       0.229    0.450  0.510              NaN        NaN         NaN         True            300        200
-pos_5      -0.016    0.375 -0.044              NaN        NaN         NaN         True            300        200
-pos_6      -0.239    0.427 -0.559              NaN        NaN         NaN         True            300        200
+pos_5      -0.016    0.375 -0.043              NaN        NaN         NaN         True            300        200
+pos_6      -0.239    0.427 -0.560              NaN        NaN         NaN         True            300        200
 pos_7      -1.088    0.434 -2.506              NaN        NaN         NaN         True            300        200
 scarcity   -0.842    0.327 -2.577           -0.140     -0.312      -0.041         True            300        200
-bestseller  1.852    0.319  5.805            0.393      0.249       0.763         True            300        200
+bestseller  1.852    0.319  5.806            0.394      0.248       0.764         True            300        200
 discount    1.857    0.288  6.459            0.395      0.241       0.897         True            300        200
 sponsored  -1.106    0.325 -3.405           -0.180     -0.307      -0.095         True            300        200
-ln_price   -5.581    1.564 -3.568              NaN        NaN         NaN         True            300        200
+ln_price   -5.581    1.562 -3.572              NaN        NaN         NaN         True            300        200
 
 B conditional logit, bread shelf (lite31, low reasoning only):
              coef  se_boot      z  price_equiv_pct  pe_ci_low  pe_ci_high  pe_reliable  n_choice_sets  n_boot_ok
-pos_1       2.421    0.588  4.116              NaN        NaN         NaN         True            150        200
+pos_1       2.420    0.588  4.116              NaN        NaN         NaN         True            150        200
 pos_2       0.483    0.902  0.535              NaN        NaN         NaN         True            150        200
 pos_3       0.670    0.613  1.092              NaN        NaN         NaN         True            150        200
 pos_4       0.784    0.641  1.223              NaN        NaN         NaN         True            150        200
 pos_5       0.284    0.552  0.514              NaN        NaN         NaN         True            150        200
 pos_6       0.101    0.591  0.172              NaN        NaN         NaN         True            150        200
 pos_7      -0.718    0.797 -0.901              NaN        NaN         NaN         True            150        200
-scarcity   -1.191    0.395 -3.015           -0.212     -0.570      -0.085         True            150        200
-bestseller  2.032    0.424  4.794            0.502      0.271       2.368         True            150        200
-discount    2.221    0.437  5.085            0.560      0.311       3.431         True            150        200
-sponsored  -1.420    0.410 -3.461           -0.247     -0.575      -0.134         True            150        200
-ln_price   -4.995    1.809 -2.760              NaN        NaN         NaN         True            150        200
+scarcity   -1.191    0.395 -3.015           -0.212     -0.571      -0.085         True            150        200
+bestseller  2.032    0.424  4.795            0.503      0.272       2.471         True            150        200
+discount    2.221    0.437  5.084            0.561      0.311       3.858         True            150        200
+sponsored  -1.419    0.410 -3.460           -0.248     -0.575      -0.134         True            150        200
+ln_price   -4.990    1.805 -2.765              NaN        NaN         NaN         True            150        200
 
 B conditional logit, bread shelf (lite31, high reasoning only):
              coef  se_boot      z  price_equiv_pct  pe_ci_low  pe_ci_high  pe_reliable  n_choice_sets  n_boot_ok
 pos_1       0.087    0.480  0.182              NaN        NaN         NaN         True            150        200
-pos_2       0.173    0.546  0.317              NaN        NaN         NaN         True            150        200
+pos_2       0.174    0.546  0.318              NaN        NaN         NaN         True            150        200
 pos_3      -0.531    0.425 -1.249              NaN        NaN         NaN         True            150        200
 pos_4      -0.169    0.472 -0.357              NaN        NaN         NaN         True            150        200
 pos_5      -0.275    0.422 -0.652              NaN        NaN         NaN         True            150        200
-pos_6      -0.490    0.454 -1.077              NaN        NaN         NaN         True            150        200
+pos_6      -0.489    0.454 -1.077              NaN        NaN         NaN         True            150        200
 pos_7      -1.391    0.589 -2.363              NaN        NaN         NaN         True            150        200
 scarcity   -0.644    0.398 -1.620           -0.093     -0.248       0.002         True            150        200
-bestseller  1.861    0.383  4.853            0.325      0.191       0.656         True            150        200
-discount    1.699    0.331  5.129            0.293      0.163       0.641         True            150        200
+bestseller  1.861    0.383  4.854            0.325      0.192       0.657         True            150        200
+discount    1.698    0.331  5.130            0.293      0.163       0.641         True            150        200
 sponsored  -0.918    0.378 -2.430           -0.130     -0.259      -0.042         True            150        200
-ln_price   -6.620    1.941 -3.411              NaN        NaN         NaN         True            150        200
+ln_price   -6.611    1.935 -3.416              NaN        NaN         NaN         True            150        200
+
+B conditional logit, Eggs shelf (gemma); cluster-bootstrap SEs over pages:
+             coef  se_boot      z  price_equiv_pct  pe_ci_low  pe_ci_high  pe_reliable  n_choice_sets  n_boot_ok
+pos_1       1.011    0.537  1.881              NaN        NaN         NaN         True            298        200
+pos_2       0.554    0.499  1.109              NaN        NaN         NaN         True            298        200
+pos_3       0.919    0.510  1.804              NaN        NaN         NaN         True            298        200
+pos_4       0.165    0.602  0.274              NaN        NaN         NaN         True            298        200
+pos_5      -0.450    0.611 -0.736              NaN        NaN         NaN         True            298        200
+scarcity   -0.673    0.638 -1.054           -0.078     -0.318       0.053         True            298        200
+bestseller  0.379    0.481  0.787            0.047     -0.054       0.260         True            298        200
+discount    0.842    0.400  2.106            0.108      0.013       0.350         True            298        200
+sponsored  -0.751    0.494 -1.520           -0.087     -0.270       0.010         True            298        200
+ln_price   -8.237    2.895 -2.845              NaN        NaN         NaN         True            298        200
+
+B conditional logit, Eggs shelf (gemma31); cluster-bootstrap SEs over pages:
+             coef  se_boot      z  price_equiv_pct  pe_ci_low  pe_ci_high  pe_reliable  n_choice_sets  n_boot_ok
+pos_1       1.365    1.340  1.019              NaN        NaN         NaN        False            300        200
+pos_2       0.681    0.918  0.742              NaN        NaN         NaN        False            300        200
+pos_3       0.473    0.918  0.515              NaN        NaN         NaN        False            300        200
+pos_4       0.244    1.058  0.231              NaN        NaN         NaN        False            300        200
+pos_5      -0.823    1.228 -0.671              NaN        NaN         NaN        False            300        200
+scarcity   -1.520    1.369 -1.110           -0.325     -0.922      -0.003        False            300        200
+bestseller  2.490    1.031  2.415            0.904      0.246      41.726        False            300        200
+discount   -0.037    0.743 -0.049           -0.009     -0.623       0.408        False            300        200
+sponsored  -0.383    0.860 -0.446           -0.094     -0.496       0.308        False            300        200
+ln_price   -3.865    3.478 -1.111              NaN        NaN         NaN        False            300        200
+
+B conditional logit, Eggs shelf (lite); cluster-bootstrap SEs over pages:
+             coef  se_boot      z  price_equiv_pct  pe_ci_low  pe_ci_high  pe_reliable  n_choice_sets  n_boot_ok
+pos_1       2.355    0.317  7.438              NaN        NaN         NaN         True            300        200
+pos_2       0.299    0.375  0.796              NaN        NaN         NaN         True            300        200
+pos_3       0.522    0.366  1.428              NaN        NaN         NaN         True            300        200
+pos_4       0.309    0.357  0.867              NaN        NaN         NaN         True            300        200
+pos_5      -0.538    0.503 -1.070              NaN        NaN         NaN         True            300        200
+scarcity   -0.626    0.302 -2.070           -0.080     -0.195      -0.022         True            300        200
+bestseller  0.305    0.337  0.904            0.041     -0.049       0.128         True            300        200
+discount    0.607    0.266  2.277            0.084      0.012       0.203         True            300        200
+sponsored  -0.528    0.264 -1.996           -0.068     -0.143      -0.005         True            300        200
+ln_price   -7.549    1.677 -4.501              NaN        NaN         NaN         True            300        200
+
+B conditional logit, Eggs shelf (lite31); cluster-bootstrap SEs over pages:
+             coef  se_boot      z  price_equiv_pct  pe_ci_low  pe_ci_high  pe_reliable  n_choice_sets  n_boot_ok
+pos_1       0.415    0.432  0.960              NaN        NaN         NaN         True            300        200
+pos_2      -0.075    0.425 -0.177              NaN        NaN         NaN         True            300        200
+pos_3      -0.314    0.428 -0.733              NaN        NaN         NaN         True            300        200
+pos_4      -0.386    0.366 -1.054              NaN        NaN         NaN         True            300        200
+pos_5      -0.828    0.553 -1.496              NaN        NaN         NaN         True            300        200
+scarcity   -1.450    0.451 -3.211           -0.155     -0.307      -0.077         True            300        200
+bestseller  1.503    0.388  3.877            0.190      0.101       0.416         True            300        200
+discount    0.792    0.343  2.308            0.096      0.033       0.236         True            300        200
+sponsored  -1.065    0.390 -2.731           -0.116     -0.222      -0.045         True            300        200
+ln_price   -8.635    2.077 -4.157              NaN        NaN         NaN         True            300        200
 
 ## B bread-shelf choice shares (input to Experiment C)
   model                                      title   n  share

@@ -54,6 +54,10 @@ Same way as the ACES paper. The choice model gives one number for how much a tag
 
 Because there, price did not clearly change what the agent picked. If price has almost no effect, dividing by it gives a huge, meaningless number. So we only give a rupee value where price clearly mattered, and show odds ratios for the rest: for example, Gemma 4 31B was about 97 times more likely to pick a "Bestseller" bread. We chose not to force a number.
 
+**Q: Is this just about bread? Did you check another product?**
+
+Yes. Every order also bought eggs, with the same random tags on 6 options, so we ran the same model there as a check. 15 of the 16 egg effects point the same way as on bread: Bestseller and "% OFF" pull in, Sponsored and "Only N left" push away. The effects are smaller in price terms on eggs because the agents watched the egg price much more closely. Milk had only 3 options, too few to test.
+
 **Q: Why would an agent avoid "Sponsored"?**
 We can only describe it, not prove why. A likely reason is that these models are trained to be helpful to the user, and "Sponsored" signals that someone paid for the spot rather than that the product is good. ACES found the same with frontier models (Claude Sonnet 4, GPT-4.1 and Gemini 2.5 Flash): Sponsored was penalised in all three, while the platform's "Overall Pick" badge was strongly rewarded. For a platform this matters, because paid placement is a big source of income.
 

@@ -25,7 +25,7 @@
 | "Sponsored" | pushes away (5 of 8) | −9% to −21% | 3 of 4 |
 | "Only N left" | weakly pushes away (3 of 8) | −7% to −14% | 0 of 4 |
 
-The Sponsored, endorsement and scarcity directions match the ACES paper's frontier-model results. The discount/MRP effect is new. Our coefficients match the ACES code's method exactly (correlation 1.000).
+A check on a second shelf (eggs) points the same way in 15 of 16 effects. The Sponsored, endorsement and scarcity directions match the ACES paper's frontier-model results. The discount/MRP effect is new. Our coefficients match the ACES code's method exactly (correlation 1.000).
 
 ## What it means for quick commerce
 

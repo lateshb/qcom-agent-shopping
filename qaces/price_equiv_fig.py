@@ -100,8 +100,9 @@ def price_equiv(R: pd.DataFrame) -> None:
 
 def odds_ratios(R: pd.DataFrame) -> None:
     models = [m for m in MODEL_LABEL if m in set(R.model)]
-    fig, axes = plt.subplots(1, 2, figsize=(12, 6.2), sharey=True)
-    for ax, shelf in zip(axes, ["bread", "snacks"]):
+    shelves = [x for x in ["bread", "snacks", "eggs"] if x in set(R.shelf)]
+    fig, axes = plt.subplots(1, len(shelves), figsize=(5.6 * len(shelves) + 1.6, 6.4), sharey=True)
+    for ax, shelf in zip(axes, shelves):
         _style(ax)
         S = R[R.shelf == shelf]
         gap = 0.18
@@ -118,29 +119,36 @@ def odds_ratios(R: pd.DataFrame) -> None:
                 lo, hi = np.exp(r.coef - 1.96 * r.se), np.exp(r.coef + 1.96 * r.se)
                 sig = abs(r.z) > 1.96
                 c = MODEL_COLOR[mk]
-                ax.plot([lo, hi], [y, y], color=c, lw=2, solid_capstyle="round", zorder=2)
+                LO, HI = 0.075, 330  # clip very wide ranges; an arrow marks the cut
+                ax.plot([max(lo, LO), min(hi, HI)], [y, y], color=c, lw=2, solid_capstyle="round", zorder=2)
+                if lo < LO:
+                    ax.annotate("", xy=(LO * 0.8, y), xytext=(LO * 1.15, y),
+                                arrowprops=dict(arrowstyle="-|>", color=c, lw=1.5), zorder=2)
+                if hi > HI:
+                    ax.annotate("", xy=(HI * 1.25, y), xytext=(HI * 0.85, y),
+                                arrowprops=dict(arrowstyle="-|>", color=c, lw=1.5), zorder=2)
                 ax.scatter([r.odds_ratio], [y], s=70, color=c if sig else "white", edgecolor=c, linewidth=2, zorder=3)
         ax.axvline(1, color=INK, lw=1.2, zorder=1)
         ax.set_xscale("log")
         ticks = [0.1, 0.25, 0.5, 1, 2, 4, 10, 30, 100]
         ax.set_xticks(ticks, ["×0.1", "×¼", "×½", "×1", "×2", "×4", "×10", "×30", "×100"], fontsize=10)
         ax.minorticks_off()
-        ax.set_xlim(0.08, 400)
-        ax.set_title("Bread shelf (every order)" if shelf == "bread" else "Snack shelf (open orders)",
-                     fontsize=12.5, color=INK, loc="left")
-        ax.set_xlabel("How many times more likely to be picked (log scale)", fontsize=10.5, color=INK)
+        ax.set_xlim(0.06, 400)
+        ax.set_title({"bread": "Bread shelf (every order)", "snacks": "Snack shelf (open orders)",
+                      "eggs": "Eggs shelf (check, every order)"}[shelf], fontsize=12.5, color=INK, loc="left")
+        ax.set_xlabel("Times more likely to be picked (log scale)", fontsize=10.5, color=INK)
     axes[0].set_yticks(range(len(TAGS)), [TAG_LABEL[t] for t in reversed(TAGS)], fontsize=12)
     axes[0].set_ylim(-0.6, len(TAGS) - 0.4)
     handles = [plt.Line2D([], [], marker="o", ls="-", lw=2, ms=8, color=MODEL_COLOR[m], label=MODEL_LABEL[m])
                for m in models]
     handles.append(plt.Line2D([], [], marker="o", ls="", ms=8, mfc="white", mec=MUTED, mew=2,
                               label="hollow = not significant"))
-    axes[1].legend(handles=handles, frameon=False, fontsize=9.5, loc="lower right")
+    axes[-1].legend(handles=handles, frameon=False, fontsize=9.5, loc="lower right")
     fig.suptitle("Same tags, every model and shelf: which way they push the agent", fontsize=15,
                  fontweight="bold", color=INK, x=0.02, ha="left", y=0.985)
     fig.text(0.02, 0.915, "Odds ratio from the conditional logit: ×2 = twice as likely to be picked with the tag, "
              "×½ = half as likely. Lines = approx. 95% range (bootstrap SE).", fontsize=10, color=MUTED)
-    fig.subplots_adjust(left=0.19, right=0.98, top=0.83, bottom=0.11, wspace=0.08)
+    fig.subplots_adjust(left=0.13, right=0.99, top=0.83, bottom=0.11, wspace=0.06)
     fig.savefig(config.FIGURES / "B_tag_odds_ratios.png", dpi=170)
     plt.close(fig)
 
