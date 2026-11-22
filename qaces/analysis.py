@@ -42,8 +42,8 @@ CUES = ["scarcity", "bestseller", "discount", "sponsored"]
 # light, colour-blind-safe palette
 C_LOW, C_HIGH = "#9db7d5", "#1f5fa8"
 C_ACCENT = "#d9822b"
-MODEL_COLOR = {"flash": "#1f5fa8", "lite": "#d9822b", "gemma": "#2e8b57", "lite31": "#8e5bb5",
-               "gemma31": "#6b8e23", "hydrogen": "#c0392b", "bedrock_claude": "#b5651d", "bedrock_nova": "#2f7f9e"}
+MODEL_COLOR = {"flash": "#6250d6", "lite": "#d4470f", "gemma": "#1baf7a", "lite31": "#eda100",
+               "gemma31": "#2a78d6", "hydrogen": "#c0392b", "bedrock_claude": "#b5651d", "bedrock_nova": "#2f7f9e"}
 
 
 def load_specs() -> dict:

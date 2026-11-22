@@ -128,7 +128,7 @@ def main() -> None:
     fig, ax = plt.subplots(figsize=(8.5, 4.2))
     prompts = ["strict", "neutral", "open"]
     w = 0.8 / (2 * len(models))
-    cols = {"flash": "#1f5fa8", "lite": "#d9822b", "gemma": "#2e8b57", "lite31": "#8e5bb5", "gemma31": "#6b8e23", "hydrogen": "#c0392b", "bedrock_claude": "#b5651d", "bedrock_nova": "#2f7f9e"}
+    from .analysis import MODEL_COLOR as cols  # one validated colour per model, shared by all charts
     for i, mk in enumerate(models):
         for j, rs in enumerate(["low", "high"]):
             g = t[(t.model == mk) & (t.reasoning == rs)].set_index("prompt").reindex(prompts)

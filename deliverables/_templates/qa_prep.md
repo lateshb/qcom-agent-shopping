@@ -46,6 +46,14 @@ No. Asked to "buy only these", they added a snack in 0 of 399 orders; with a pla
 **Q: Which tags matter to an AI buyer?**
 "Bestseller" and "% OFF" with a struck-through MRP pull the agent in. On bread they're worth roughly 12% to 76% and 15% to 39% of price. "Sponsored" pushes it away, worth about −9% to −21%, and "Only 2 left" slightly pushes it away. Agents trust what looks like product information and distrust what looks like selling.
 
+**Q: How did you turn a tag into a rupee value?**
+
+Same way as the ACES paper. The choice model gives one number for how much a tag pulls the agent and one for how much a higher price pushes it away. Dividing the two tells us how much more a tagged bread could cost and still be picked as often. A "Bestseller" bread could cost 12% to 76% more; on a ₹40 loaf that is about ₹5 to ₹30. The lines on the chart are 95% ranges from re-sampling whole pages.
+
+**Q: Why is there no rupee value for Gemma 4 31B or for snacks?**
+
+Because there, price did not clearly change what the agent picked. If price has almost no effect, dividing by it gives a huge, meaningless number. So we only give a rupee value where price clearly mattered, and show odds ratios for the rest: for example, Gemma 4 31B was about 97 times more likely to pick a "Bestseller" bread. We chose not to force a number.
+
 **Q: Why would an agent avoid "Sponsored"?**
 We can only describe it, not prove why. A likely reason is that these models are trained to be helpful to the user, and "Sponsored" signals that someone paid for the spot rather than that the product is good. ACES found the same with frontier models (Claude Sonnet 4, GPT-4.1 and Gemini 2.5 Flash): Sponsored was penalised in all three, while the platform's "Overall Pick" badge was strongly rewarded. For a platform this matters, because paid placement is a big source of income.
 

@@ -119,14 +119,15 @@ But when the user added "…and anything else I might need", every single order,
 
 So the agent doesn't have an impulse problem. It does what it's told. The impulse has moved from the shelf to the instruction.
 
-[SCREEN: figures/B_cue_effects.png]
+[SCREEN: figures/B_tag_odds_ratios.png]
 But that's not the whole story. Which product does the agent pick within a shelf?
 
 Here's the bread shelf. Every bread got random tags, random positions and random prices, so we can measure each tag's pull, just like the ACES paper.
 
-"Bestseller" pulls the agent in, in every model, on both shelves. On bread it's worth like a 12% to 76% price cut. A "% OFF" with a struck-through MRP also pulls it in, worth 15% to 39%.
+This chart shows which way each tag pushes, for every model and both shelves. Right of the line means more likely to be picked. "Bestseller" pulls the agent in, in every model, on both shelves. For one model it made a bread almost a hundred times more likely to be picked. A "% OFF" with a struck-through MRP also pulls it in. And two tags push the agent away: "Sponsored", and, more weakly, "Only N left".
 
-And two tags push the agent away. "Sponsored" is worth about minus 9% to minus 21%, and "Only N left" is weakly negative too. ACES found the same with much bigger models.
+[SCREEN: figures/B_price_equivalents.png]
+Like the ACES paper, we turned this into money. Read it like this: a bread with a "Bestseller" tag could cost 12% to 76% more and still be picked just as often. On a forty-rupee loaf, that's five to thirty rupees. A "% OFF" with a struck MRP is worth 15% to 39%. "Sponsored" works like a price penalty of 9% to 21%. ACES found the same directions with much bigger models. The discount tag is new; they didn't test it.
 
 [SCREEN: figures/B_cues_by_reasoning.png]
 The key test for Hunch B: does thinking harder remove these effects? No. With thinking on, "Bestseller" was still significant in all four models, and the discount and "Sponsored" effects in three of four. Only the scarcity tag faded.

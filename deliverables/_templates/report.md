@@ -174,6 +174,10 @@ We fitted the ACES-style choice model on two shelves: bread (about 300 orders pe
 
 \*How much more (or less) a product could cost and still be picked just as often. Shown only for the three models where price itself clearly mattered on the bread shelf (Gemini 3.5 and 3.1 Flash-Lite and Gemma 4 26B). On the snack shelf price barely mattered, so we report only the direction and odds there.
 
+![Figure 7. B, bread shelf: what each tag is worth as a share of the bread's price (dot = estimate, line = 95% range; ₹ for a ₹40 loaf). This is the ACES-style price equivalent.](../figures/B_price_equivalents.png)
+
+![Figure 8. B: the same tags as odds ratios for every model and both shelves (×2 = twice as likely to be picked; hollow = not significant). Gemma 4 31B and the snack shelf appear only here, because price did not clearly move their choices.](../figures/B_tag_odds_ratios.png)
+
 - **Do the cues survive HIGH reasoning?** We fitted the bread model separately for LOW and HIGH. At HIGH, "Bestseller" was still significant in 4 of 4 models, "% OFF" in 3 of 4 and "Sponsored" (negative) in 3 of 4. Only "Only N left" faded (0 of 4 at HIGH).
 - **Position matters too.** The bread listed first was strongly favoured in every model at LOW, and still in 3 of 4 at HIGH.
 - **Same as ACES, plus one new result.** ACES tested Sponsored, "Overall Pick" and scarcity tags on frontier models in US-style shopping. They found agents penalise Sponsored, strongly reward the platform's endorsement, and react weakly or not at all to scarcity. Our quick-commerce shelf with light models reproduces all three directions. ACES did not test a "% OFF" with struck-through MRP; we find it works on agents almost as well as "Bestseller".
@@ -189,7 +193,7 @@ We fitted the ACES-style choice model on two shelves: bread (about 300 orders pe
 
 ### 4.6 Experiment C: easier to stock, but fragile (scenario, assumed costs)
 
-![Figure 7. C (scenario, assumed costs): daily cost of over- and under-stocking for even vs agent demand, and after a model switch.](../figures/C_newsvendor.png)
+![Figure 9. C (scenario, assumed costs): daily cost of over- and under-stocking for even vs agent demand, and after a model switch.](../figures/C_newsvendor.png)
 
 - The agents' bread choices are concentrated. On the usual concentration index (HHI), they score 0.18 to 0.26, against 0.125 for an even split over 8 breads.
 - With stock matched to demand, the expected daily cost of over- and under-stocking is ₹116 to ₹130 for agent demand, against ₹140 for an even split. That is 7% to 17% cheaper, for about the same total stock (87 to 89 loaves).
