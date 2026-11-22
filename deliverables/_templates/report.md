@@ -127,8 +127,8 @@ Yes. At LOW, none of the four main models produced a single thinking token in an
 
 ![Figure 1. A1: share of shelves where the agent picked the lowest price per kg, by thinking level and page type (95% CI).](../figures/A1_accuracy.png)
 
-- **With HIGH reasoning, every model picked the lowest price per kg on every shelf: 396 out of 396.** Clean or cluttered made no difference.
-- **With LOW reasoning, they got it right 80% of the time (318 of 398).** By model and condition this ranges from 68% (Gemma 4 26B, cluttered) to 86%. Averaged over all LOW trials, the agent paid 1% to 10% more per kg than the best pack would have cost.
+- **With HIGH reasoning, every model picked the lowest price per kg on every shelf: 400 out of 400.** Clean or cluttered made no difference.
+- **With LOW reasoning, they got it right 80% of the time (320 of 400).** By model and condition this ranges from 68% (Gemma 4 26B, cluttered) to 86%. Averaged over all LOW trials, the agent paid 1% to 10% more per kg than the best pack would have cost.
 - The paired tests are clear. For every model, HIGH fixed between 7 and 16 shelves that LOW got wrong, and never the other way round (p ≤ 0.016 in each case).
 - **Clutter had no effect.** At LOW, there were 12 shelves the agent got right only when the page was clean, and 12 it got right only when it was cluttered (p = 1.0).
 
@@ -139,8 +139,8 @@ Yes. At LOW, none of the four main models produced a single thinking token in an
 ![Figure 2. A2: share of trials where the agent picked the second-best pack, by how its price was displayed.](../figures/A2_decoy.png)
 ![Figure 3. A2: deal rating (1–10) the agent gave the second-best pack; the price is the same in every display.](../figures/A2_ratings.png)
 
-- **At HIGH, no model ever picked the decoy: 0 out of 788.** It always picked the best-value pack.
-- **At LOW, the decoy was picked 43% of the time (339 of 791), and about as often with a plain price as with the MRP or "% OFF" display** (36% to 47% across all cells). Here the best pack is only about 5% better per kg, so without thinking the agent is close to guessing between the top two.
+- **At HIGH, no model ever picked the decoy: 0 out of 799.** It always picked the best-value pack.
+- **At LOW, the decoy was picked 43% of the time (345 of 800), and about as often with a plain price as with the MRP or "% OFF" display** (36% to 47% across all cells). Here the best pack is only about 5% better per kg, so without thinking the agent is close to guessing between the top two.
 - The display nudged choices only slightly, and not significantly. Pooling all four models at LOW, a "25% OFF" badge made the agent pick the decoy on 15 shelves where the plain version did not, against 6 the other way (p = 0.08). For a struck-through MRP it was 11 vs 6 (p = 0.33), and for both together 11 vs 8 (p = 0.65).
 - **The display did change the agent's deal ratings.** At LOW, the "25% OFF" badge raised the decoy's rating (on a 1–10 scale) in three of the four models: by +0.54 (Gemma 4 26B, p = 0.001), +0.56 (Gemini 3.5 Flash-Lite, p = 0.03) and +0.76 (Gemini 3.1 Flash-Lite, p = 0.006). Gemini 3.1 Flash-Lite also rated the decoy +0.84 higher when it only showed a struck-through MRP (p = 0.001). Gemma 4 31B was not affected.
 - **At HIGH, every one of these effects shrank to about zero** (between −0.10 and +0.10).
@@ -151,9 +151,9 @@ Yes. At LOW, none of the four main models produced a single thinking token in an
 
 ![Figure 4. B: share of orders with a snack, by how the request was worded. Grey band = assumed human range, not measured.](../figures/BE_impulse_vs_prompt.png)
 
-- **"Buy only these": 0 of 394 orders added a snack. Plain "get milk, bread and eggs": 3 of 392 (0.8%).** Every order bought all three staples, and none went over the ₹300 budget.
-- **"…and anything else I might need": 392 of 392 orders (100%) added a snack.**
-- Reasoning made no difference to *whether* an unrequested snack was added (paired tests, all p ≥ 0.5). But when extras were invited, **HIGH reasoning bought more**. Three of the four models added exactly one snack at LOW and 1.5 to 2.5 at HIGH. Average snack spend in open orders rose from ₹38 (LOW) to ₹68 (HIGH).
+- **"Buy only these": 0 of 399 orders added a snack. Plain "get milk, bread and eggs": 3 of 400 (0.8%).** Every order bought all three staples, and none went over the ₹300 budget.
+- **"…and anything else I might need": 399 of 399 orders (100%) added a snack.**
+- Reasoning made no difference to *whether* an unrequested snack was added (paired tests, all p ≥ 0.5). But when extras were invited, **HIGH reasoning bought more**. Three of the four models added exactly one snack at LOW and 1.5 to 2.5 at HIGH. Average snack spend in open orders rose from ₹38 (LOW) to ₹67 (HIGH).
 - An open order averaged ₹216, against ₹161 for the plain request (+34%).
 
 **What this means.** The impulse bias, as people show it, did not carry over to the agents. They never "grabbed" a snack the user had not asked for, however many tags were on the snack shelf. Instead, the size of the basket was decided by the wording of the request. So on impulse buying, Hunch B is not confirmed: the bias did not persist. It was replaced by something else, close obedience to the instruction. When the instruction is open, an agent that thinks harder fills the basket more.
@@ -163,14 +163,14 @@ Yes. At LOW, none of the four main models produced a single thinking token in an
 ![Figure 5. B: effect of each tag on which product is picked (pooled over thinking levels).](../figures/B_cue_effects.png)
 ![Figure 6. B, bread shelf: the same tag effects fitted separately with thinking off and on.](../figures/B_cues_by_reasoning.png)
 
-We fitted the ACES-style choice model on two shelves: bread (about 300 orders per model; every order buys one bread) and snacks (about 100 open orders per model). Across 4 models × 2 shelves × 4 tags, 22 of 32 tag effects were significant, and every significant effect pointed the same way for a given tag.
+We fitted the ACES-style choice model on two shelves: bread (about 300 orders per model; every order buys one bread) and snacks (about 100 open orders per model). Across 4 models × 2 shelves × 4 tags, 23 of 32 tag effects were significant, and every significant effect pointed the same way for a given tag.
 
 | Tag | Direction | Significant in | Bread shelf: worth in price* |
 |---|---|---|---|
 | "Bestseller" | pulls the agent in | 8 of 8 | +12% to +76% |
 | "% OFF" + struck-through MRP | pulls the agent in | 7 of 8 | +15% to +39% |
 | "Sponsored" | pushes the agent away | 5 of 8 | −9% to −21% |
-| "Only N left" | pushes the agent away (weak) | 2 of 8 | −7% to −14% |
+| "Only N left" | pushes the agent away (weak) | 3 of 8 | −7% to −14% |
 
 \*How much more (or less) a product could cost and still be picked just as often. Shown only for the three models where price itself clearly mattered on the bread shelf (Gemini 3.5 and 3.1 Flash-Lite and Gemma 4 26B). On the snack shelf price barely mattered, so we report only the direction and odds there.
 
@@ -192,7 +192,7 @@ We fitted the ACES-style choice model on two shelves: bread (about 300 orders pe
 ![Figure 7. C (scenario, assumed costs): daily cost of over- and under-stocking for even vs agent demand, and after a model switch.](../figures/C_newsvendor.png)
 
 - The agents' bread choices are concentrated. On the usual concentration index (HHI), they score 0.18 to 0.26, against 0.125 for an even split over 8 breads.
-- With stock matched to demand, the expected daily cost of over- and under-stocking is ₹116 to ₹131 for agent demand, against ₹140 for an even split. That is 7% to 17% cheaper, for about the same total stock (87 to 89 loaves).
+- With stock matched to demand, the expected daily cost of over- and under-stocking is ₹116 to ₹130 for agent demand, against ₹140 for an even split. That is 7% to 17% cheaper, for about the same total stock (87 to 89 loaves).
 - **But a model switch is expensive.** If the store stocks for one model's choices and demand follows another:
   - 3.1 → 3.5 Flash-Lite (a routine version update): ₹173 a day instead of ₹116 (+49%);
   - Flash-Lite → Gemma 4 26B: +61%;
@@ -216,7 +216,7 @@ Hydrogen's free tier allowed only about 20 calls a day, so we ran it only on clu
 | | What we expected | What we found |
 |---|---|---|
 | Hunch A: memory and attention biases | should shrink with AI | **Yes, but only when the agent thinks.** With HIGH reasoning, unit-price errors and anchoring fell to zero. Without thinking, the agent made 1 in 5 unit-price mistakes and its deal ratings were anchored by MRP and "% OFF". Page clutter did not matter either way. |
-| Hunch B: impulse and context biases | may persist | **Split.** Impulse buying did not persist: agents never added unrequested snacks. Context cues did persist, even with HIGH reasoning, but in a different form. Agents follow "Bestseller" and discounts, and avoid "Sponsored" and "Only N left". |
+| Hunch B: impulse and context biases | may persist | **Split.** Impulse buying did not persist: agents almost never added unrequested snacks (3 of 799 orders where snacks were not invited). Context cues did persist, even with HIGH reasoning, but in a different form. Agents follow "Bestseller" and discounts, and avoid "Sponsored" and "Only N left". |
 
 **1. For shoppers, agents fix the "arithmetic" biases, if you let them think.** The cost is about 1,000 extra tokens per decision. A platform or app that runs its agent in fast, no-thinking mode to save cost keeps some of the old errors.
 

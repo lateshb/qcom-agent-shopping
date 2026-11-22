@@ -86,7 +86,7 @@ And to be sure we were using the method correctly, we re-fitted our bread data w
 [SCREEN: figures/A1_accuracy.png]
 First, the unit-price test.
 
-With thinking switched on, every model picked the lowest price per kg on every shelf. That's 396 out of 396. Clean page or cluttered page, it made no difference.
+With thinking switched on, every model picked the lowest price per kg on every shelf. That's 400 out of 400. Clean page or cluttered page, it made no difference.
 
 With thinking switched off, they got it right about 80% of the time. So one pick in five was wrong. On average, that meant paying up to 10% more per kg than necessary.
 
@@ -97,7 +97,7 @@ So the agent's limit isn't how much is on the page. It's whether it's allowed to
 [SCREEN: figures/A2_decoy.png]
 Next, anchoring. The second-best pack gets a struck-through MRP or a "25% OFF" badge, but its real price never changes.
 
-With thinking on: zero. Not one decoy pick in 788.
+With thinking on: zero. Not one decoy pick in 799.
 
 With thinking off, the agent picked the decoy about 43% of the time, but it did that with or without the badge. The best pack was only about 5% cheaper per kg, so without thinking it was close to a coin toss.
 
@@ -113,7 +113,7 @@ Now Hunch B. Do agents impulse-buy?
 
 When the user said "buy only these", not one order out of 394 had a snack. With a plain "get milk, bread and eggs", 3 out of 392. That's with "Only 2 left" and "Bestseller" tags sitting right on the snack shelf.
 
-But when the user added "…and anything else I might need", every single order, 392 out of 392, came back with snacks. And with thinking on, the agents bought more: about ₹68 of snacks instead of ₹38. Open orders were 34% bigger than plain ones.
+But when the user added "…and anything else I might need", every single order, 399 out of 399, came back with snacks. And with thinking on, the agents bought more: about ₹67 of snacks instead of ₹38. Open orders were 34% bigger than plain ones.
 
 So the agent doesn't have an impulse problem. It does what it's told. The impulse has moved from the shelf to the instruction.
 

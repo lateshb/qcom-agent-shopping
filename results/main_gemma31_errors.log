@@ -98,3 +98,6 @@ B-020-strict-high	ServerError	503 UNAVAILABLE. {'error': {'code': 503, 'message'
 B-027-open-low	ServerError	503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand 	[]
 B-030-open-high	ConnectTimeout		[]
 A2-036-pct_off-low	ServerError	503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand 	[]
+A2-043-pct_off-high	ServerError	503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand 	[]
+A2-044-pct_off-high	ServerError	503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand 	[]
+A2-043-pct_off-high	ServerError	503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand 	[]

@@ -1,8 +1,8 @@
 model,reasoning,trials,mean_thinking_tokens,median_thinking_tokens,share_with_thinking
 gemma,high,450,1215.3622222222223,1030.0,1.0
 gemma,low,450,0.0,0.0,0.0
-gemma31,high,423,757.0449172576832,719.0,1.0
-gemma31,low,432,0.0,0.0,0.0
+gemma31,high,450,761.3666666666667,722.0,1.0
+gemma31,low,450,0.0,0.0,0.0
 lite,high,450,1036.5955555555556,1018.0,1.0
 lite,low,450,0.0,0.0,0.0
 lite31,high,450,1086.5777777777778,1048.0,1.0

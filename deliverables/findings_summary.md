@@ -1,6 +1,6 @@
 # Quick-ACES: summary of findings
 
-**Question.** When an AI agent does the shopping on a quick-commerce app, which shopping biases go away and which stay? We tested the professor's two hunches in a small, controlled sandbox built on the ACES method, using real Zepto products. We ran four free Google models (Gemini 3.5 and 3.1 Flash-Lite, Gemma 4 26B and 31B), each with thinking switched off (LOW) and on (HIGH): 3,559 agent decisions in all.
+**Question.** When an AI agent does the shopping on a quick-commerce app, which shopping biases go away and which stay? We tested the professor's two hunches in a small, controlled sandbox built on the ACES method, using real Zepto products. We ran four free Google models (Gemini 3.5 and 3.1 Flash-Lite, Gemma 4 26B and 31B), each with thinking switched off (LOW) and on (HIGH): 3,600 agent decisions in all.
 
 **One-line answer.** *AI agents drop the attention biases once they are allowed to think, and they do not impulse-buy unless asked. But shelf cues like "Bestseller" and "% OFF" still steer them, even when they think hard.*
 
@@ -8,14 +8,14 @@
 
 | Test | Thinking OFF (LOW) | Thinking ON (HIGH) |
 |---|---|---|
-| A1: pick the lowest price per kg among 8 packs | 80% right (318/398) | **100% right (396/396)** |
+| A1: pick the lowest price per kg among 8 packs | 80% right (320/400) | **100% right (400/400)** |
 | A1: effect of a cluttered page | none (12 vs 12 shelves) | none |
-| A2: picked the 2nd-best pack shown with MRP / "% OFF" | 43%, about the same as with a plain price | **0 of 788** |
+| A2: picked the 2nd-best pack shown with MRP / "% OFF" | 43%, about the same as with a plain price | **0 of 799** |
 | A2: "25% OFF" raised the decoy's deal rating (1–10) | +0.5 to +0.8 in 3 of 4 models | about zero |
 
 ## Hunch B: impulse and context biases persist → split
 
-- **Impulse buying did not persist.** Unrequested snacks: 0 of 394 orders with "buy only these", and 3 of 392 with a plain request. With "…and anything else I might need": 392 of 392. With thinking on, open orders also got bigger (₹68 of snacks vs ₹38). **The impulse moved from the shelf to the instruction.**
+- **Impulse buying did not persist.** Unrequested snacks: 0 of 399 orders with "buy only these", and 3 of 400 with a plain request. With "…and anything else I might need": 399 of 399. With thinking on, open orders also got bigger (₹67 of snacks vs ₹38). **The impulse moved from the shelf to the instruction.**
 - **Shelf cues did persist, even with thinking on.** In the ACES-style choice model, the tags had these effects:
 
 | Tag | Effect on the agent | Worth on the bread shelf (price equivalent) | Still significant at HIGH |
@@ -23,7 +23,7 @@
 | "Bestseller" | pulls in (8 of 8 shelf × model fits) | +12% to +76% | 4 of 4 models |
 | "% OFF" + struck MRP | pulls in (7 of 8) | +15% to +39% | 3 of 4 |
 | "Sponsored" | pushes away (5 of 8) | −9% to −21% | 3 of 4 |
-| "Only N left" | weakly pushes away (2 of 8) | −7% to −14% | 0 of 4 |
+| "Only N left" | weakly pushes away (3 of 8) | −7% to −14% | 0 of 4 |
 
 The Sponsored, endorsement and scarcity directions match the ACES paper's frontier-model results. The discount/MRP effect is new. Our coefficients match the ACES code's method exactly (correlation 1.000).
 

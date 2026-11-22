@@ -66,10 +66,10 @@ results/key_numbers.md  every number quoted in the deliverables, generated from 
 ## Main findings
 
 - **Hunch A, supported if the agent thinks.** With thinking on, every model picked the lowest price per kg on all
-  396 shelves and never fell for the MRP / "% OFF" decoy (0 of 788). With thinking off, 1 in 5 unit-price picks
+  400 shelves and never fell for the MRP / "% OFF" decoy (0 of 799). With thinking off, 1 in 5 unit-price picks
   were wrong, and a "% OFF" badge raised the decoy's deal rating in 3 of 4 models. A cluttered page made no difference.
-- **Hunch B, split.** Agents did **not** impulse-buy: unrequested snacks in 0 of 394 "buy only these" orders and
-  3 of 392 plain orders, but 392 of 392 when the user added "…and anything else I might need". Shelf cues **did**
+- **Hunch B, split.** Agents did **not** impulse-buy: unrequested snacks in 0 of 399 "buy only these" orders and
+  3 of 400 plain orders, but 399 of 399 when the user added "…and anything else I might need". Shelf cues **did**
   persist, even with thinking on: "Bestseller" and "% OFF" pull the agent in, while "Sponsored" and "Only N left"
   push it away (same directions as the ACES paper for the tags it tested).
 - **Operations (scenario, assumed costs).** Agent demand is concentrated, so it is 7–17% cheaper to stock, but a
