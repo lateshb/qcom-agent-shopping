@@ -58,6 +58,7 @@ qaces/                  code (Python 3.11)
 data/                   cleaned catalog, shelves, trial specs
 results/                raw agent answers (JSONL), spend ledger, result tables (CSV), analysis text
 figures/                charts used in the video
+video/build_video.py    builds the narrated video from the video script (see "Making the video")
 storefront/index.html   replay of recorded trials as a shop shelf (open via a local web server)
                         "🎬 Demo tour" button plays 8 captioned examples for the video (Space pause, H hide controls)
 deliverables/           this README, report, findings summary, video script, Q&A prep (.md, .docx, .pdf)
@@ -109,6 +110,27 @@ copy .env.example .env      # then add your GEMINI_API_KEY (and AWS keys if you 
 .venv\Scripts\python -m qaces.export_storefront --run main
 .venv\Scripts\python -m http.server 8765 --directory storefront   # then open http://localhost:8765
 ```
+
+## Making the video
+
+The video file is not stored in this repository (it is large). Build it yourself in about 15 minutes:
+
+```
+pip install -r requirements.txt
+.venv\Scripts\python -m playwright install chromium
+.venv\Scripts\python videouild_video.py
+```
+
+Output: `video/out/QuickACES_video.mp4` (1080p, subtitles burned in) and `QuickACES_video.srt`.
+
+How it works: every `[SCREEN: ...]` line in `deliverables/video_script.md` starts a scene, and the spoken text under it is the narration. Each scene gets a slide, a chart from `figures/` or a storefront screenshot; each sentence is voiced with a free Microsoft voice (`edge-tts`, needs internet; only the narration text is sent); `ffmpeg` joins it all.
+
+To change the video:
+- **Words:** edit `deliverables/_templates/video_script.md`, run `python -m qaces.fill_docs`, then rebuild. Only changed sentences are re-voiced.
+- **Voices or speed:** `VOICES` and `rate=` near the top and in `_tts()` of `video/build_video.py` (e.g. `en-IN-NeerjaNeural`, `en-IN-PrabhatNeural`; list all with `python -m edge_tts --list-voices`). After changing the speed, delete `video/build/tts/` so everything is re-voiced.
+- **Slides:** the `visual_for()` function in `video/build_video.py` maps each `[SCREEN]` cue to its slide.
+- **Quick check:** `python videouild_video.py --only 0-5` builds just scenes 0 to 5.
+- **Your own voices:** record one audio file per scene and replace `video/build/aNN.wav`, or use the subtitles as a teleprompter.
 
 ## Repeating the experiment on AWS Bedrock (Claude, Amazon Nova)
 

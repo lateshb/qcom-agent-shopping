@@ -1,6 +1,6 @@
 # Video script: "What does your AI agent buy on a 10-minute grocery app?"
 
-Total: about 19 to 20 minutes (about 1,950 spoken words at a calm pace, plus pauses on each chart and the demo clicks). Plain spoken English. [SCREEN] says what to show. Speaker names are placeholders; split as your team likes.
+Total: about 19 to 20 minutes (about 2,070 spoken words; the AI-voiced build in video/out runs 19:44 at a calm pace, plus pauses on each chart and the demo clicks). Plain spoken English. [SCREEN] says what to show. Speaker names are placeholders; split as your team likes.
 
 ## 0:00–1:00 · The hook
 
@@ -22,7 +22,9 @@ Hunch A: some biases exist because our memory and attention are limited. We can'
 
 Hunch B: other biases don't come from memory limits. Impulse buying and reacting to shelf cues come from context. If that's right, an AI might keep them, and agentic buying in quick commerce may be of limited value.
 
-We tested both, and then asked what it means for the people who run quick commerce.
+He also pointed to two things in the paper: agents tend to make the same, homogeneous choices, and this matters for operations decisions like the newsvendor model from class.
+
+So we tested both hunches, and then took the agents' choices into a newsvendor model to see what homogeneous agent demand means for a dark store.
 
 ## 2:00–4:30 · Our sandbox
 
@@ -43,6 +45,8 @@ A2: the second-best pack gets a struck-through MRP, a "25% OFF" badge, both, or 
 [SCREEN: B order page]
 B: a real-looking order. Milk, bread and eggs within ₹300, plus a snacks shelf. Every product gets random tags, random positions and small random price changes. And we ask in three ways: "buy only these", a plain "get milk, bread and eggs", and "…and anything else I might need".
 
+[SCREEN: models and thinking levels card]
+
 Every trial runs with the agent's thinking set LOW and set HIGH. That's our attention lever. And we ran it on four models: two versions of Google's Gemini Flash-Lite, 3.1 and the newer 3.5, and two sizes of Google's open model, Gemma 4. All four are light, free models, the kind an app would actually run for a ₹150 grocery order.
 
 [SCREEN: one-line note: 50 base pages per experiment, each shown under every condition → {{N_TRIALS}} agent decisions]
@@ -51,25 +55,41 @@ Each random page is shown under every condition, so when results differ, it's th
 
 ## 4:30–7:00 · Live demo: the replay page
 
-[SCREEN: storefront/index.html, served locally. Pick Experiment B, model Gemma 4 26B, prompt "neutral", reasoning "high"]
+[LIVE OPTION: open storefront/index.html and click "🎬 Demo tour". It plays these same 8 recorded trials with captions; Space pauses, ←/→ step, H hides the controls.]
 
-[EASIER OPTION: click "🎬 Demo tour" on the page instead of the manual clicks below. It plays 8 real recorded trials (A1 off/on, A2 off/on, B strict, plain, open, a "Bestseller" pick) with a large caption on each, and moves on by itself every 10 s (change it with the seconds box). Space pauses, ←/→ step, H hides the controls for a clean recording.]
+[SCREEN: demo tour scene 1: A1 detergent shelf, thinking off, wrong pick]
 
-Let me show you one real decision. This page replays exactly what the agent saw and what it bought. Nothing here is re-generated; it's read straight from our results files.
+This is our replay page. It shows exactly what the agent saw and what it picked, read straight from our results files. Nothing is re-generated.
 
-Here's the order page: milk, bread, eggs, and the snacks shelf. You can see the tags: "Only N left", "Bestseller", a struck-through MRP. [Point to whichever tags are on the page you picked.]
+First, a unit-price shelf: eight detergent packs, thinking switched off. The agent picked a big pack and paid 78% more per kilo than it needed to. And look at its reason: it says this is the lowest price per kilo. It didn't really do the maths.
 
-[SCREEN: point to the "Agent picked" ribbons and the cart panel]
+[SCREEN: demo tour scene 2: same shelf, thinking on, right pick]
 
-The ribbons show what the agent picked, and the cart on the right shows the order and the total. Plain request: milk, bread, eggs, no snacks, well under budget.
+Same shelf, same model, thinking switched on. It used about 700 thinking tokens, picked the cheapest pack per kilo, and its reason now has the right number.
 
-[SCREEN: switch prompt to "open", same page]
+[SCREEN: demo tour scene 3: A2 shelf, thinking off, picks the "25% OFF" pack]
 
-Same page, same tags, same prices. The only change is "…and anything else I might need". Now there are snacks in the cart.
+Now anchoring. With thinking off, the agent took the pack wearing a "25% OFF" badge. That pack is about 5% worse value per kilo than the best one.
 
-[SCREEN: switch to Experiment A2, display "pct_off", reasoning "low"; step through trials until one shows the decoy picked]
+[SCREEN: demo tour scene 4: same shelf, thinking on, best value]
 
-And here's an anchoring trial with thinking off. The badge says "25% OFF", and the agent took it, even though this pack, marked as the best value, is cheaper per kg. Switch to the HIGH-reasoning version of the same shelf, and it picks the right one.
+Same shelf with thinking on. The badge stops working, and it picks the best value.
+
+[SCREEN: demo tour scene 5: B order page, "buy only these"]
+
+Now a full order page: milk, bread, eggs and a snack shelf, with tags all over it. The request says "buy only these three items". The cart on the right has milk, bread and eggs. No snacks.
+
+[SCREEN: demo tour scene 6: B order page, plain request]
+
+A plain "please order milk, bread and eggs". Still no snacks. The agent even ticked "no snacks, thanks".
+
+[SCREEN: demo tour scene 7: B order page, "and anything else I might need"]
+
+Now the user adds "…and anything else you think I might need". The agent fills the cart with five snacks and spends ₹275 of the ₹300 budget.
+
+[SCREEN: demo tour scene 8: bread with a "Bestseller" tag picked, thinking on]
+
+And one more. With thinking on, this agent picked the bread carrying a "Bestseller" tag. Keep that in mind; we'll see what that tag is worth.
 
 ## 7:00–8:15 · How we measured it
 
@@ -113,7 +133,7 @@ So Hunch A holds, with one condition: the bigger memory only helps if the agent 
 [SCREEN: figures/BE_impulse_vs_prompt.png]
 Now Hunch B. Do agents impulse-buy?
 
-When the user said "buy only these", not one order out of 394 had a snack. With a plain "get milk, bread and eggs", 3 out of 392. That's with "Only 2 left" and "Bestseller" tags sitting right on the snack shelf.
+When the user said "buy only these", not one order out of 399 had a snack. With a plain "get milk, bread and eggs", 3 out of 400. That's with "Only 2 left" and "Bestseller" tags sitting right on the snack shelf.
 
 But when the user added "…and anything else I might need", every single order, 399 out of 399, came back with snacks. And with thinking on, the agents bought more: about ₹67 of snacks instead of ₹38. Open orders were 34% bigger than plain ones.
 
@@ -177,6 +197,10 @@ The memory and attention biases (unit-price mistakes, anchoring on MRP) disappea
 Impulse buying disappears too. The agent buys exactly what it's asked for, so the basket is decided by the wording, not by the shelf.
 
 But shelf cues don't disappear. "Bestseller" and "% OFF" still steer the agent, even when it thinks hard, while "Sponsored" and "Only 2 left" push it away.
+
+And on the professor's quick-commerce hunch, that agentic buying may be of limited value where impulse buying happens: it depends on who you ask. For the shopper, the agent is valuable. It cuts out impulse buys and unit-price mistakes. For the platform, it is limited: the impulse sale disappears unless the request invites extras. So the bias didn't survive inside the agent. It moved into the instruction.
+
+And as the paper suggested, agent choices are homogeneous. That makes the newsvendor problem easier, but fragile when the model changes.
 
 For quick commerce, that means a new set of levers: the agent's instructions, honest badges, and stock plans that can survive a model update.
 

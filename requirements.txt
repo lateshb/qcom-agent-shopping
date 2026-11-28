@@ -11,3 +11,7 @@ python-dotenv==1.2.4
 boto3==1.44.9
 # optional: building the Word/PDF documents (PDF export needs Microsoft Word on Windows)
 python-docx==1.2.0
+# optional: building the narrated video (video/build_video.py)
+edge-tts==7.3.1
+playwright==1.65.2
+imageio-ffmpeg==0.8.2

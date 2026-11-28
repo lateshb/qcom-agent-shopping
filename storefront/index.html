@@ -163,7 +163,8 @@ function card(c, icon, cls, ribbon, numLabel) {
     ${extra ? `<div class="extra">${extra}</div>` : ""}</div>`;
 }
 function render() {
-  const t = T.find(x => x.trial_id === $("trial").value);
+  // trial ids repeat across models, so match the selected model too
+  const t = T.find(x => x.trial_id === $("trial").value && x.model === $("model").value);
   if (!t) { $("shelf").innerHTML = `<div class="empty">No recorded trials loaded. Run <code>python -m qaces.export_storefront</code>.</div>`; $("side").innerHTML = ""; return; }
   const syn = t.synthetic.map(s => `<span class="chip syn">synthetic: ${esc(s)}</span>`).join("");
   const chips = `<div class="chips"><span class="chip">${esc(MODEL_LABEL[t.model] || t.model)}</span>
