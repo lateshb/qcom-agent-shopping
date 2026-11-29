@@ -1,6 +1,6 @@
 # Video script: "What does your AI agent buy on a 10-minute grocery app?"
 
-Total: about 19 to 20 minutes (about 2,270 spoken words; the AI-voiced build in video/out runs about 16 min at 1.3x, plus pauses on each chart and the demo clicks). Plain spoken English. [SCREEN] says what to show. Speaker names are placeholders; split as your team likes.
+Total: about 19 to 20 minutes (about 2,270 spoken words; the AI-voiced build in video/out runs about 14.5 min at 1.3x, plus pauses on each chart and the demo clicks). Plain spoken English. [SCREEN] says what to show. Speaker names are placeholders; split as your team likes.
 
 ## 0:00–1:00 · The hook
 
