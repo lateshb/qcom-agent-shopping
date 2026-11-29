@@ -1,6 +1,6 @@
 # Video script: "What does your AI agent buy on a 10-minute grocery app?"
 
-Total: about 19 to 20 minutes (about 2,070 spoken words; the AI-voiced build in video/out runs 19:44 at a calm pace, plus pauses on each chart and the demo clicks). Plain spoken English. [SCREEN] says what to show. Speaker names are placeholders; split as your team likes.
+Total: about 19 to 20 minutes (about 2,270 spoken words; the AI-voiced build in video/out runs about 16 min at 1.3x, plus pauses on each chart and the demo clicks). Plain spoken English. [SCREEN] says what to show. Speaker names are placeholders; split as your team likes.
 
 ## 0:00–1:00 · The hook
 
@@ -53,6 +53,10 @@ Every trial runs with the agent's thinking set LOW and set HIGH. That's our atte
 
 Each random page is shown under every condition, so when results differ, it's the condition, not the shelf.
 
+[SCREEN: what the agent sees: the shelf as text in, the answer as text out]
+
+So what does the agent actually see? Not a screen. Each decision is a single message. It holds the user's request and the whole shelf as text: every product's name, pack size, price and any tags. The agent doesn't browse or click. It reads the page once and replies, also in text, with its cart and a one-line reason. We save every answer exactly as it came back, and that is what our replay page shows.
+
 ## 4:30–7:00 · Live demo: the replay page
 
 [LIVE OPTION: open storefront/index.html and click "🎬 Demo tour". It plays these same 8 recorded trials with captions; Space pauses, ←/→ step, H hides the controls.]
@@ -69,7 +73,7 @@ Same shelf, same model, thinking switched on. It used about 700 thinking tokens,
 
 [SCREEN: demo tour scene 3: A2 shelf, thinking off, picks the "25% OFF" pack]
 
-Now anchoring. With thinking off, the agent took the pack wearing a "25% OFF" badge. That pack is about 5% worse value per kilo than the best one.
+Now anchoring. In this one trial, with thinking off, the agent took the pack wearing a "25% OFF" badge. That pack is about 5% worse value per kilo than the best one. Across all trials, though, the badge didn't change how often the decoy was picked. It changed how good the deal looked.
 
 [SCREEN: demo tour scene 4: same shelf, thinking on, best value]
 

@@ -6,7 +6,7 @@
 Pipeline (the demo-video skill's approach: HTML scenes -> Playwright -> edge-tts -> ffmpeg):
   1. Parse the script: each [SCREEN: ...] cue starts a scene; the spoken text under it is its narration.
   2. Render one 1920x1080 still per scene: slides (HTML), charts from figures/, or the storefront replay.
-  3. Voice every sentence with a free Microsoft neural voice (edge-tts; two Indian-English voices,
+  3. Voice each scene in one go with a free Microsoft neural voice at 1.3x (edge-tts; two Indian-English voices,
      alternating by section). Only the narration text is sent to the voice service.
   4. One clip per scene (still + voice + burned-in subtitles), then join them into video/out/.
 """
@@ -33,8 +33,9 @@ BUILD = ROOT / "video" / "build"
 OUT = ROOT / "video" / "out"
 FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()
 W, H, FPS, SR = 1920, 1080, 30, 24000
-VOICES = ["en-IN-NeerjaNeural", "en-IN-PrabhatNeural"]
-GAP_SENT, LEAD, TAIL = 0.28, 0.6, 0.9
+VOICES = ["en-IN-NeerjaExpressiveNeural", "en-IN-PrabhatNeural"]  # alternate by section
+RATE = "+30%"   # 1.3x speaking speed
+LEAD, TAIL = 0.5, 0.7
 
 # ------------------------------------------------------------------ script parsing
 
@@ -144,6 +145,29 @@ FIG_TITLES = {
 }
 
 
+def agent_io_slide(trial: str = "B-000-strict-high", model: str = "lite") -> str:
+    """The real message the agent got (shortened) and its real answer, for one recorded trial."""
+    spec = next(json.loads(l) for l in (ROOT / "data" / "trials.jsonl").open(encoding="utf-8") if f'"{trial}"' in l)
+    res = next(json.loads(l) for l in (ROOT / "results" / f"main_{model}.jsonl").open(encoding="utf-8")
+               if json.loads(l)["trial_id"] == trial)
+    req = spec["user"].split(chr(10))[0]
+    milk = spec["page"]["Milk"][1:2]  # one product with several tags is enough to show the format
+    rest = sum(len(v) for v in spec["page"].values()) - len(milk)
+    shelf = json.dumps({"Milk": milk}, indent=2, ensure_ascii=False)
+    shelf = shelf.rstrip("}").rstrip() + "," + chr(10) + f"  ... {rest} more products: Bread, Eggs, Snacks & treats" + chr(10) + "}"
+    ans = json.loads(res["raw_text"])
+    ans_txt = json.dumps(ans, ensure_ascii=False, indent=2)
+    ans_txt = re.sub(r'\{\s+"product_id": "(\w+)",\s+"quantity": (\d+)\s+\}', r'{"product_id": "\1", "quantity": \2}', ans_txt)
+    pre = "font-family:Consolas,monospace;font-size:21px;line-height:1.35;white-space:pre-wrap;background:#1d1b26;color:#e8e6f0;border-radius:16px;padding:22px 26px;margin-top:12px"
+    left = (f'<div class="card" style="font-size:26px"><div class="pill">IN: one message</div><br>'
+            f'{html.escape(req)}<pre style="{pre}">{html.escape(shelf)}</pre></div>')
+    right = (f'<div class="card" style="font-size:26px"><div class="pill">OUT: one answer</div><br>'
+             f'The agent’s reply, exactly as saved<pre style="{pre}">{html.escape(ans_txt)}</pre>'
+             f'<div style="font-size:22px;color:#6b6878;margin-top:10px">{html.escape(trial)} · {html.escape(res["model_id"])}</div></div>')
+    return slide("What the agent sees", "No screen, no clicks: shelf as text in, answer as text out", "",
+                 f'<div class="grid" style="grid-template-columns:1.15fr 1fr;margin-top:30px">{left}{right}</div>')
+
+
 def visual_for(cue: str) -> dict:
     c = cue.lower()
     m = re.search(r"figures/([\w]+\.png)", cue)
@@ -175,6 +199,8 @@ def visual_for(cue: str) -> dict:
                 + '</div><div class="card" style="font-size:28px;text-align:center;margin-top:10px">Our own version of the <b>ACES sandbox</b> '
                   '(Allouah et al., “What Is Your Agent Buying?”). Tags, positions and price changes are synthetic and random.</div></div>')
         return {"kind": "html", "html": slide("Our sandbox", "A small quick-commerce store for AI agents", "", flow)}
+    if "what the agent sees" in c:
+        return {"kind": "html", "html": agent_io_slide()}
     if "models and thinking" in c:
         return {"kind": "html", "html": slide("Two levers", "Four free models × thinking off / on", "",
             cards([("Models", "Gemini 3.1 Flash-Lite<br>Gemini 3.5 Flash-Lite<br>Gemma 4 26B<br>Gemma 4 31B<br><span style='color:#6b6878;font-size:24px'>light, free models an app would really run</span>"),
@@ -259,8 +285,17 @@ def render_stills(scenes: list[dict]) -> None:
 
 # ------------------------------------------------------------------ audio
 
-async def _tts(text: str, voice: str, path: Path) -> None:
-    await edge_tts.Communicate(text, voice, rate="-4%").save(str(path))
+async def _tts(text: str, voice: str, path: Path) -> list[tuple[float, float, str]]:
+    """Voice a whole scene in ONE call (natural flow, no glued sentences). Returns word timings."""
+    c = edge_tts.Communicate(text, voice, rate=RATE, boundary="WordBoundary")
+    words = []
+    with path.open("wb") as f:
+        async for ch in c.stream():
+            if ch["type"] == "audio":
+                f.write(ch["data"])
+            elif ch["type"] == "WordBoundary":
+                words.append((ch["offset"] / 1e7, (ch["offset"] + ch["duration"]) / 1e7, ch["text"]))
+    return words
 
 
 def to_wav(mp3: Path, wav: Path) -> None:
@@ -272,34 +307,57 @@ def wav_seconds(p: Path) -> float:
         return w.getnframes() / w.getframerate()
 
 
+def _nwords(t: str) -> int:
+    return len(re.findall(r"[A-Za-z0-9]+(?:[.,'’-][A-Za-z0-9]+)*", t))
+
+
+def sentence_cues(sents: list[str], words: list, total: float) -> list[tuple[float, float, str]]:
+    """Map the voice's word timings back to our sentences (for subtitles)."""
+    counts = [_nwords(speakable(x)) for x in sents]
+    if words and abs(sum(counts) - len(words)) <= max(3, len(words) // 20):
+        cues, k = [], 0
+        for n, sent in zip(counts, sents):
+            a = words[min(k, len(words) - 1)][0]
+            k = min(k + n, len(words))
+            b = words[k - 1][1] if k else a
+            cues.append((a, b, sent))
+        return cues
+    # fallback: share the time by sentence length
+    tot = sum(len(x) for x in sents)
+    t, cues = 0.0, []
+    for x in sents:
+        d = total * len(x) / tot
+        cues.append((t, t + d, x))
+        t += d
+    return cues
+
+
 def build_audio(scenes: list[dict]) -> None:
     (BUILD / "tts").mkdir(parents=True, exist_ok=True)
     sections = list(dict.fromkeys(s["section"] for s in scenes))
     for i, s in enumerate(scenes):
         voice = VOICES[sections.index(s["section"]) % 2]
         s["voice"] = voice
-        frames, cues, t = [], [], LEAD
-        for j, sent in enumerate(s["sentences"]):
-            mp3 = BUILD / "tts" / f"s{i:02d}_{j:02d}.mp3"
-            wav = mp3.with_suffix(".wav")
-            key = mp3.with_suffix(".key")
-            want = f"{voice}|{speakable(sent)}"
-            if not (wav.exists() and key.exists() and key.read_text(encoding="utf-8") == want):
-                asyncio.run(_tts(speakable(sent), voice, mp3))
-                to_wav(mp3, wav)
-                key.write_text(want, encoding="utf-8")
-            d = wav_seconds(wav)
-            with wave.open(str(wav)) as w:
-                frames.append(w.readframes(w.getnframes()))
-            cues.append((t, t + d, sent))
-            t += d + GAP_SENT
-        s["cues"] = cues
-        silence = lambda sec: b"\x00\x00" * int(SR * sec)  # noqa: E731
-        tail = TAIL + (1.2 if s["visual"].get("fig") else 0)
-        body = silence(LEAD) + silence(GAP_SENT).join(frames) + silence(tail)
+        text = " ".join(speakable(x) for x in s["sentences"])
+        mp3 = BUILD / "tts" / f"scene{i:02d}.mp3"
+        wav, key, wj = mp3.with_suffix(".wav"), mp3.with_suffix(".key"), mp3.with_suffix(".json")
+        want = f"{voice}|{RATE}|{text}"
+        if not (wav.exists() and key.exists() and wj.exists() and key.read_text(encoding="utf-8") == want):
+            words = asyncio.run(_tts(text, voice, mp3))
+            to_wav(mp3, wav)
+            wj.write_text(json.dumps(words), encoding="utf-8")
+            key.write_text(want, encoding="utf-8")
+        words = json.loads(wj.read_text(encoding="utf-8"))
+        d = wav_seconds(wav)
+        s["cues"] = [(LEAD + a, LEAD + b, x) for a, b, x in sentence_cues(s["sentences"], words, d)]
+        with wave.open(str(wav)) as w:
+            speech = w.readframes(w.getnframes())
+        silence = lambda sec: bytes(2 * int(SR * sec))  # noqa: E731
+        tail = TAIL + (1.0 if s["visual"].get("fig") else 0)
         out = BUILD / f"a{i:02d}.wav"
         with wave.open(str(out), "wb") as w:
-            w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(body)
+            w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+            w.writeframes(silence(LEAD) + speech + silence(tail))
         s["dur"] = wav_seconds(out)
 
 
