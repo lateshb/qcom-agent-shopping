@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quick-ACES | Experiment Viewer</title>
+<style>
+:root{color-scheme:light;--ink:#172033;--muted:#657084;--line:#dce2ea;--paper:#f5f7fa;--card:#fff;--blue:#2457c5;--soft:#eaf0ff}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:#172033;color:#fff;padding:24px max(20px,calc((100% - 1180px)/2))}
+header h1{margin:0 0 5px;font-size:25px}header p{margin:0;color:#c8d0df}
+main{max-width:1180px;margin:24px auto;padding:0 18px}
+.toolbar,.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:5px}
+select,input{width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:inherit}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.pill{background:var(--soft);color:#214aa0;padding:5px 9px;border-radius:20px;font-size:12px;font-weight:700}
+h2{font-size:19px;margin:0 0 10px}h3{font-size:15px;margin:0 0 8px}
+.meta{color:var(--muted);font-size:13px}.layout{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+.section{margin:14px 0}.section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.badge{display:inline-block;background:#eef2f7;border-radius:6px;padding:2px 7px;font-size:11px;color:#3f4a5d;margin:2px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f6f8fb;border:1px solid var(--line);padding:12px;border-radius:8px;font-size:12px;max-height:260px;overflow:auto}
+.empty{padding:30px;text-align:center;color:var(--muted)}
+button{background:var(--blue);border:0;color:#fff;padding:9px 13px;border-radius:8px;font-weight:700;cursor:pointer}
+@media(max-width:760px){.controls,.layout{grid-template-columns:1fr}header h1{font-size:21px}}
+</style>
+</head>
+<body>
+<header><h1>Quick-ACES Experiment Viewer</h1><p>Inspect the 50 base pages in A1, A2 and B, and compare the conditions applied to each page.</p></header>
+<main>
+<section class="toolbar">
+ <div class="controls">
+  <div><label for="experiment">EXPERIMENT</label><select id="experiment"><option value="A1">A1 — Unit-price comparison</option><option value="A2">A2 — Anchoring</option><option value="B">B — Basket and shelf cues</option></select></div>
+  <div><label for="base">BASE PAGE</label><select id="base"></select></div>
+  <div><label for="variant">CONDITION / TRIAL</label><select id="variant"></select></div>
+ </div>
+ <div class="stats" id="stats"></div>
+</section>
+<div id="content"><div class="panel empty">Loading trial specifications…</div></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let trials=[], groups={};
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function groupTrials(){groups={};for(const t of trials){const k=t.experiment+"|"+t.base_id;(groups[k]??=[]).push(t)}}
+function currentGroup(){return groups[$("experiment").value+"|"+$("base").value]||[]}
+function describe(t){const c=t.conditions||{};return [c.complexity,c.display,c.prompt,c.reasoning].filter(Boolean).join(" · ")}
+function init(){
+ const exp=$("experiment").value;
+ const ids=Object.keys(groups).filter(k=>k.startsWith(exp+"|")).map(k=>k.split("|")[1]).sort();
+ $("base").innerHTML=ids.map(id=>'<option value="'+esc(id)+'">'+esc(id)+'</option>').join("");
+ $("stats").innerHTML='<span class="pill">'+ids.length+' base pages</span><span class="pill">'+trials.filter(t=>t.experiment===exp).length+' trial specifications</span><span class="pill">LOW + HIGH reasoning</span>';
+ fillVariants();
+}
+function fillVariants(){
+ const g=currentGroup();
+ $("variant").innerHTML=g.map((t,i)=>'<option value="'+i+'">'+esc(describe(t))+'</option>').join("");
+ render();
+}
+function tableForCards(cards, type){
+ const rows=(cards||[]).map((x,i)=>{
+  const c=x.card||x;
+  const tags=[];
+  if(c.badge_bestseller)tags.push("Bestseller");
+  if(c.badge_discount)tags.push(c.badge_discount);
+  if(c.stock_note)tags.push(c.stock_note);
+  if(c.sponsored)tags.push("Sponsored");
+  if(c.badge)tags.push(c.badge);
+  if(c.mrp_struck_through)tags.push("MRP "+c.mrp_struck_through);
+  const price=c.price??x.price_num;
+  return '<tr><td>'+(c.product_number??i+1)+'</td><td><strong>'+esc(c.title??c.product_name??"")+'</strong><div class="meta">'+esc(c.pack_size??"")+'</div></td><td>'+esc(price??"")+'</td><td>'+tags.map(t=>'<span class="badge">'+esc(t)+'</span>').join("")+'</td></tr>';
+ }).join("");
+ return '<table><thead><tr><th>#</th><th>Product</th><th>Displayed price</th><th>Labels / cues</th></tr></thead><tbody>'+rows+'</tbody></table>';
+}
+function render(){
+ const g=currentGroup(),t=g[Number($("variant").value)||0];
+ if(!t){$("content").innerHTML='<div class="panel empty">No trial found for this page.</div>';return}
+ const c=t.conditions||{};
+ let left="";
+ if(t.experiment==="B"){
+  left=Object.entries(t.page||{}).map(([name,cards])=>'<div class="section"><div class="section-title"><h3>'+esc(name)+'</h3><span class="meta">'+cards.length+' options</span></div>'+tableForCards(cards)+'</div>').join("");
+ }else{
+  left=tableForCards(t.cards||[]);
+ }
+ const details='<div class="panel"><h2>Page details</h2><div class="meta">Base ID: '+esc(t.base_id)+' · Trial: '+esc(t.trial_id)+'</div><div class="stats">'+Object.entries(c).map(([k,v])=>'<span class="pill">'+esc(k)+': '+esc(v)+'</span>').join("")+'</div>'+
+ (t.ptype?'<p><strong>Product category:</strong> '+esc(t.ptype)+' · <strong>Unit:</strong> '+esc(t.unit)+'</p>':'')+
+ (t.correct_number?'<p><strong>Correct lowest-unit-price option:</strong> #'+esc(t.correct_number)+'</p>':'')+
+ (t.decoy_number?'<p><strong>Decoy option:</strong> #'+esc(t.decoy_number)+' · <strong>Decoy MRP:</strong> ₹'+esc(t.decoy_anchor_mrp)+'</p>':'')+
+ (t.user?'<h3>Prompt given to the agent</h3><pre>'+esc(t.user)+'</pre>':'')+
+ '<p class="meta">Synthetic elements: '+esc((t.synthetic||[]).join(", ")||"None in this condition")+'</p></div>';
+ $("content").innerHTML='<div class="layout"><section class="panel"><div class="section-title"><h2>Products shown to the agent</h2><span class="meta">'+(t.experiment==="B"?"Store shelf":"Product shelf")+'</span></div>'+left+'</section><aside>'+details+'</aside></div>';
+}
+async function load(){
+ try{
+  const res=await fetch("data/trials.jsonl");
+  if(!res.ok)throw new Error("Could not load data/trials.jsonl (HTTP "+res.status+").");
+  const raw=await res.text();
+  trials=raw.split(/\r?\n/).filter(Boolean).map(line=>JSON.parse(line));
+  groupTrials();init();
+ }catch(e){$("content").innerHTML='<div class="panel empty"><strong>Could not load trial data.</strong><p>'+esc(e.message)+'</p><p>Run a local server from the repository root:</p><pre>python -m http.server 8765</pre><p>Then open http://localhost:8765/experiment-viewer.html</p></div>'}
+}
+$("experiment").addEventListener("change",init);
+$("base").addEventListener("change",fillVariants);
+$("variant").addEventListener("change",render);
+load();
+</script>
+</body>
+</html>
