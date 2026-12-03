@@ -56,7 +56,7 @@ function esc(value) {
 }
 
 function parseTrials(raw) {
-  const lines = String(raw).replace(/^\\uFEFF/, "").split(/\\r?\\n/).filter(line => line.trim());
+  const lines = String(raw).replace(/^\uFEFF/, "").split(/\r?\n/).filter(line => line.trim());
   const parsed = [];
   for (let i = 0; i < lines.length; i++) {
     try {
