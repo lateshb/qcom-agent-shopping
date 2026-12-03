@@ -234,7 +234,7 @@ async function load() {
 
   for (const candidate of candidates) {
     try {
-      const response = await fetch(candidate.url, { cache: "no-store" });
+      const response = await fetch(candidate.url, { cache: "no-cache" });
       if (!response.ok) {
         throw new Error("HTTP " + response.status);
       }
