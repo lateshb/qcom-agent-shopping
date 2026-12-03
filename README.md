@@ -179,10 +179,16 @@ reported, the thinking setting, token counts, estimated cost and a timestamp.
 
 ## Viewing the 50 base pages
 
-Open `experiment-viewer.html` from a local web server started at the repository root:
+The viewer reads the 900 seeded trial specifications in `data/trials.jsonl` (50 base pages in each of A1, A2 and B).
+
+**Recommended:** Open a terminal in the repository root (the folder containing both `experiment-viewer.html` and the `data` folder), then run:
 
 ```powershell
 python -m http.server 8765
 ```
 
-Then visit `http://localhost:8765/experiment-viewer.html`. The viewer loads `data/trials.jsonl` and lets you browse all 50 base pages for A1, A2 and B, inspect the product shelves and switch between the paired conditions (including LOW/HIGH reasoning). Experiment C reuses the bread-choice data from B and does not have separate base pages.
+Open `http://localhost:8765/experiment-viewer.html`.
+
+The viewer now shows a load status and reports errors instead of leaving the page selectors silently empty. If you opened the HTML directly from your computer and automatic loading is blocked by browser file restrictions, use the file picker at the top of the viewer to select `data/trials.jsonl`.
+
+Note: the GitHub `blob` page displays the HTML source code; it is not a live hosted viewer. Experiment C reuses the bread-choice data from B and does not have separate base pages.
