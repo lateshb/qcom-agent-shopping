@@ -216,24 +216,58 @@ function loadText(raw, source) {
   setStatus("Loaded " + trials.length + " trial specifications from " + source + ".");
 }
 
+const REMOTE_TRIALS_URL =
+  "https://raw.githubusercontent.com/lateshb/qcom-agent-shopping/main/data/trials.jsonl";
+
 async function load() {
-  try {
-    const dataUrl = new URL("./data/trials.jsonl", window.location.href);
-    const response = await fetch(dataUrl);
-    if (!response.ok) throw new Error("HTTP " + response.status + " while loading " + dataUrl.pathname);
-    loadText(await response.text(), "data/trials.jsonl");
-  } catch (error) {
-    setStatus("Automatic loading failed. Choose data/trials.jsonl below, or use the local-server instructions.", true);
-    $("content").innerHTML =
-      '<div class="panel empty"><strong>Trial data could not be loaded automatically.</strong>' +
-      '<p>' + esc(error.message) + '</p>' +
-      '<p><strong>Option 1:</strong> Select the repository file <code>data/trials.jsonl</code> using the file picker above.</p>' +
-      '<p><strong>Option 2:</strong> Open a terminal in the repository root (the folder containing both ' +
-      '<code>experiment-viewer.html</code> and <code>data</code>) and run:</p>' +
-      '<pre>python -m http.server 8765</pre>' +
-      '<p>Then open <code>http://localhost:8765/experiment-viewer.html</code>.</p>' +
-      '<p class="meta">The GitHub “blob” source-code page is not a hosted interactive website.</p></div>';
+  const candidates = [
+    {
+      url: new URL("./data/trials.jsonl", window.location.href).href,
+      label: "data/trials.jsonl"
+    },
+    {
+      url: REMOTE_TRIALS_URL,
+      label: "GitHub repository"
+    }
+  ];
+  const errors = [];
+
+  for (const candidate of candidates) {
+    try {
+      const response = await fetch(candidate.url, { cache: "no-store" });
+      if (!response.ok) {
+        throw new Error("HTTP " + response.status);
+      }
+
+      const raw = await response.text();
+      // Parse before changing the UI so a bad/HTML response cannot leave
+      // partially populated selectors behind.
+      const parsed = parseTrials(raw);
+      trials = parsed;
+      groupTrials();
+      init();
+      setStatus(
+        "Loaded " + trials.length + " trial specifications from " + candidate.label + "."
+      );
+      return;
+    } catch (error) {
+      errors.push(candidate.label + ": " + error.message);
+    }
   }
+
+  const message = errors.join(" · ");
+  setStatus("Automatic loading failed. Use the file picker or local-server option below.", true);
+  $("content").innerHTML =
+    '<div class="panel empty"><strong>Trial data could not be loaded automatically.</strong>' +
+    '<p>' + esc(message) + '</p>' +
+    '<p><strong>Option 1:</strong> Select <code>data/trials.jsonl</code> using the file picker above.</p>' +
+    '<p><strong>Option 2:</strong> Open a terminal in the repository root (the folder containing both ' +
+    '<code>experiment-viewer.html</code> and <code>data</code>) and run:</p>' +
+    '<pre>python -m http.server 8765</pre>' +
+    '<p>Then open <code>http://localhost:8765/experiment-viewer.html</code>.</p>' +
+    '<p><strong>Option 3:</strong> Download the <a href="' + REMOTE_TRIALS_URL +
+    '" target="_blank" rel="noopener">trial data from GitHub</a> and select it above.</p>' +
+    '<p class="meta">The GitHub “blob” source-code page displays source code; it does not execute the viewer.</p></div>';
 }
 
 $("experiment").addEventListener("change", init);
