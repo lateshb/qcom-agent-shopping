@@ -175,3 +175,14 @@ Keys stay in `.env` (git-ignored); the code never prints them.
 Model outputs vary from call to call (temperature left at the default of 1.0, as in ACES), so a re-run will give
 close but not identical numbers. Every row in `results/*.jsonl` records the model ID, the model version the API
 reported, the thinking setting, token counts, estimated cost and a timestamp.
+
+
+## Viewing the 50 base pages
+
+Open `experiment-viewer.html` from a local web server started at the repository root:
+
+```powershell
+python -m http.server 8765
+```
+
+Then visit `http://localhost:8765/experiment-viewer.html`. The viewer loads `data/trials.jsonl` and lets you browse all 50 base pages for A1, A2 and B, inspect the product shelves and switch between the paired conditions (including LOW/HIGH reasoning). Experiment C reuses the bread-choice data from B and does not have separate base pages.
